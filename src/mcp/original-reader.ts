@@ -4,8 +4,8 @@ import { readProjectFileText } from "../services/project-file.js";
 import { normalizeBookName } from "../services/scriptures/reference-parser.js";
 
 // The host caches widget HTML by URI. Keep this endpoint and its storage stable.
-export const ORIGINAL_READER_URI = "ui://exegesis/original-reader-v2.html";
-export const LEGACY_ORIGINAL_READER_URI = "ui://exegesis/original-reader-v1.html";
+export const ORIGINAL_READER_URI = "ui://exegesis/original-reader-v3.html";
+export const LEGACY_ORIGINAL_READER_URIS = ["ui://exegesis/original-reader-v2.html", "ui://exegesis/original-reader-v1.html"] as const;
 export const readerWorkId = z.enum(["bom","dc","dc1833","pearl","bible"]);
 export type ReaderWorkId = z.infer<typeof readerWorkId>;
 

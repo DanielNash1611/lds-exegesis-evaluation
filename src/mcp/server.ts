@@ -24,7 +24,7 @@ import { readProjectFileText } from "../services/project-file.js";
 import { configuredReaderBookmarks } from "../services/configured-reader-bookmarks.js";
 import { registerBookmarkTools } from "./reader-bookmark-tools.js";
 import {
-  LEGACY_ORIGINAL_READER_URI, ORIGINAL_READER_URI, originalChapter, originalPassage, readerLibrary,
+  LEGACY_ORIGINAL_READER_URIS, ORIGINAL_READER_URI, originalChapter, originalPassage, readerLibrary,
   readerChapterShape, readerPassageShape, readerSearchShape, readerWorkShape, searchReader
 } from "./original-reader.js";
 
@@ -95,8 +95,8 @@ export function createExegesisMcpServer(recordUsage?: (name: "scripture_fetched"
     })
   );
 
-  for (const uri of [ORIGINAL_READER_URI, LEGACY_ORIGINAL_READER_URI]) {
-    registerAppResource(server, uri === ORIGINAL_READER_URI ? "Scripture Reader" : "Scripture Reader (previous links)", uri, {
+  for (const uri of [ORIGINAL_READER_URI, ...LEGACY_ORIGINAL_READER_URIS]) {
+    registerAppResource(server, uri === ORIGINAL_READER_URI ? "Scripture Reader" : `Scripture Reader (${uri.endsWith("v2.html") ? "v2" : "v1"} links)`, uri, {
       title: "Scripture Reader",
       description: "Browse and search historical scripture editions and carry an exact passage into Exegesis."
     }, async () => ({

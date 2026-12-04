@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scripture Study</title>
 <style>
 :root{color-scheme:light;--paper:#faf8f2;--aside:#f3f1e9;--ink:#2e332b;--muted:#62685d;--line:#dedfd3;--accent:#485b36;--tint:#e9ecdf;--surface:#fffcf6;--highlight:#f3e4ac;--focus:#dfe9cf;--serif:Georgia,"Times New Roman",serif}
@@ -45,6 +45,18 @@
 .search-result strong{color:var(--accent)}.search-result small{grid-column:1/-1;color:var(--muted);line-height:1.45}.search-result:hover{background:var(--tint)}
 #editionLink{display:inline-block;margin-top:5px}.source-warning{padding:9px 12px;background:var(--aside);border-left:3px solid var(--accent)}
 @media(max-width:720px){.top-actions{gap:3px}.top-actions button{padding-inline:6px}.top-actions .icon-search{min-width:33px;padding-inline:4px}}
+
+/* Native ChatGPT can draw its title bar and composer over the WebView. Keep interactive UI inside that visible area. */
+:root{--reader-safe-top:max(env(safe-area-inset-top,0px),var(--host-safe-top,0px),var(--native-reader-top,0px));--reader-safe-bottom:max(env(safe-area-inset-bottom,0px),var(--host-safe-bottom,0px),var(--native-reader-bottom,0px));--reader-safe-left:max(env(safe-area-inset-left,0px),var(--host-safe-left,0px));--reader-safe-right:max(env(safe-area-inset-right,0px),var(--host-safe-right,0px));--reader-visible-height:calc(min(100dvh,var(--host-reader-height,100dvh)) - var(--reader-safe-top) - var(--reader-safe-bottom))}
+:root[data-native-reader]{--native-reader-top:96px;--native-reader-bottom:88px}
+.top{padding-top:calc(var(--reader-safe-top) + 10px)}
+.reader-main{padding-bottom:calc(55px + var(--reader-safe-bottom))}
+#selectionAction,#highlightStatus.awaiting{bottom:calc(var(--reader-safe-bottom) + 16px)}
+#highlightStatus{bottom:calc(var(--reader-safe-bottom) + 69px)}
+dialog{position:fixed;inset:var(--reader-safe-top) var(--reader-safe-right) var(--reader-safe-bottom) var(--reader-safe-left);max-height:calc(var(--reader-visible-height) - 22px);max-width:calc(100vw - var(--reader-safe-left) - var(--reader-safe-right) - 26px)}
+#contentsDialog{bottom:auto;right:auto;height:min(610px,var(--reader-visible-height));max-height:min(610px,var(--reader-visible-height))}
+#searchDialog{height:min(550px,calc(var(--reader-visible-height) - 26px))}
+@media(max-width:720px){.top{padding:calc(var(--reader-safe-top) + 7px) calc(var(--reader-safe-right) + 11px) 7px calc(var(--reader-safe-left) + 11px)}}
 </style>
 </head>
 <body>
@@ -153,10 +165,29 @@
   function safeSource(value) {
     try { const url=new URL(value);return url.protocol==="https:" ? url.href : ""; } catch { return ""; }
   }
-  function setHostHeight(ctx) {
-    const size=ctx?.containerDimensions?.height ?? ctx?.containerDimensions?.maxHeight;
-    if (Number.isFinite(size) && size>=235) document.documentElement.style.setProperty("--host-reader-height",Math.round(size)+"px");
+  let hostContext = {};
+  function updateHostLayout(ctx) {
+    hostContext = {...hostContext,...ctx};
+    const root = document.documentElement;
+    const size=hostContext.containerDimensions?.height ?? hostContext.containerDimensions?.maxHeight;
+    if (Number.isFinite(size) && size>=235) root.style.setProperty("--host-reader-height",Math.round(size)+"px");
+    const legacy = window.openai;
+    const fallbackInsets = legacy?.safeArea?.insets ?? legacy?.safeArea;
+    const insets = hostContext.safeAreaInsets ?? fallbackInsets;
+    for (const side of ["top","right","bottom","left"]) {
+      const value = insets?.[side];
+      if (Number.isFinite(value) && value>=0 && value<=250) root.style.setProperty("--host-safe-"+side,Math.round(value)+"px");
+      else root.style.removeProperty("--host-safe-"+side);
+    }
+    const mode = hostContext.displayMode ?? legacy?.displayMode;
+    const nativeAndroid = /Android/i.test(navigator.userAgent) &&
+      (hostContext.platform!=="web" || /; wv\b/i.test(navigator.userAgent));
+    const native = window.parent!==window &&
+      (hostContext.platform==="mobile" || nativeAndroid) && mode!=="inline" && mode!=="pip";
+    root.toggleAttribute("data-native-reader",native);
   }
+  updateHostLayout();
+  window.addEventListener("openai:set_globals",()=>updateHostLayout());
   let handoff = false, sampling = false, hydrated = false, initialData;
   const readingPrefKey = "original-reader-view/1830-v1";
   let format = "paragraphs", sizeStep = 0, tapMode = false, startTap = null, dragWords = null, ignoreSelectionClickUntil = 0;
@@ -242,7 +273,7 @@
   window.addEventListener("message", event => {
     if (event.source !== window.parent || !event.data || event.data.jsonrpc !== "2.0") return;
     const m = event.data;
-    if(m.method==="ui/notifications/host-context-changed")setHostHeight(m.params);
+    if(m.method==="ui/notifications/host-context-changed")updateHostLayout(m.params);
     if (m.id !== undefined && calls.has(m.id)) {
       const c = calls.get(m.id); calls.delete(m.id); clearTimeout(c.timeout);
       if(m.error) c.reject(new Error("The host could not complete this request.")); else c.resolve(m.result);
@@ -1183,8 +1214,8 @@
   (async () => {
     if (window.parent === window) { status("Open this panel from the Exegesis plug-in in ChatGPT."); return; }
     try {
-      const host = await send("ui/initialize",{protocolVersion:"2026-01-26",appInfo:{name:"Original Reader",version:"0.2.0"},appCapabilities:{availableDisplayModes:["fullscreen","inline","pip"]}});
-      setHostHeight(host?.hostContext);
+      const host = await send("ui/initialize",{protocolVersion:"2026-01-26",appInfo:{name:"Original Reader",version:"0.2.1"},appCapabilities:{availableDisplayModes:["fullscreen","inline","pip"]}});
+      updateHostLayout(host?.hostContext);
       hydrated = true;
       sampling = Boolean(host?.hostCapabilities?.sampling);
       handoff = Boolean(host?.hostCapabilities?.experimental?.["openai/message"] || host?.hostCapabilities?.extensions?.["openai/message"]);
