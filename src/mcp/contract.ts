@@ -80,6 +80,7 @@ export const EVALUATION_CONSTRAINTS = [
 export const EXEGESIS_SERVER_INSTRUCTIONS = [
   "LDS exegesis evaluation assistant support server: provide deterministic scripture parsing/fetching, source cards, schema contracts, and validation only.",
   "Do not synthesize evaluations or call a second LLM. ChatGPT remains the reasoning layer.",
+  "When the user selects the 1830 edition, use read_original_passage for its wording; do not substitute other editions or the limited development fixtures.",
   "All outputs must preserve non-authoritative evaluation behavior: no doctrinal declarations, no binding conclusions, reference-first, concise excerpts only.",
   "Required evaluation outputs must include modern prophetic witnesses and LDS scholarship sections."
 ].join(" ");

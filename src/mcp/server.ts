@@ -21,6 +21,10 @@ import {
   renderExegesisResult
 } from "./tools.js";
 import { readProjectFileText } from "../services/project-file.js";
+import {
+  ORIGINAL_READER_URI, originalChapter, originalPassage, originalSource,
+  readerCatalog, readerChapterShape, readerPassageShape
+} from "./original-reader.js";
 
 const READ_ONLY_ANNOTATIONS = {
   readOnlyHint: true,
@@ -85,6 +89,52 @@ export function createExegesisMcpServer(recordUsage?: (name: "scripture_fetched"
       ]
     })
   );
+
+  registerAppResource(server, "Scripture Reader", ORIGINAL_READER_URI, {
+    title: "Scripture Reader",
+    description: "Read the 1830 Book of Mormon and carry a passage into Exegesis."
+  }, async () => ({
+    contents: [{
+      uri: ORIGINAL_READER_URI, mimeType: RESOURCE_MIME_TYPE,
+      text: readProjectFileText("web/original-reader.html"),
+      _meta: { ui: { csp: { connectDomains: [], resourceDomains: [] } } }
+    }]
+  }));
+
+  registerAppTool(server, "open_scripture_reader", {
+    title: "Scripture Reader",
+    description: "Open the 1830 Book of Mormon reader and start a passage study with Exegesis.",
+    inputSchema: {},
+    annotations: READ_ONLY_ANNOTATIONS,
+    _meta: {
+      ui: { resourceUri: ORIGINAL_READER_URI },
+      "openai/ui": { entrypoints: [{ type: "global" }, { type: "thread" }] }
+    }
+  }, async () => ({
+    content: [{ type: "text" as const, text: "Opened the 1830 Scripture Reader." }],
+    _meta: { catalog: readerCatalog(), source: originalSource, initial: originalChapter("1-nephi", 1) }
+  }));
+
+  registerAppTool(server, "read_original_chapter", {
+    title: "Read an original chapter",
+    description: "Loads one of the original 1830 chapters for the Scripture Reader.",
+    inputSchema: readerChapterShape,
+    annotations: READ_ONLY_ANNOTATIONS,
+    _meta: { ui: { visibility: ["app"] } }
+  }, async ({book, chapter}) => {
+    const result = originalChapter(book, chapter);
+    return { content: [{ type: "text" as const, text: result.ok ? "Chapter loaded." : result.error }], _meta: { result } };
+  });
+
+  server.registerTool("read_original_passage", {
+    title: "Read a passage in the 1830 edition",
+    description: "Read up to twelve Book of Mormon verses in one familiar chapter as found in the original 1830 edition. Cite the edition and distinguish approximate verse alignment from the modern wording.",
+    inputSchema: readerPassageShape,
+    annotations: READ_ONLY_ANNOTATIONS
+  }, async ({reference}) => {
+    const result = originalPassage(reference);
+    return textResult(result.ok ? `Retrieved ${result.reference} from the 1830 edition.` : result.error, result);
+  });
 
   server.registerTool(
     "fetch_scripture_reference",

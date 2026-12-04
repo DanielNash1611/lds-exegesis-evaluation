@@ -30,3 +30,7 @@ For web ChatGPT or a shareable MCP-backed app:
 6. Revalidate and reinstall the plugin.
 
 The linking script creates `.app.json` with the normalized `asdk_app...` ID and adds the required `apps` pointer to `.codex-plugin/plugin.json`.
+
+## Scripture Reader
+
+After connecting a server version that includes the extension, open **Scripture Reader** from ChatGPT navigation or the conversation panel. Read an original 1830 Book of Mormon chapter, locate a familiar verse, and choose **Ask Exegesis** for an editable study prompt. See the repository’s Scripture Study extension guide for test setup and edition limitations.

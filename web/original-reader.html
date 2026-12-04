@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripture Study</title>
+<style>
+:root{color-scheme:light dark;--paper:#f8f5ed;--ink:#242b25;--muted:#505e53;--line:#d9ded2;--card:#fffdf7;--accent:#175649;--accent-text:#fff;--wash:#e0eee5}
+@media(prefers-color-scheme:dark){:root{--paper:#161f1c;--ink:#f0eee3;--muted:#b1c0b5;--line:#3c5048;--card:#1d2b25;--accent:#9bdbc1;--accent-text:#132b23;--wash:#254237}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,input,select{min-height:44px}button,input,select,textarea{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}button:not(:disabled){cursor:pointer}button:disabled{opacity:.55}a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+main{max-width:760px;margin:auto;padding:24px 18px 34px}.mast{border-bottom:1px solid var(--line);padding-bottom:18px}.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.16em;font-weight:700;color:var(--accent);margin:0}.mast h1{margin:5px 0;font:500 clamp(32px,8vw,52px)/1.04 Georgia,serif;letter-spacing:-.035em}.subtitle,.muted{color:var(--muted);margin:5px 0}.controls{display:grid;gap:11px;padding:16px 0 4px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.select{display:grid;gap:4px;min-width:0;flex:1 1 140px}.select select{width:100%}.field-label{font-size:12px;font-weight:650}.jump{display:flex;gap:8px}.jump input{min-width:0;flex:1}.study{margin:16px 0 24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.study-head{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}.study-head p{margin:0}.primary{background:var(--accent);color:var(--accent-text);border-color:transparent;font-weight:650}.study textarea{width:100%;min-height:100px;resize:vertical}.study-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.study-help{font-size:13px;color:var(--muted);margin:8px 0}.chapter{max-width:66ch;margin:auto}.chapter h2{font:500 30px/1.15 Georgia,serif;letter-spacing:-.02em;margin:0}.chapter article{font:clamp(18px,4.6vw,21px)/1.72 Georgia,serif}.chapter article p{margin:1em 0}.chapter article .preface{font-style:italic;color:var(--muted)}.marker{vertical-align:super;line-height:1;font:600 .62em system-ui;color:var(--accent);margin-right:.25em}.highlight{background:var(--wash);border-radius:.25em}.chapter-nav{display:flex;justify-content:space-between;gap:8px;border-block:1px solid var(--line);padding:14px 0;margin-top:22px}.status{color:var(--muted);font-size:13px;min-height:20px;margin:6px 0}details{margin-top:18px;color:var(--muted);font-size:14px}summary{cursor:pointer;color:var(--accent);min-height:44px;padding:10px 0}article span{scroll-margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<header class="mast"><p class="kicker">Original Reader × Exegesis</p><h1>Scripture Study</h1><p class="subtitle">Book of Mormon · 1830 Palmyra edition</p></header>
+<p class="status" id="status" role="status">Opening the reader…</p>
+<section id="reader" hidden>
+  <div class="controls">
+    <div class="row">
+      <label class="select"><span class="field-label">Book</span><select id="book"></select></label>
+      <label class="select"><span class="field-label">Original chapter</span><select id="chapter"></select></label>
+      <label class="select"><span class="field-label">Reading view</span><select id="mode"><option value="original">Original paragraphs</option><option value="markers">Familiar verse markers</option></select></label>
+    </div>
+    <form id="jump"><label class="field-label" for="reference">Jump to a familiar reference</label><div class="jump"><input placeholder="e.g. Mosiah 2:17" id="reference" maxlength="64" required><button type="submit">Go</button></div></form>
+  </div>
+  <section class="study" aria-label="Study with Exegesis">
+    <div class="study-head"><p><span class="field-label">Study passage</span><br><strong id="studyRef"></strong></p><button type="button" class="primary" id="ask">Ask Exegesis</button></div>
+    <div id="draftBox" hidden>
+      <p id="draftHelp" class="study-help">Review the reference, any excerpt, and your question before opening a draft. Nothing is sent automatically.</p>
+      <label class="field-label" for="draft">Study prompt</label>
+      <textarea id="draft" maxlength="1600" aria-describedby="draftHelp"></textarea>
+      <div class="study-actions"><button type="button" class="primary" id="toChat">Open in chat as draft</button><button type="button" id="copy">Copy prompt</button></div>
+      <p class="status" id="studyStatus" role="status"></p>
+    </div>
+  </section>
+  <section class="chapter" id="reading"><h2 id="chapterTitle"></h2><p class="muted" id="modernRange"></p><article id="passage" aria-label="1830 chapter text"></article>
+    <nav class="chapter-nav" aria-label="Original chapter navigation"><button id="prev">← Previous</button><button id="next">Next →</button></nav>
+  </section>
+  <details><summary>Sources and edition notes</summary><p>Text and paragraph boundaries follow the first printed edition as transcribed by the Joseph Smith Papers. Verse markers are approximate modern-reference alignments from BYU OpenScripture. Switching views never switches the wording.</p><p><a href="https://www.josephsmithpapers.org/paper-summary/book-of-mormon-1830/1" target="_blank" rel="noopener">1830 edition and facsimile</a> · <a href="https://github.com/BYU-ODH/OpenScripture" target="_blank" rel="noopener">Reference alignment</a></p><p>Independent and unofficial. This extension does not import Original Reader bookmarks or notes.</p></details>
+</section>
+</main>
+<script>
+(() => {
+  "use strict";
+  const el = id => document.getElementById(id);
+  let index = 0, catalog = [], current, selected, selectedExcerpt = "", highlight = new Set(), stamp = 0;
+  let handoff = false, hydrated = false, initialData;
+  const calls = new Map();
+  const status = value => { el("status").textContent = value; };
+  function send(method, params, notification = false) {
+    const id = notification ? undefined : ++index;
+    const payload = {jsonrpc:"2.0", method, params, ...(notification ? {} : {id})};
+    if (notification) { window.parent.postMessage(payload, "*"); return; }
+    return new Promise((resolve,reject) => {
+      const timeout = setTimeout(() => {calls.delete(id);reject(new Error("ChatGPT did not respond."));}, 9000);
+      calls.set(id,{resolve,reject,timeout});
+      window.parent.postMessage(payload, "*");
+    });
+  }
+  function call(name, args) { return send("tools/call",{name,arguments:args}); }
+  window.addEventListener("message", event => {
+    if (event.source !== window.parent || !event.data || event.data.jsonrpc !== "2.0") return;
+    const m = event.data;
+    if (m.id !== undefined && calls.has(m.id)) {
+      const c = calls.get(m.id); calls.delete(m.id); clearTimeout(c.timeout);
+      if(m.error) c.reject(new Error("The host could not complete this request.")); else c.resolve(m.result);
+    }
+    if (m.method === "ui/notifications/tool-result" && m.params?._meta?.catalog) {
+      initialData = m.params._meta;
+      if (hydrated && !current) load(initialData);
+    }
+  });
+  const opt = (label, value) => new Option(label, value);
+  function chapterChoices(book, value) {
+    el("chapter").replaceChildren(...book.chapters.map(c => opt(String(c.number), String(c.number))));
+    if (value) el("chapter").value = String(value);
+  }
+  function setStudy(ref, excerpt = "") {
+    selected = ref;
+    selectedExcerpt = excerpt;
+    el("studyRef").textContent = ref || "Choose a verse";
+    el("ask").disabled = !ref;
+    el("draftBox").hidden = true;
+    el("draft").value = "";
+    el("studyStatus").textContent = "";
+  }
+  function render() {
+    if (!current) return;
+    const chapter = current.chapter;
+    el("chapterTitle").textContent = current.book + " · " + chapter.title;
+    el("modernRange").textContent = "Familiar references: " + chapter.modernRange;
+    const article = el("passage");
+    const markers = el("mode").value === "markers";
+    const fragment = document.createDocumentFragment();
+    let lastRef = null;
+    for (const paragraph of chapter.paragraphs) {
+      const p = document.createElement("p");
+      if(paragraph.kind === "preface") p.className = "preface";
+      for (const part of paragraph.parts) {
+        const span = document.createElement("span");
+        if (part.ref) {
+          span.dataset.reference = part.ref;
+          if (highlight.has(part.ref)) span.className = "highlight";
+          if (markers && part.ref !== lastRef) {
+            const sup = document.createElement("sup");
+            sup.className = "marker";
+            sup.textContent = part.ref.replace(current.book + " ", "");
+            span.append(sup);
+          }
+          lastRef = part.ref;
+        }
+        span.append(document.createTextNode(part.text));
+        p.append(span);
+      }
+      fragment.append(p);
+    }
+    article.replaceChildren(fragment);
+    el("prev").disabled = !current.previous;
+    el("next").disabled = !current.next;
+  }
+  function show(data, focusRef, excerpt) {
+    current = data;
+    const book = catalog.find(b => b.slug === data.slug);
+    el("book").value = data.slug;
+    chapterChoices(book, data.chapter.number);
+    el("reader").hidden = false;
+    setStudy(focusRef || data.firstRef, excerpt);
+    render();
+    status("");
+  }
+  async function chapterAt(location, refs = [], ref, excerpt) {
+    const request = ++stamp;
+    status("Loading chapter…");
+    try {
+      const x = await call("read_original_chapter", location);
+      if (request !== stamp) return;
+      const data = x?._meta?.result;
+      if (!data?.ok) throw new Error(data?.error || "The chapter could not be loaded.");
+      highlight = new Set(refs);
+      show(data, ref, excerpt);
+      const next = refs.length && [...el("passage").querySelectorAll("[data-reference]")].find(s => s.dataset.reference === refs[0]);
+      (next || el("reading")).scrollIntoView({block:"start"});
+    } catch (err) { if (request === stamp) { status(err.message); if (current) { el("book").value=current.slug; chapterChoices(catalog.find(x=>x.slug===current.slug), current.chapter.number); } } }
+  }
+  function load(meta) {
+    if (!meta?.catalog?.length || !meta?.initial?.ok || current) return;
+    catalog = meta.catalog;
+    el("book").replaceChildren(...catalog.map(b => opt(b.name,b.slug)));
+    show(meta.initial);
+  }
+  el("book").addEventListener("change", () => {
+    const b = catalog.find(item => item.slug === el("book").value);
+    if (b) void chapterAt({book:b.slug,chapter:b.chapters[0].number});
+  });
+  el("chapter").addEventListener("change", () => void chapterAt({book:el("book").value,chapter:Number(el("chapter").value)}));
+  el("mode").addEventListener("change", render);
+  el("prev").addEventListener("click", () => { if (current?.previous) void chapterAt(current.previous); });
+  el("next").addEventListener("click", () => { if (current?.next) void chapterAt(current.next); });
+  el("jump").addEventListener("submit", async e => {
+    e.preventDefault();
+    const request = ++stamp;
+    status("Finding reference…");
+    try {
+      const x = await call("read_original_passage", {reference:el("reference").value});
+      if (request !== stamp) return;
+      const y = x?.structuredContent;
+      if (!y?.ok) throw new Error(y?.error || "The reference could not be found.");
+      const excerpt = y.verses.map(v => v.reference + " — " + v.text).join("\n");
+      await chapterAt(y.location, y.verses.map(v => v.reference), y.reference,
+        excerpt.length > 650 ? excerpt.slice(0, 650) + "… [excerpt shortened]" : excerpt);
+    } catch (err) { if (request === stamp) status(err.message); }
+  });
+  el("ask").addEventListener("click", () => {
+    if (!selected) return;
+    el("draft").value = "Use Exegesis to help me study " + selected + " in the 1830 Book of Mormon. Use the original-passage tool for wording and the Exegesis tools for context. Separate what the text says from possible interpretations; cite sources and note what isn’t established." +
+      (selectedExcerpt ? "\n\nSelected 1830 text (aligned references):\n" + selectedExcerpt : "");
+    el("draftBox").hidden = false;
+    el("toChat").disabled = !handoff;
+    el("studyStatus").textContent = handoff ? "" : "This host can’t open a draft. Copy the prompt into a chat with Exegesis enabled.";
+    el("draft").focus();
+  });
+  el("toChat").addEventListener("click", async () => {
+    const text = el("draft").value.trim();
+    if (!handoff || !text) return;
+    el("toChat").disabled = true;
+    try {
+      await send("ui/message", {role:"user",content:[{type:"text",text}],_meta:{"openai/message":{target:"new",send:false}}});
+      el("studyStatus").textContent = "Draft opened. Review it in ChatGPT before sending.";
+    } catch { el("studyStatus").textContent = "Couldn’t open a draft here. Copy the prompt instead."; }
+    finally { el("toChat").disabled = !handoff; }
+  });
+  el("copy").addEventListener("click", async () => {
+    const draft = el("draft");
+    try { await navigator.clipboard.writeText(draft.value); el("studyStatus").textContent = "Prompt copied."; }
+    catch { draft.focus(); draft.select(); el("studyStatus").textContent = "Select and copy the prompt using your device."; }
+  });
+  (async () => {
+    if (window.parent === window) { status("Open this panel from the Exegesis plug-in in ChatGPT."); return; }
+    try {
+      const host = await send("ui/initialize",{protocolVersion:"2026-01-26",appInfo:{name:"Scripture Study",version:"0.1.0"},appCapabilities:{}});
+      hydrated = true;
+      handoff = Boolean(host?.hostCapabilities?.experimental?.["openai/message"] || host?.hostCapabilities?.extensions?.["openai/message"]);
+      send("ui/notifications/initialized",{},true);
+      if (initialData) load(initialData);
+      else setTimeout(async () => {
+        if (current) return;
+        try { const x = await call("open_scripture_reader",{}); load(x?._meta); if (!current) status("This host could not load the reader."); }
+        catch (err) { if (!current) status(err.message); }
+      }, 750);
+    } catch (err) { status(err.message + " Reopen the reader to try again."); }
+  })();
+})();
+</script>
+</body>
+</html>

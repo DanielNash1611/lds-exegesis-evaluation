@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "mcp:http": "tsx src/mcp/http-server.ts",
-    "mcp:stdio": "tsx src/mcp/server.ts",
+    "mcp:stdio": "node --import tsx src/mcp/server.ts",
     "start": "tsx src/mcp/http-server.ts",
     "test:built-mcp": "node scripts/smoke-mcp.mjs"
   },

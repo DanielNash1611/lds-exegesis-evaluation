@@ -25,7 +25,8 @@ async function checkProtocol(transport, label) {
     const { tools } = await client.listTools();
     assert.deepEqual(tools.map(tool => tool.name).sort(), [
       "evaluate_exegesis_contract", "fetch_scripture_reference",
-      "find_exegesis_sources", "render_exegesis_result"
+      "find_exegesis_sources", "open_scripture_reader", "read_original_chapter",
+      "read_original_passage", "render_exegesis_result"
     ]);
     assert.ok(tools.every(tool => tool.annotations?.readOnlyHint === true));
     const call = async (name, args) => {
@@ -61,6 +62,15 @@ async function checkProtocol(transport, label) {
     const widget = await client.readResource({ uri });
     assert.equal(widget.contents[0].mimeType, "text/html;profile=mcp-app");
     assert.match(widget.contents[0].text, /Textual Grounding/);
+    const readerUri = "ui://exegesis/original-reader-v1.html";
+    const reader = await client.readResource({ uri: readerUri });
+    assert.match(reader.contents[0].text, /Scripture Study/);
+    const openReader = await client.callTool({ name: "open_scripture_reader", arguments: {} });
+    assert.equal(openReader._meta.catalog.length, 15);
+    assert.equal(openReader._meta.initial.firstRef, "1 Nephi 1:1");
+    const original = await call("read_original_passage", { reference: "Mosiah 2:17" });
+    assert.equal(original.source.edition, "1830 Palmyra first edition");
+    assert.match(original.verses[0].text, /service of your fellow beings/);
     console.log(`PASS built ${label} MCP fixtures, contract, render and widget resource`);
   } finally {
     await client.close();
