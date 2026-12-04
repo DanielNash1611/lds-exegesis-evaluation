@@ -17,6 +17,7 @@
 .nav-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.nav-title h2{margin:0}.nav-work{font:17px/1.3 var(--serif);margin:7px 0 13px}.nav-switch{display:flex;gap:3px;padding:3px;border-radius:8px;background:var(--tint);margin-bottom:10px}.nav-switch button{font-size:12px;line-height:1.25;background:transparent;border-color:transparent;padding:5px 4px;flex:1}.nav-switch button[aria-pressed="true"]{border-color:var(--line);background:var(--surface);color:var(--accent);font-weight:690}.book-list{border-bottom:1px solid var(--line)}.book-section{border-top:1px solid var(--line)}.book-row{display:flex;text-align:left;justify-content:space-between;align-items:center;gap:5px;width:100%;border:0;background:none;padding:7px 6px;font:16px/1.3 var(--serif)}.book-row:hover,.book-row.current{color:var(--accent)}.book-row.current{font-weight:700}.book-row svg{flex:none;color:var(--accent)}.book-row[aria-expanded="true"] svg{transform:rotate(180deg)}.chapter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:3px 1px 9px}.chapter-grid button{min-width:0;padding:4px 1px;min-height:38px;border-color:transparent;background:none;color:var(--muted);font:12px/1.2 var(--serif)}.chapter-grid button:hover{background:var(--paper)}.chapter-grid button[aria-current]{border-color:var(--line);background:var(--tint);color:var(--accent);font-weight:700}.nav-tools{display:grid;gap:9px;margin:10px 0 15px}.nav-inset{position:sticky;top:65px;align-self:start;max-height:calc(100dvh - 65px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #contentsDialog{margin:0;width:min(328px,calc(100vw - 34px));height:100dvh;max-height:100dvh;border:none;border-radius:0;border-right:1px solid var(--line);background:var(--aside);overscroll-behavior:contain}#contentsDialog aside{display:block;max-height:none;height:auto;position:static;border:0;padding:17px 17px 25px}#closeContents{padding:0;width:44px;font-size:20px}#contentsDialog .chapter-grid button{min-height:44px}#chapterTitle:focus:not(:focus-visible){outline:none}
 @media(max-width:720px){.layout aside{display:none}}
+.reading-place{font-size:13px;margin:13px 0 8px;display:flex;align-items:center;gap:6px 13px;flex-wrap:wrap}.reading-place button{background:var(--tint);text-align:left;font-size:13px}.reading-place a{padding:9px 0;font-size:13px;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -40,13 +41,17 @@
   </aside>
   <main class="reader-main" id="reading">
     <div class="help-line"><span class="eyebrow">Palmyra · First edition</span><button id="showNotes" type="button">Highlights</button></div>
+    <div class="reading-place" id="readingPlace" hidden>
+      <button id="resumeReading" type="button">Resume reading</button>
+      <a id="originalHandoff" target="_blank" rel="noopener noreferrer" hidden>Continue in Original Reader ↗</a>
+    </div>
     <p id="selectionHelp" class="muted">Select words, then choose Study selection. You can also study by reference.</p>
     <section class="chapter"><header class="chapter-head"><h1 id="chapterTitle" tabindex="-1"></h1><p id="chapterName" class="chapter-name"></p><p class="muted" id="modernRange"></p></header>
       <article id="passage" aria-label="1830 chapter text" aria-describedby="selectionHelp"></article>
       <nav class="chapter-nav" aria-label="Original chapter navigation"><button id="prev">← Previous</button><button id="next">Next →</button></nav>
       <details><summary>Study by reference or chapter</summary><p id="studyRef"></p><button id="ask" type="button">Study this passage</button></details>
     </section>
-    <details><summary>Sources and edition notes</summary><p>Text and paragraph boundaries follow the first printed edition as transcribed by the Joseph Smith Papers. Verse markers are approximate modern-reference alignments from BYU OpenScripture. Switching views never switches the wording.</p><p><a href="https://www.josephsmithpapers.org/paper-summary/book-of-mormon-1830/1" target="_blank" rel="noopener">1830 edition and facsimile</a> · <a href="https://github.com/BYU-ODH/OpenScripture" target="_blank" rel="noopener">Reference alignment</a></p><p>Independent and unofficial. Highlights are stored in this reader on this browser, not synced with the standalone Original Reader.</p></details>
+    <details><summary>Sources and edition notes</summary><p>Text and paragraph boundaries follow the first printed edition as transcribed by the Joseph Smith Papers. Verse markers are approximate modern-reference alignments from BYU OpenScripture. Switching views never switches the wording.</p><p><a href="https://www.josephsmithpapers.org/paper-summary/book-of-mormon-1830/1" target="_blank" rel="noopener">1830 edition and facsimile</a> · <a href="https://github.com/BYU-ODH/OpenScripture" target="_blank" rel="noopener">Reference alignment</a></p><p>Independent and unofficial. Your reading place and highlights are stored on this browser, not synced with the standalone Original Reader. Continue in Original Reader opens just the saved reference there; it does not send highlights or interpretations.</p></details>
   </main>
 </div>
 <dialog id="contentsDialog" aria-labelledby="contentsTitle"></dialog>
@@ -219,6 +224,80 @@
     el("contents").setAttribute("aria-expanded","false");
   });
   matchMedia("(max-width:720px)").addEventListener("change",e=>{ if (!e.matches) closeContents(); });
+  // The extension keeps one automatic place, independent from study highlights.
+  const placeKey = "original-reader-place/1830-v1";
+  const originalReader = "https://book-of-mormon-original-reader.danielnash.chatgpt.site/";
+  let place, placeTimer, allowScrollAfter = 0, readingParts = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem(placeKey) || "null");
+    if (raw && /^[a-z0-9-]{1,24}$/u.test(raw.book) && Number.isInteger(raw.chapter) && raw.chapter > 0 && raw.chapter <= 114
+        && typeof raw.ref === "string" && raw.ref.length <= 64 && /^\d{1,4}:\d{1,4}$/u.test(raw.anchor)
+        && Number.isFinite(raw.fraction) && raw.fraction >= 0 && raw.fraction <= 1) place = raw;
+  } catch {}
+
+  function updatePlaceControls() {
+    el("readingPlace").hidden = !place;
+    if (!place) return;
+    el("resumeReading").textContent = "Resume · " + place.ref;
+    // Use the exact reference only. No notes or private state are put in the link.
+    const linked = / \d{1,3}:\d{1,3}$/u.test(place.ref);
+    el("originalHandoff").hidden = !linked;
+    if (linked) {
+      const url = new URL(originalReader);
+      url.searchParams.set("work","bom");
+      url.searchParams.set("ref",place.ref);
+      el("originalHandoff").href = url.toString();
+    }
+  }
+  function keepPlace(node, fraction = 0) {
+    if (!node || !current) return;
+    const next = {book:current.slug,chapter:current.chapter.number,anchor:node.dataset.readAnchor,
+      ref:node.dataset.reference || current.firstRef || chapterLabel(),fraction:Math.round(fraction*100)/100};
+    if (place?.book === next.book && place.chapter === next.chapter && place.anchor === next.anchor && place.fraction === next.fraction) return;
+    try { localStorage.setItem(placeKey,JSON.stringify(next)); }
+    catch { return; }
+    place = next;
+    updatePlaceControls();
+  }
+  function readerLine() { return document.querySelector(".top").getBoundingClientRect().bottom + 28; }
+  function restorePlace(saved) {
+    const node = readingParts.find(p => p.dataset.readAnchor === saved.anchor)
+      || readingParts.find(p => p.dataset.reference === saved.ref);
+    if (!node) return;
+    allowScrollAfter = performance.now()+550;
+    const box = node.getBoundingClientRect();
+    window.scrollBy({top:box.top+box.height*saved.fraction-readerLine(),behavior:"instant"});
+  }
+  function capturePlace() {
+    if (!readingParts.length || performance.now() < allowScrollAfter || document.querySelector("dialog[open]")) return;
+    const line = readerLine();
+    const copy = el("passage").getBoundingClientRect();
+    if (copy.top >= window.innerHeight - 24 || copy.bottom < line) return;
+    let anchor = readingParts[0];
+    // Parts are in reading order, so binary-search the last one at the reading line.
+    let l=0,r=readingParts.length-1;
+    while (l<=r) {
+      const m=(l+r)>>1;
+      if (readingParts[m].getBoundingClientRect().top<=line) { anchor=readingParts[m]; l=m+1; }
+      else r=m-1;
+    }
+    const box=anchor.getBoundingClientRect();
+    keepPlace(anchor,Math.max(0,Math.min(1,(line-box.top)/Math.max(1,box.height))));
+  }
+  window.addEventListener("scroll",() => {
+    if (performance.now() < allowScrollAfter) return;
+    clearTimeout(placeTimer);
+    // One write when scrolling settles, not one write per touch event.
+    placeTimer=setTimeout(() => {placeTimer=undefined;capturePlace();},220);
+  },{passive:true});
+  window.addEventListener("pagehide",() => { if (placeTimer) capturePlace(); });
+  async function goToPlace(saved) {
+    if (!saved) return;
+    if (current?.slug === saved.book && current.chapter.number === saved.chapter) restorePlace(saved);
+    else await chapterAt({book:saved.book,chapter:saved.chapter},[],saved.ref,{restore:saved,remember:false});
+  }
+  el("resumeReading").addEventListener("click",() => void goToPlace(place));
+
   function chapterLabel() { return current?.book + " · " + current?.chapter.title; }
   function setStudy(ref) {
     el("studyRef").textContent = ref || chapterLabel();
@@ -241,6 +320,7 @@
       if(paragraph.kind === "preface") p.className = "preface";
       for (const [si, part] of paragraph.parts.entries()) {
         const span = document.createElement("span");
+        span.dataset.readAnchor = pi + ":" + si;
         if (part.ref) {
           span.dataset.reference = part.ref;
           if (highlight.has(part.ref)) span.className = "highlight";
@@ -284,6 +364,7 @@
       fragment.append(p);
     }
     article.replaceChildren(fragment);
+    readingParts = [...article.querySelectorAll("[data-read-anchor]")];
     el("prev").disabled = !current.previous;
     el("next").disabled = !current.next;
   }
@@ -360,7 +441,7 @@
     render();
     status("");
   }
-  async function chapterAt(location, refs = [], ref) {
+  async function chapterAt(location, refs = [], ref, options = {}) {
     const request = ++stamp;
     status("Loading chapter…");
     try {
@@ -368,13 +449,17 @@
       if (request !== stamp) return;
       const data = x?._meta?.result;
       if (!data?.ok) throw new Error(data?.error || "The chapter could not be loaded.");
+      allowScrollAfter = performance.now()+550;
+      clearTimeout(placeTimer); placeTimer = undefined;
       highlight = new Set(refs);
       show(data, ref);
       const next = refs.length && [...el("passage").querySelectorAll("[data-reference]")].find(s => s.dataset.reference === refs[0]);
       const wasDrawer = contentsDialog.open;
       closeContents();
       if (wasDrawer) el("chapterTitle").focus({preventScroll:true});
-      (next || el("reading")).scrollIntoView({block:"start"});
+      if (options.remember !== false) keepPlace(next || readingParts.find(p=>p.dataset.reference===data.firstRef) || readingParts[0]);
+      if (options.restore) restorePlace(options.restore);
+      else (next || el("reading")).scrollIntoView({block:"start"});
       return true;
     } catch (err) { if (request === stamp) { status(err.message); } }
   }
@@ -382,6 +467,8 @@
     if (!meta?.catalog?.length || !meta?.initial?.ok || current) return;
     catalog = meta.catalog;
     show(meta.initial);
+    updatePlaceControls();
+    if (place && catalog.some(b=>b.slug===place.book && b.chapters.some(c=>c.number===place.chapter))) void goToPlace(place);
   }
   el("mode").addEventListener("change", render);
   el("prev").addEventListener("click", () => { if (current?.previous) void chapterAt(current.previous); });
@@ -562,8 +649,9 @@
       button.addEventListener("click", async () => {
         listDialog.close();
         if (n.book !== current.slug || n.chapter !== current.chapter.number) {
-          if (!await chapterAt({book:n.book,chapter:n.chapter})) return;
+          if (!await chapterAt({book:n.book,chapter:n.chapter},[],undefined,{remember:false})) return;
         }
+        allowScrollAfter = performance.now()+550;
         el("passage").querySelector('[data-note="' + n.id + '"]')?.scrollIntoView({block:"center"});
         compose(n);
       });
