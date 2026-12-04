@@ -24,7 +24,7 @@ import { readProjectFileText } from "../services/project-file.js";
 import { configuredReaderBookmarks } from "../services/configured-reader-bookmarks.js";
 import { registerBookmarkTools } from "./reader-bookmark-tools.js";
 import {
-  ORIGINAL_READER_URI, originalChapter, originalPassage, readerLibrary,
+  LEGACY_ORIGINAL_READER_URI, ORIGINAL_READER_URI, originalChapter, originalPassage, readerLibrary,
   readerChapterShape, readerPassageShape, readerSearchShape, readerWorkShape, searchReader
 } from "./original-reader.js";
 
@@ -95,16 +95,18 @@ export function createExegesisMcpServer(recordUsage?: (name: "scripture_fetched"
     })
   );
 
-  registerAppResource(server, "Scripture Reader", ORIGINAL_READER_URI, {
-    title: "Scripture Reader",
-    description: "Browse and search historical scripture editions and carry an exact passage into Exegesis."
-  }, async () => ({
-    contents: [{
-      uri: ORIGINAL_READER_URI, mimeType: RESOURCE_MIME_TYPE,
-      text: readProjectFileText("web/original-reader.html"),
-      _meta: { ui: { csp: { connectDomains: [], resourceDomains: [] } } }
-    }]
-  }));
+  for (const uri of [ORIGINAL_READER_URI, LEGACY_ORIGINAL_READER_URI]) {
+    registerAppResource(server, uri === ORIGINAL_READER_URI ? "Scripture Reader" : "Scripture Reader (previous links)", uri, {
+      title: "Scripture Reader",
+      description: "Browse and search historical scripture editions and carry an exact passage into Exegesis."
+    }, async () => ({
+      contents: [{
+        uri, mimeType: RESOURCE_MIME_TYPE,
+        text: readProjectFileText("web/original-reader.html"),
+        _meta: { ui: { csp: { connectDomains: [], resourceDomains: [] } } }
+      }]
+    }));
+  }
 
   registerAppTool(server, "open_scripture_reader", {
     title: "Scripture Reader",

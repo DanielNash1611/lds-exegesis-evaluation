@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { createExegesisMcpServer } from "../src/mcp/server.js";
-import { ORIGINAL_READER_URI, originalChapter, originalPassage, readerCatalog } from "../src/mcp/original-reader.js";
+import { LEGACY_ORIGINAL_READER_URI, ORIGINAL_READER_URI, originalChapter, originalPassage, readerCatalog } from "../src/mcp/original-reader.js";
 
 describe("Original Reader extension", () => {
   it("covers all 15 books and 114 original chapters with their headings and paragraphs", () => {
@@ -38,6 +38,8 @@ describe("Original Reader extension", () => {
       });
       expect(tools.find(t=>t.name==="read_original_chapter")?._meta?.ui).toMatchObject({visibility:["app"]});
       const widget = await client.readResource({uri:ORIGINAL_READER_URI});
+      const legacy = await client.readResource({uri:LEGACY_ORIGINAL_READER_URI});
+      expect(legacy.contents[0]).toEqual({...widget.contents[0], uri:LEGACY_ORIGINAL_READER_URI});
       expect(widget.contents[0]).toMatchObject({uri:ORIGINAL_READER_URI,mimeType:"text/html;profile=mcp-app"});
       const open = await client.callTool({name:"open_scripture_reader",arguments:{}});
       expect(open._meta).toMatchObject({initial:{ok:true,slug:"1-nephi"}});
