@@ -18,22 +18,34 @@
 #contentsDialog{margin:0;width:min(328px,calc(100vw - 34px));height:100dvh;max-height:100dvh;border:none;border-radius:0;border-right:1px solid var(--line);background:var(--aside);overscroll-behavior:contain}#contentsDialog aside{display:block;max-height:none;height:auto;position:static;border:0;padding:17px 17px 25px}#closeContents{padding:0;width:44px;font-size:20px}#contentsDialog .chapter-grid button{min-height:44px}#chapterTitle:focus:not(:focus-visible){outline:none}
 @media(max-width:720px){.layout aside{display:none}}
 .reading-place{font-size:13px;margin:13px 0 8px;display:flex;align-items:center;gap:6px 13px;flex-wrap:wrap}.reading-place button{background:var(--tint);text-align:left;font-size:13px}.reading-place a{padding:9px 0;font-size:13px;text-underline-offset:3px}
+.format-switch{display:flex;justify-content:center;gap:3px;background:var(--aside);border:1px solid var(--line);border-radius:10px;padding:3px;flex-shrink:0}.format-switch button{font-size:12px;padding:6px 9px;border:1px solid transparent;background:transparent;min-height:34px;white-space:nowrap}.format-switch button[aria-pressed="true"]{background:var(--surface);border-color:var(--line);color:var(--accent);font-weight:650}.top-actions{display:flex;align-items:center;gap:6px}.top-actions button[aria-pressed="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}.float-actions{display:flex;align-items:center}.mobile-only{align-items:center;justify-content:center}#closeContents{padding:0;width:44px;height:44px;min-height:44px;flex:none;line-height:1;border-radius:8px;align-items:center;justify-content:center}#closeContents svg{display:block;flex:none}.nav-title{align-items:center}.text-size-tools{display:grid;grid-template-columns:44px 1fr 44px;gap:4px;align-items:center;margin-top:3px}.text-size-tools output{text-align:center;font-size:12px;color:var(--muted)}.text-size-tools button{font-size:16px;padding:5px}#passage{font-size:calc(clamp(19px,4.8vw,23px) + var(--reader-size-offset,0px))}#passage p.verse{position:relative;margin:0 0 .52em;padding-left:1.8em}#passage .verse-marker{position:absolute;left:0;top:.68em;margin:0;color:var(--accent);font:650 .52em/1 system-ui;user-select:none}#passage .verse-marker::after{content:" "}#passage [data-read-anchor]{scroll-margin-top:calc(var(--reader-top,65px) + 12px)}.nav-inset{top:var(--reader-top,65px);max-height:calc(100dvh - var(--reader-top,65px))}#passage.tap-select,#passage.tap-select *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#passage.tap-select [data-read-anchor]{cursor:crosshair;touch-action:pan-y pinch-zoom}.tap-picked{background:var(--highlight);color:inherit;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}#highlightStatus{position:fixed;z-index:3;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 53px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 22px);margin:0;text-align:center;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:9px;box-shadow:0 3px 16px #0002;color:var(--ink);font-size:13px;pointer-events:none}#highlightStatus.awaiting{bottom:max(16px,env(safe-area-inset-bottom))}
+@media(max-width:720px){.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:7px 11px}.top-actions{grid-column:2;grid-row:1;justify-self:end;gap:4px}.top-actions button{font-size:12px;padding:4px 7px;min-height:44px}.format-switch{grid-column:1/-1;grid-row:2;justify-self:center}.format-switch button{min-height:41px;padding:4px 12px}.branding{min-width:0;gap:4px}.branding strong{font-size:clamp(14px,4vw,19px)}.branding small{font-size:9px}.branding svg{width:17px}#contentsDialog .nav-title{position:sticky;top:-17px;background:var(--aside);z-index:2;padding:3px 0}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="branding"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg><span><strong>Book of Mormon</strong><small>Original Reader</small></span></div>
-  <button id="contents" class="mobile-only" aria-expanded="false" aria-controls="contentsDialog">Contents</button>
+  <div class="format-switch" role="group" aria-label="Reading layout">
+    <button id="paragraphFormat" type="button" aria-pressed="true">1830 paragraphs</button>
+    <button id="verseFormat" type="button" aria-pressed="false">Modern verse layout</button>
+  </div>
+  <div class="top-actions">
+    <button id="tapHighlight" type="button" aria-pressed="false" aria-controls="passage">Highlight</button>
+    <button id="contents" type="button" class="mobile-only" aria-expanded="false" aria-controls="contentsDialog">Contents</button>
+  </div>
 </header>
 <div class="layout" id="reader" hidden>
   <aside id="navigation" class="nav-inset" aria-label="Reader navigation">
-    <div class="nav-title"><h2 id="contentsTitle" class="eyebrow">Contents</h2><button id="closeContents" type="button" class="mobile-only" aria-label="Close contents">×</button></div>
+    <div class="nav-title"><h2 id="contentsTitle" class="eyebrow">Contents</h2><button id="closeContents" type="button" class="mobile-only" aria-label="Close contents"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
     <p class="nav-work">Book of Mormon</p>
     <div class="nav-switch" role="group" aria-label="Chapter numbering">
       <button id="originalNav" type="button" aria-pressed="true">Original chapters</button><button id="modernNav" type="button" aria-pressed="false">Modern</button>
     </div>
     <div class="nav-tools">
-      <label class="select view-mode"><span class="field-label">Reading view</span><select id="mode"><option value="original">Original paragraphs</option><option value="markers">Show familiar verse markers</option></select></label>
+      <div role="group" aria-labelledby="sizeLabel">
+        <span id="sizeLabel" class="field-label">Text size</span>
+        <div class="text-size-tools"><button id="sizeDown" type="button" aria-label="Decrease text size">A−</button><output id="sizeValue" aria-live="polite">Default</output><button id="sizeUp" type="button" aria-label="Increase text size">A+</button></div>
+      </div>
       <form id="jump"><label class="field-label" for="reference">Jump to a reference</label><div class="jump"><input placeholder="Mosiah 2:17" id="reference" maxlength="64" required><button type="submit">Go</button></div></form>
     </div>
     <p class="status" id="navStatus" role="status"></p>
@@ -45,17 +57,18 @@
       <button id="resumeReading" type="button">Resume reading</button>
       <a id="originalHandoff" target="_blank" rel="noopener noreferrer" hidden>Continue in Original Reader ↗</a>
     </div>
-    <p id="selectionHelp" class="muted">Select words, then choose Study selection. You can also study by reference.</p>
+    <p id="selectionHelp" class="muted">Tap Highlight, then choose a verse or a range. You can also select exact words with a mouse.</p>
     <section class="chapter"><header class="chapter-head"><h1 id="chapterTitle" tabindex="-1"></h1><p id="chapterName" class="chapter-name"></p><p class="muted" id="modernRange"></p></header>
       <article id="passage" aria-label="1830 chapter text" aria-describedby="selectionHelp"></article>
       <nav class="chapter-nav" aria-label="Original chapter navigation"><button id="prev">← Previous</button><button id="next">Next →</button></nav>
       <details><summary>Study by reference or chapter</summary><p id="studyRef"></p><button id="ask" type="button">Study this passage</button></details>
     </section>
-    <details><summary>Sources and edition notes</summary><p>Text and paragraph boundaries follow the first printed edition as transcribed by the Joseph Smith Papers. Verse markers are approximate modern-reference alignments from BYU OpenScripture. Switching views never switches the wording.</p><p><a href="https://www.josephsmithpapers.org/paper-summary/book-of-mormon-1830/1" target="_blank" rel="noopener">1830 edition and facsimile</a> · <a href="https://github.com/BYU-ODH/OpenScripture" target="_blank" rel="noopener">Reference alignment</a></p><p>Independent and unofficial. Your reading place and highlights are stored on this browser, not synced with the standalone Original Reader. Continue in Original Reader opens just the saved reference there; it does not send highlights or interpretations.</p></details>
+    <details><summary>Sources and edition notes</summary><p>Text and paragraph boundaries follow the first printed edition as transcribed by the Joseph Smith Papers. Verse markers are approximate modern-reference alignments from BYU OpenScripture. The modern verse layout changes the layout and numbering, not the 1830 wording.</p><p><a href="https://www.josephsmithpapers.org/paper-summary/book-of-mormon-1830/1" target="_blank" rel="noopener">1830 edition and facsimile</a> · <a href="https://github.com/BYU-ODH/OpenScripture" target="_blank" rel="noopener">Reference alignment</a></p><p>Independent and unofficial. Your reading place and highlights are stored on this browser, not synced with the standalone Original Reader. Continue in Original Reader opens just the saved reference there; it does not send highlights or interpretations.</p></details>
   </main>
 </div>
 <dialog id="contentsDialog" aria-labelledby="contentsTitle"></dialog>
 <p class="status" id="status" role="status" style="padding-inline:16px">Opening the reader…</p>
+<p id="highlightStatus" role="status" hidden></p>
 <button id="selectionAction" class="primary" type="button" hidden>Study selection</button>
 <dialog id="studyDialog" aria-labelledby="studyHeading"><div class="panel">
   <header class="panel-head"><div><p class="eyebrow">Study with Exegesis</p><h2 id="studyHeading">Your interpretation</h2></div><button id="closeStudy" class="close" type="button" aria-label="Close study">×</button></header>
@@ -84,6 +97,47 @@
   const el = id => document.getElementById(id);
   let index = 0, catalog = [], current, highlight = new Set(), stamp = 0;
   let handoff = false, sampling = false, hydrated = false, initialData;
+  const readingPrefKey = "original-reader-view/1830-v1";
+  let format = "paragraphs", sizeStep = 0, tapMode = false, startTap = null;
+  try {
+    const pref = JSON.parse(localStorage.getItem(readingPrefKey) || "{}");
+    if (pref.format === "verses") format = "verses";
+    if (Number.isInteger(pref.sizeStep)) sizeStep = Math.max(-2,Math.min(5,pref.sizeStep));
+  } catch {}
+  function savePreferences() {
+    try { localStorage.setItem(readingPrefKey,JSON.stringify({format,sizeStep})); } catch {}
+  }
+  function setReadingControls() {
+    el("paragraphFormat").setAttribute("aria-pressed",String(format==="paragraphs"));
+    el("verseFormat").setAttribute("aria-pressed",String(format==="verses"));
+    el("passage").style.setProperty("--reader-size-offset",String(sizeStep*2)+"px");
+    el("sizeDown").disabled = sizeStep<=-2;
+    el("sizeUp").disabled = sizeStep>=5;
+    el("sizeValue").value = sizeStep ? (sizeStep > 0 ? "+" : "") + (sizeStep*2) + " px" : "Default";
+  }
+  setReadingControls();
+  const top = document.querySelector(".top");
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--reader-top", top.offsetHeight+"px");
+  }).observe(top);
+  function switchFormat(next) {
+    if (next === format) return;
+    const anchor = visibleAnchor();
+    format=next; setReadingControls(); savePreferences(); render();
+    if (anchor) restorePlace(anchor);
+    if (tapMode) stopTap();
+  }
+  el("paragraphFormat").addEventListener("click",()=>switchFormat("paragraphs"));
+  el("verseFormat").addEventListener("click",()=>switchFormat("verses"));
+  function resizeText(increment) {
+    const anchor = visibleAnchor();
+    sizeStep=Math.max(-2,Math.min(5,sizeStep+increment));
+    setReadingControls(); savePreferences();
+    if (anchor) restorePlace(anchor);
+  }
+  el("sizeDown").addEventListener("click",()=>resizeText(-1));
+  el("sizeUp").addEventListener("click",()=>resizeText(1));
+
   const storeKey = "original-reader-study/1830-v1";
   let notes = {}, selectedRange, active, storageOK = true, analyzing = new Set();
   try {
@@ -268,11 +322,11 @@
     const box = node.getBoundingClientRect();
     window.scrollBy({top:box.top+box.height*saved.fraction-readerLine(),behavior:"instant"});
   }
-  function capturePlace() {
-    if (!readingParts.length || performance.now() < allowScrollAfter || document.querySelector("dialog[open]")) return;
+  function visibleAnchor() {
+    if (!readingParts.length) return null;
     const line = readerLine();
     const copy = el("passage").getBoundingClientRect();
-    if (copy.top >= window.innerHeight - 24 || copy.bottom < line) return;
+    if (copy.top >= line || copy.bottom < line) return null;
     let anchor = readingParts[0];
     // Parts are in reading order, so binary-search the last one at the reading line.
     let l=0,r=readingParts.length-1;
@@ -282,7 +336,13 @@
       else r=m-1;
     }
     const box=anchor.getBoundingClientRect();
-    keepPlace(anchor,Math.max(0,Math.min(1,(line-box.top)/Math.max(1,box.height))));
+    return {node:anchor,anchor:anchor.dataset.readAnchor,ref:anchor.dataset.reference,
+      fraction:Math.max(0,Math.min(1,(line-box.top)/Math.max(1,box.height)))};
+  }
+  function capturePlace() {
+    if (performance.now() < allowScrollAfter || document.querySelector("dialog[open]")) return;
+    const at = visibleAnchor();
+    if (at) keepPlace(at.node,at.fraction);
   }
   window.addEventListener("scroll",() => {
     if (performance.now() < allowScrollAfter) return;
@@ -301,8 +361,7 @@
   function chapterLabel() { return current?.book + " · " + current?.chapter.title; }
   function setStudy(ref) {
     el("studyRef").textContent = ref || chapterLabel();
-    selectedRange = null;
-    el("selectionAction").hidden = true;
+    stopTap();
   }
   function render() {
     if (!current) return;
@@ -311,26 +370,36 @@
     el("chapterName").textContent = chapter.title;
     el("modernRange").textContent = chapter.modernRange;
     const article = el("passage");
-    const markers = el("mode").value === "markers";
+    const verses = format === "verses";
     const fragment = document.createDocumentFragment();
     const anchored = Object.values(notes).filter(n => n.book === current.slug && n.chapter === chapter.number);
-    let lastRef = null;
+    let p = null, blockKey = null;
+    const focusMarks = new Set();
+    const numberFor = reference => reference.slice(current.book.length + 1);
     for (const [pi, paragraph] of chapter.paragraphs.entries()) {
-      const p = document.createElement("p");
-      if(paragraph.kind === "preface") p.className = "preface";
       for (const [si, part] of paragraph.parts.entries()) {
+        const ref = part.ref;
+        const group = verses && ref ? "ref:"+ref : "p:"+pi;
+        if (group !== blockKey) {
+          p = document.createElement("p");
+          p.dataset.paragraph = String(pi);
+          if (paragraph.kind === "preface" && !ref) p.className = "preface";
+          else if (verses && ref) {
+            p.className = "verse";
+            p.dataset.verse = ref;
+            const marker = document.createElement("sup");
+            marker.className = "verse-marker";
+            marker.textContent = numberFor(ref);
+            p.append(marker);
+          }
+          fragment.append(p);
+          blockKey = group;
+        } else if (verses && si === 0) p.append(document.createTextNode(" "));
         const span = document.createElement("span");
         span.dataset.readAnchor = pi + ":" + si;
-        if (part.ref) {
-          span.dataset.reference = part.ref;
-          if (highlight.has(part.ref)) span.className = "highlight";
-          if (markers && part.ref !== lastRef) {
-            const sup = document.createElement("sup");
-            sup.className = "marker";
-            sup.textContent = part.ref.replace(current.book + " ", "");
-            span.append(sup);
-          }
-          lastRef = part.ref;
+        if (ref) {
+          span.dataset.reference = ref;
+          if (highlight.has(ref)) span.className = "highlight";
         }
         const key = pi + ":" + si;
         const highlights = anchored.flatMap(note => note.ranges.filter(r => r.key === key && Number.isInteger(r.start) && Number.isInteger(r.end) && r.start >= 0 && r.end <= part.text.length && r.end > r.start)
@@ -343,7 +412,8 @@
           node.textContent = part.text.slice(start,end);
           if (id) {
             node.dataset.note = id;
-            if (!fragment.querySelector('[data-note="' + id + '"]') && !p.querySelector('[data-note="' + id + '"]') && !span.querySelector('[data-note="' + id + '"]')) {
+            if (!focusMarks.has(id)) {
+              focusMarks.add(id);
               node.tabIndex = 0;
               node.setAttribute("role","button");
               node.setAttribute("aria-label","Open study highlight: " + notes[id].ref);
@@ -361,7 +431,6 @@
         chunk(at,part.text.length);
         p.append(span);
       }
-      fragment.append(p);
     }
     article.replaceChildren(fragment);
     readingParts = [...article.querySelectorAll("[data-read-anchor]")];
@@ -417,15 +486,70 @@
     return Object.values(notes).find(n => n.book === candidate.book && n.chapter === candidate.chapter && n.ranges.some(old => candidate.ranges.some(next => old.key === next.key && old.start < next.end && next.start < old.end)));
   }
   document.addEventListener("selectionchange", () => {
-    if (el("studyDialog").open || el("notesDialog").open) return;
+    if (tapMode || el("studyDialog").open || el("notesDialog").open) return;
     selectedRange = selection();
     el("selectionAction").hidden = !selectedRange;
   });
   el("selectionAction").addEventListener("pointerdown", e => e.preventDefault());
   el("selectionAction").addEventListener("click", () => { if (selectedRange) compose(selectedRange); });
+  function stopTap() {
+    tapMode=false; startTap=null; selectedRange=null;
+    el("tapHighlight").setAttribute("aria-pressed","false");
+    el("tapHighlight").textContent="Highlight";
+    el("passage").classList.remove("tap-select");
+    el("highlightStatus").hidden=true;
+    el("selectionAction").hidden=true;
+    for (const n of el("passage").querySelectorAll(".tap-picked")) n.classList.remove("tap-picked");
+  }
+  el("tapHighlight").addEventListener("click",() => {
+    if (!current) return;
+    if (tapMode) { stopTap(); return; }
+    tapMode=true; startTap=null; selectedRange=null;
+    el("selectionAction").hidden=true;
+    el("tapHighlight").setAttribute("aria-pressed","true");
+    el("tapHighlight").textContent="Cancel";
+    el("passage").classList.add("tap-select");
+    el("highlightStatus").hidden=false;
+    el("highlightStatus").classList.add("awaiting");
+    el("highlightStatus").textContent="Tap a verse to start a highlight.";
+    window.getSelection()?.removeAllRanges();
+  });
+  el("passage").addEventListener("contextmenu",e=>{if(tapMode)e.preventDefault();});
+  function tapUnit(target) {
+    const verseGroup = target.closest("[data-verse]");
+    let part = target.closest("[data-read-anchor]") || verseGroup?.querySelector("[data-read-anchor]") || target.closest("[data-paragraph]")?.querySelector("[data-read-anchor]");
+    const n=readingParts.indexOf(part);
+    if (n<0) return null;
+    const key = item => item.dataset.reference ? "ref:" + item.dataset.reference : "para:" + item.dataset.readAnchor.split(":")[0];
+    const id=key(part);let first=n,last=n;
+    while(first>0 && key(readingParts[first-1])===id) first--;
+    while(last<readingParts.length-1 && key(readingParts[last+1])===id) last++;
+    return {first,last};
+  }
   el("passage").addEventListener("click", e => {
-    const mark = e.target.closest("[data-note]");
-    if (mark && window.getSelection()?.isCollapsed !== false) compose(notes[mark.dataset.note]);
+    const mark=e.target.closest("[data-note]");
+    if (!tapMode) {
+      if (mark && !selection()) compose(notes[mark.dataset.note]);
+      return;
+    }
+    const point=tapUnit(e.target);
+    if (!point) return;
+    const first=Math.min(point.first,startTap?.first ?? point.first);
+    const last=Math.max(point.last,startTap?.last ?? point.last);
+    const parts=readingParts.slice(first,last+1);
+    const ranges=parts.flatMap(node=>[...node.querySelectorAll("[data-part]")]);
+    selectedRange=passageFrom(ranges,n=>({start:0,end:n.textContent.length}));
+    if (!startTap) startTap=point;
+    for (const n of el("passage").querySelectorAll(".tap-picked")) n.classList.remove("tap-picked");
+    if (selectedRange) {
+      const markedKeys=new Set(selectedRange.ranges.map(r=>r.key));
+      for (const node of parts) if (markedKeys.has(node.dataset.readAnchor)) node.classList.add("tap-picked");
+    }
+    el("selectionAction").hidden=!selectedRange;
+    el("highlightStatus").classList.toggle("awaiting",!selectedRange);
+    el("highlightStatus").textContent=selectedRange ?
+      selectedRange.ref + (selectedRange.shortened ? " · selection shortened" : " · Tap an end verse or Study selection.") :
+      "Tap a verse to start a highlight.";
   });
   el("passage").addEventListener("keydown", e => {
     const mark = e.target.closest("[data-note]");
@@ -470,7 +594,6 @@
     updatePlaceControls();
     if (place && catalog.some(b=>b.slug===place.book && b.chapters.some(c=>c.number===place.chapter))) void goToPlace(place);
   }
-  el("mode").addEventListener("change", render);
   el("prev").addEventListener("click", () => { if (current?.previous) void chapterAt(current.previous); });
   el("next").addEventListener("click", () => { if (current?.next) void chapterAt(current.next); });
   el("jump").addEventListener("submit", e => { e.preventDefault(); void jumpTo(el("reference").value); });
@@ -496,6 +619,7 @@
   function compose(passage) {
     if (!passage) return;
     const found = passage.id ? passage : overlapping(passage);
+    stopTap();
     active = found || passage;
     delete el("remove").dataset.confirm;
     returnFocus = document.activeElement;
