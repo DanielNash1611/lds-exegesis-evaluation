@@ -21,9 +21,11 @@ import {
   renderExegesisResult
 } from "./tools.js";
 import { readProjectFileText } from "../services/project-file.js";
+import { configuredReaderBookmarks } from "../services/configured-reader-bookmarks.js";
+import { registerBookmarkTools } from "./reader-bookmark-tools.js";
 import {
-  ORIGINAL_READER_URI, originalChapter, originalPassage, originalSource,
-  readerCatalog, readerChapterShape, readerPassageShape
+  ORIGINAL_READER_URI, originalChapter, originalPassage, readerLibrary,
+  readerChapterShape, readerPassageShape, readerSearchShape, readerWorkShape, searchReader
 } from "./original-reader.js";
 
 const READ_ONLY_ANNOTATIONS = {
@@ -50,6 +52,9 @@ export function createExegesisMcpServer(recordUsage?: (name: "scripture_fetched"
     { name: "lds-exegesis-evaluation-assistant", version: "0.1.0" },
     { instructions: EXEGESIS_SERVER_INSTRUCTIONS, maxToolInputElements: INPUT_LIMITS.elements }
   );
+
+  const bookmarkStore = configuredReaderBookmarks();
+  if (bookmarkStore) registerBookmarkTools(server, bookmarkStore);
 
   registerAppResource(
     server,
@@ -92,7 +97,7 @@ export function createExegesisMcpServer(recordUsage?: (name: "scripture_fetched"
 
   registerAppResource(server, "Scripture Reader", ORIGINAL_READER_URI, {
     title: "Scripture Reader",
-    description: "Read the 1830 Book of Mormon and carry a passage into Exegesis."
+    description: "Browse and search historical scripture editions and carry an exact passage into Exegesis."
   }, async () => ({
     contents: [{
       uri: ORIGINAL_READER_URI, mimeType: RESOURCE_MIME_TYPE,
@@ -103,7 +108,7 @@ export function createExegesisMcpServer(recordUsage?: (name: "scripture_fetched"
 
   registerAppTool(server, "open_scripture_reader", {
     title: "Scripture Reader",
-    description: "Open the 1830 Book of Mormon reader and start a passage study with Exegesis.",
+    description: "Open the historical scripture library and start a passage study with Exegesis.",
     inputSchema: {},
     annotations: READ_ONLY_ANNOTATIONS,
     _meta: {
@@ -111,29 +116,51 @@ export function createExegesisMcpServer(recordUsage?: (name: "scripture_fetched"
       "openai/ui": { entrypoints: [{ type: "global" }, { type: "thread" }] }
     }
   }, async () => ({
-    content: [{ type: "text" as const, text: "Opened the 1830 Scripture Reader." }],
-    _meta: { catalog: readerCatalog(), source: originalSource, initial: originalChapter("1-nephi", 1) }
+    content: [{ type: "text" as const, text: "Opened the Scripture Reader." }],
+    _meta: { ...readerLibrary(), bookmarkSyncEnabled: Boolean(bookmarkStore) }
   }));
 
   registerAppTool(server, "read_original_chapter", {
     title: "Read an original chapter",
-    description: "Loads one of the original 1830 chapters for the Scripture Reader.",
+    description: "Loads one historical chapter or a source link in the chosen work.",
     inputSchema: readerChapterShape,
     annotations: READ_ONLY_ANNOTATIONS,
     _meta: { ui: { visibility: ["app"] } }
-  }, async ({book, chapter}) => {
-    const result = originalChapter(book, chapter);
+  }, async ({book, chapter, work}) => {
+    const result = originalChapter(book, chapter, work);
     return { content: [{ type: "text" as const, text: result.ok ? "Chapter loaded." : result.error }], _meta: { result } };
   });
 
+  registerAppTool(server, "read_scripture_catalog", {
+    title: "Open a historical scripture edition",
+    description: "Lists the books, chapters and provenance for one work without returning the whole text.",
+    inputSchema: readerWorkShape,
+    annotations: READ_ONLY_ANNOTATIONS,
+    _meta: { ui: { visibility: ["app"] } }
+  }, async ({work}) => ({
+    content: [{type:"text" as const,text:"Opened scripture contents."}],
+    _meta: readerLibrary(work)
+  }));
+
+  registerAppTool(server, "search_scripture_reader", {
+    title: "Find a scripture passage",
+    description: "Search the chosen historical work or the library by exact verse text or familiar reference.",
+    inputSchema: readerSearchShape,
+    annotations: READ_ONLY_ANNOTATIONS,
+    _meta: { ui: { visibility: ["app"] } }
+  }, async ({query,work,scope}) => {
+    const result=searchReader(query,work,scope);
+    return { content: [{type:"text" as const,text:result.ok?"Search complete.":result.error}], _meta:{result} };
+  });
+
   server.registerTool("read_original_passage", {
-    title: "Read a passage in the 1830 edition",
-    description: "Read up to twelve Book of Mormon verses in one familiar chapter as found in the original 1830 edition. Cite the edition and distinguish approximate verse alignment from the modern wording.",
+    title: "Read a passage in a historical edition",
+    description: "Read up to twelve verses in one familiar chapter in the selected historical edition. Work IDs: bom (1830 Book of Mormon; default), dc (1835 D&C), dc1833 (1833 revelations), pearl (1851 Pearl of Great Price), bible (1873 Cambridge Paragraph Bible). Cite the actual edition and distinguish the reference alignment from the wording.",
     inputSchema: readerPassageShape,
     annotations: READ_ONLY_ANNOTATIONS
-  }, async ({reference}) => {
-    const result = originalPassage(reference);
-    return textResult(result.ok ? `Retrieved ${result.reference} from the 1830 edition.` : result.error, result);
+  }, async ({reference,work}) => {
+    const result = originalPassage(reference,work);
+    return textResult(result.ok ? `Retrieved ${result.reference} from ${result.source.edition}.` : result.error, result);
   });
 
   server.registerTool(

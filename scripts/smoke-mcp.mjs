@@ -26,7 +26,7 @@ async function checkProtocol(transport, label) {
     assert.deepEqual(tools.map(tool => tool.name).sort(), [
       "evaluate_exegesis_contract", "fetch_scripture_reference",
       "find_exegesis_sources", "open_scripture_reader", "read_original_chapter",
-      "read_original_passage", "render_exegesis_result"
+      "read_original_passage", "read_scripture_catalog", "render_exegesis_result", "search_scripture_reader"
     ]);
     assert.ok(tools.every(tool => tool.annotations?.readOnlyHint === true));
     const call = async (name, args) => {
@@ -71,6 +71,11 @@ async function checkProtocol(transport, label) {
     const original = await call("read_original_passage", { reference: "Mosiah 2:17" });
     assert.equal(original.source.edition, "1830 Palmyra first edition");
     assert.match(original.verses[0].text, /service of your fellow beings/);
+    const bible = await client.callTool({name:"read_scripture_catalog",arguments:{work:"bible"}});
+    assert.equal(bible._meta.catalog.length,66);
+    assert.equal(bible._meta.initial.firstRef,"Genesis 1:1");
+    const search = await client.callTool({name:"search_scripture_reader",arguments:{query:"Jn 3:16",work:"bible",scope:"work"}});
+    assert.equal(search._meta.result.results[0].reference,"John 3:16");
     console.log(`PASS built ${label} MCP fixtures, contract, render and widget resource`);
   } finally {
     await client.close();

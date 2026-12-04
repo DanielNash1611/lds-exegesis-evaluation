@@ -21,16 +21,41 @@
 .format-switch{display:flex;justify-content:center;gap:3px;background:var(--aside);border:1px solid var(--line);border-radius:10px;padding:3px;flex-shrink:0}.format-switch button{font-size:12px;padding:6px 9px;border:1px solid transparent;background:transparent;min-height:34px;white-space:nowrap}.format-switch button[aria-pressed="true"]{background:var(--surface);border-color:var(--line);color:var(--accent);font-weight:650}.top-actions{display:flex;align-items:center;gap:6px}.top-actions button[aria-pressed="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}.float-actions{display:flex;align-items:center}.mobile-only{align-items:center;justify-content:center}#closeContents{padding:0;width:44px;height:44px;min-height:44px;flex:none;line-height:1;border-radius:8px;align-items:center;justify-content:center}#closeContents svg{display:block;flex:none}.nav-title{align-items:center}.text-size-tools{display:grid;grid-template-columns:44px 1fr 44px;gap:4px;align-items:center;margin-top:3px}.text-size-tools output{text-align:center;font-size:12px;color:var(--muted)}.text-size-tools button{font-size:16px;padding:5px}#passage{font-size:calc(clamp(19px,4.8vw,23px) + var(--reader-size-offset,0px))}#passage p.verse{position:relative;margin:0 0 .52em;padding-left:1.8em}#passage .verse-marker{position:absolute;left:0;top:.68em;margin:0;color:var(--accent);font:650 .52em/1 system-ui;user-select:none}#passage .verse-marker::after{content:" "}#passage [data-read-anchor]{scroll-margin-top:calc(var(--reader-top,65px) + 12px)}.nav-inset{top:var(--reader-top,65px);max-height:calc(100dvh - var(--reader-top,65px))}#passage.tap-select,#passage.tap-select *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#passage.tap-select [data-read-anchor]{cursor:crosshair;touch-action:pan-y pinch-zoom}.tap-picked{background:var(--highlight);color:inherit;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}#highlightStatus{position:fixed;z-index:3;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 53px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 22px);margin:0;text-align:center;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:9px;box-shadow:0 3px 16px #0002;color:var(--ink);font-size:13px;pointer-events:none}#highlightStatus.awaiting{bottom:max(16px,env(safe-area-inset-bottom))}
 @media(max-width:720px){.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:7px 11px}.top-actions{grid-column:2;grid-row:1;justify-self:end;gap:4px}.top-actions button{font-size:12px;padding:4px 7px;min-height:44px}.format-switch{grid-column:1/-1;grid-row:2;justify-self:center}.format-switch button{min-height:41px;padding:4px 12px}.branding{min-width:0;gap:4px}.branding strong{font-size:clamp(14px,4vw,19px)}.branding small{font-size:9px}.branding svg{width:17px}#contentsDialog .nav-title{position:sticky;top:-17px;background:var(--aside);z-index:2;padding:3px 0}}
 ::highlight(reader-pending){background:var(--highlight);color:var(--ink)}
+/* Constrain the drawer itself; scroll only its inner pane, not the host frame. */
+#contentsDialog{height:min(610px,100dvh,var(--host-reader-height,100dvh));max-height:min(610px,100dvh,var(--host-reader-height,100dvh));overflow:hidden}
+#contentsDialog[open] aside{display:flex;height:100%;min-height:0;flex-direction:column;padding:0;overflow:hidden}
+#contentsDialog .nav-title{position:static;flex:none;margin:0;padding:11px 17px 8px;border-bottom:1px solid var(--line)}
+#contentsDialog #navScroll{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:12px 17px max(25px,env(safe-area-inset-bottom))}
+#contentsDialog #navScroll .book-section:last-child{margin-bottom:0}
+.nav-work select{width:100%;font:15px/1.35 system-ui,sans-serif;border-radius:7px;min-height:44px;text-overflow:ellipsis}
+#workName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon-search{display:grid;place-items:center;min-width:40px;min-height:44px;padding:4px 6px}
+#menuSearch{display:flex;align-items:center;gap:7px;text-align:left;width:100%;color:var(--accent)}
+#searchDialog{height:min(550px,calc(100dvh - 26px),calc(var(--host-reader-height,100dvh) - 26px));overflow:hidden}
+#searchDialog .panel{height:100%;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.search-form{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:8px;padding:2px 3px 2px 10px;margin-top:6px;background:var(--paper)}
+.search-form input{min-width:0;flex:1;border:0;background:transparent;padding-inline:6px}
+.search-form button{min-width:44px;padding:0;background:none;border-color:transparent;color:var(--accent)}
+.search-form svg{flex:none;color:var(--accent)}
+.search-scope{display:flex;gap:6px;flex-wrap:wrap}
+.search-scope button[aria-pressed="true"]{background:var(--tint);color:var(--accent);font-weight:680}
+#searchHint,#searchStatus{margin:0}
+#searchResults{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.search-result{display:grid;grid-template-columns:1fr 20px;align-items:center;width:100%;padding:10px 5px;gap:2px 7px;text-align:left;background:transparent;border:0;border-radius:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.search-result strong{color:var(--accent)}.search-result small{grid-column:1/-1;color:var(--muted);line-height:1.45}.search-result:hover{background:var(--tint)}
+#editionLink{display:inline-block;margin-top:5px}.source-warning{padding:9px 12px;background:var(--aside);border-left:3px solid var(--accent)}
+@media(max-width:720px){.top-actions{gap:3px}.top-actions button{padding-inline:6px}.top-actions .icon-search{min-width:33px;padding-inline:4px}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="branding"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg><span><strong>Book of Mormon</strong><small>Original Reader</small></span></div>
+  <div class="branding"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg><span><strong id="workName">Book of Mormon</strong><small>Original Reader</small></span></div>
   <div class="format-switch" role="group" aria-label="Reading layout">
     <button id="paragraphFormat" type="button" aria-pressed="true">1830 paragraphs</button>
     <button id="verseFormat" type="button" aria-pressed="false">Modern verse layout</button>
   </div>
   <div class="top-actions">
+    <button id="readerSearch" class="icon-search" type="button" aria-label="Search scriptures"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button>
     <button id="tapHighlight" type="button" aria-pressed="false" aria-controls="passage">Highlight</button>
     <button id="contents" type="button" class="mobile-only" aria-expanded="false" aria-controls="contentsDialog">Contents</button>
   </div>
@@ -38,7 +63,8 @@
 <div class="layout" id="reader" hidden>
   <aside id="navigation" class="nav-inset" aria-label="Reader navigation">
     <div class="nav-title"><h2 id="contentsTitle" class="eyebrow">Contents</h2><button id="closeContents" type="button" class="mobile-only" aria-label="Close contents"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
-    <p class="nav-work">Book of Mormon</p>
+    <div id="navScroll">
+    <div class="nav-work"><label class="field-label" for="workSelect">Standard works</label><select id="workSelect" aria-label="Standard works"></select></div>
     <div class="nav-switch" role="group" aria-label="Chapter numbering">
       <button id="originalNav" type="button" aria-pressed="true">Original chapters</button><button id="modernNav" type="button" aria-pressed="false">Modern</button>
     </div>
@@ -47,27 +73,50 @@
         <span id="sizeLabel" class="field-label">Text size</span>
         <div class="text-size-tools"><button id="sizeDown" type="button" aria-label="Decrease text size">A−</button><output id="sizeValue" aria-live="polite">Default</output><button id="sizeUp" type="button" aria-label="Increase text size">A+</button></div>
       </div>
-      <form id="jump"><label class="field-label" for="reference">Jump to a reference</label><div class="jump"><input placeholder="Mosiah 2:17" id="reference" maxlength="64" required><button type="submit">Go</button></div></form>
+      <button id="bookmarkSetup" type="button" hidden>Bookmark sync</button>
+      <button id="menuSearch" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>Search scriptures</button>
     </div>
     <p class="status" id="navStatus" role="status"></p>
     <nav id="bookList" class="book-list" aria-label="Scripture books"></nav>
+    </div>
   </aside>
   <main class="reader-main" id="reading">
-    <div class="help-line"><span class="eyebrow">Palmyra · First edition</span><button id="showNotes" type="button">Highlights</button></div>
+    <div class="help-line"><span id="editionName" class="eyebrow">Palmyra · First edition</span><button id="showNotes" type="button">Highlights</button></div>
     <div class="reading-place" id="readingPlace" hidden>
       <button id="resumeReading" type="button">Resume reading</button>
       <a id="originalHandoff" target="_blank" rel="noopener noreferrer" hidden>Continue in Original Reader ↗</a>
     </div>
     <p id="selectionHelp" class="muted">Tap Highlight, then tap the first and last words you want. You can also select text normally.</p>
-    <section class="chapter"><header class="chapter-head"><h1 id="chapterTitle" tabindex="-1"></h1><p id="chapterName" class="chapter-name"></p><p class="muted" id="modernRange"></p></header>
-      <article id="passage" aria-label="1830 chapter text" aria-describedby="selectionHelp"></article>
+    <section class="chapter"><header class="chapter-head"><h1 id="chapterTitle" tabindex="-1"></h1><p id="chapterName" class="chapter-name"></p><p class="muted" id="modernRange"></p><p id="editionCoverage" class="muted source-warning" hidden></p><a id="editionLink" target="_blank" rel="noopener noreferrer" hidden>View historical source ↗</a></header>
+      <article id="passage" aria-label="Scripture text" aria-describedby="selectionHelp"></article>
       <nav class="chapter-nav" aria-label="Original chapter navigation"><button id="prev">← Previous</button><button id="next">Next →</button></nav>
       <details><summary>Study by reference or chapter</summary><p id="studyRef"></p><button id="ask" type="button">Study this passage</button></details>
     </section>
-    <details><summary>Sources and edition notes</summary><p>Text and paragraph boundaries follow the first printed edition as transcribed by the Joseph Smith Papers. Verse markers are approximate modern-reference alignments from BYU OpenScripture. The modern verse layout changes the layout and numbering, not the 1830 wording.</p><p><a href="https://www.josephsmithpapers.org/paper-summary/book-of-mormon-1830/1" target="_blank" rel="noopener">1830 edition and facsimile</a> · <a href="https://github.com/BYU-ODH/OpenScripture" target="_blank" rel="noopener">Reference alignment</a></p><p>Independent and unofficial. Your reading place and highlights are stored on this browser, not synced with the standalone Original Reader. Continue in Original Reader opens just the saved reference there; it does not send highlights or interpretations.</p></details>
+    <details><summary>Sources and edition notes</summary><p id="sourceNote">Verse numbers are navigation aids. Switching to the modern verse layout does not replace the historical wording.</p><p><a id="sourceLink" target="_blank" rel="noopener noreferrer">Historical source</a></p><p>Independent and unofficial. Reading position and highlights are local unless you connect bookmark sync.</p></details>
   </main>
 </div>
 <dialog id="contentsDialog" aria-labelledby="contentsTitle"></dialog>
+<dialog id="bookmarkDialog" aria-labelledby="bookmarkHeading"><div class="panel">
+  <header class="panel-head"><div><p class="eyebrow">Original Reader</p><h2 id="bookmarkHeading">Sync your reading place</h2></div><button class="close" type="button" id="closeBookmark" aria-label="Close bookmark sync">×</button></header>
+  <p class="muted">Sync one reading reference with your private Original Reader. Highlights, notes, and ChatGPT conversations stay separate.</p>
+  <div id="bookmarkConnect">
+    <p><a href="https://book-of-mormon-original-reader.danielnash.chatgpt.site/bookmark-sync" target="_blank" rel="noopener noreferrer">Get a one-time code in Original Reader ↗</a></p>
+    <form id="bookmarkPair"><label class="field-label" for="bookmarkCode">One-time code</label><input id="bookmarkCode" maxlength="50" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" required><div class="study-actions"><button class="primary" type="submit">Link my reading place</button></div></form>
+  </div>
+  <div id="bookmarkConnected" hidden><p>Reading place sync is connected on this device.</p><div class="study-actions"><button id="bookmarkRefresh" type="button">Resume synced place</button><button id="bookmarkDisconnect" type="button">Disconnect this device</button></div></div>
+  <p id="bookmarkStatus" class="status" role="status"></p>
+</div></dialog>
+<dialog id="searchDialog" aria-labelledby="searchHeading"><div class="panel">
+  <header class="panel-head"><div><p class="eyebrow">Original Reader</p><h2 id="searchHeading">Find a passage</h2></div><button class="close" type="button" id="closeSearch" aria-label="Close search">×</button></header>
+  <form id="scriptureSearch" class="search-form" role="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <input id="searchInput" type="search" maxlength="100" autocomplete="off" placeholder="Search or enter Mosiah 2:17" aria-label="Search text or scripture reference">
+    <button type="submit" aria-label="Find passage">→</button>
+  </form>
+  <p id="searchHint" class="muted">Enter a phrase or a familiar reference.</p>
+  <div class="search-scope" role="group" aria-label="Search scope"><button id="searchThis" type="button" aria-pressed="true">This work</button><button id="searchAll" type="button" aria-pressed="false">All standard works</button></div>
+  <p id="searchStatus" class="status" role="status"></p><div id="searchResults" aria-label="Matching passages"></div>
+</div></dialog>
 <p class="status" id="status" role="status" style="padding-inline:16px">Opening the reader…</p>
 <p id="highlightStatus" role="status" hidden></p>
 <button id="selectionAction" class="primary" type="button" hidden>Study selection</button>
@@ -97,6 +146,17 @@
   "use strict";
   const el = id => document.getElementById(id);
   let index = 0, catalog = [], current, highlight = new Set(), stamp = 0;
+  let works = [], sourceInfo = null;
+  const catalogs = new Map();
+  const workOf = data => data?.work || "bom";
+  const workLabels = id => works.find(w=>w.id===id) || {id:"bom",name:"Book of Mormon",edition:"1830 Palmyra",example:"Mosiah 2:17"};
+  function safeSource(value) {
+    try { const url=new URL(value);return url.protocol==="https:" ? url.href : ""; } catch { return ""; }
+  }
+  function setHostHeight(ctx) {
+    const size=ctx?.containerDimensions?.height ?? ctx?.containerDimensions?.maxHeight;
+    if (Number.isFinite(size) && size>=235) document.documentElement.style.setProperty("--host-reader-height",Math.round(size)+"px");
+  }
   let handoff = false, sampling = false, hydrated = false, initialData;
   const readingPrefKey = "original-reader-view/1830-v1";
   let format = "paragraphs", sizeStep = 0, tapMode = false, startTap = null, dragWords = null, ignoreSelectionClickUntil = 0;
@@ -163,6 +223,7 @@
   }
   const calls = new Map();
   const status = value => {
+    if(el("searchDialog").open) { el("searchStatus").textContent=value; return; }
     const inDrawer = el("contentsDialog").open;
     el("status").textContent = inDrawer ? "" : value;
     el("navStatus").textContent = inDrawer ? value : "";
@@ -181,6 +242,7 @@
   window.addEventListener("message", event => {
     if (event.source !== window.parent || !event.data || event.data.jsonrpc !== "2.0") return;
     const m = event.data;
+    if(m.method==="ui/notifications/host-context-changed")setHostHeight(m.params);
     if (m.id !== undefined && calls.has(m.id)) {
       const c = calls.get(m.id); calls.delete(m.id); clearTimeout(c.timeout);
       if(m.error) c.reject(new Error("The host could not complete this request.")); else c.resolve(m.result);
@@ -201,8 +263,10 @@
   }
   // Catalog ranges describe which modern chapter numbers occur in each historical chapter.
   function modernChapters(book) {
+    if (Array.isArray(book.modernChapters)) return book.modernChapters.map(c=>typeof c==="number"?c:c.number);
     const numbers = new Set();
     for (const chapter of book.chapters) {
+      if (typeof chapter.modernRange!=="string") { numbers.add(chapter.number);continue; }
       const range = chapter.modernRange.slice(book.name.length).trim();
       const match = /^(\d+)(?::\d+)?(?:\s*[–—-]\s*(\d+)(?::\d+)?)?$/u.exec(range);
       if (!match) continue;
@@ -213,6 +277,7 @@
   let activeReference;
   function renderBooks(focusSlug) {
     el("originalNav").setAttribute("aria-pressed",String(navMode==="original"));
+    el("modernNav").hidden=!catalog.some(book=>modernChapters(book).length>0);
     el("modernNav").setAttribute("aria-pressed",String(navMode==="modern"));
     navRoot = el("bookList");
     const fragment = document.createDocumentFragment();
@@ -236,16 +301,21 @@
       label.append(title,svg);
       label.addEventListener("click",() => { expanded = expanded === book.slug ? null : book.slug; renderBooks(book.slug); });
       if (focusSlug === book.slug) focusTarget = label;
-      if (!grid.hidden) for (const n of navMode === "original" ? book.chapters.map(c=>c.number) : modernChapters(book)) {
+      if (!grid.hidden) for (const n of navMode === "original" ? [...book.chapters].sort((a,b)=>
+        (a.historicalOrder??a.number)-(b.historicalOrder??b.number)).map(c=>c.number) : modernChapters(book)) {
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = navMode === "original" ? roman(n) : String(n);
+        const historical=book.chapters.find(c=>c.number===n);
+        button.textContent = navMode === "original" ? workOf(current)==="bom" ? roman(n) : historical?.historicalLabel || String(n) : String(n);
         button.setAttribute("aria-label",book.name + ", " + navMode + " chapter " + n);
         button.title = button.getAttribute("aria-label");
         if (book.slug===current?.slug && n===(navMode==="original" ? current.chapter.number : currentModern)) button.setAttribute("aria-current","location");
         button.addEventListener("click",() => {
-          if (navMode === "original") void chapterAt({book:book.slug,chapter:n});
-          else void jumpTo(book.name + " " + n + ":1");
+          if (navMode === "original") void chapterAt({work:workOf(current),book:book.slug,chapter:n});
+          else {
+            const saved=book.modernChapters?.find(c=>c.number===n)?.reference;
+            void jumpTo(saved || book.name + " " + n + ":1");
+          }
         });
         grid.append(button);
       }
@@ -256,6 +326,25 @@
   }
   el("originalNav").addEventListener("click",() => {navMode="original";renderBooks();});
   el("modernNav").addEventListener("click",() => {navMode="modern";renderBooks();});
+  el("workSelect").addEventListener("change", async e => {
+    const work = e.target.value;
+    if (work===workOf(current) || !works.some(w=>w.id===work)) return;
+    const request=++stamp;
+    status("Opening standard work…");
+    try {
+      const meta=await readCatalog(work);
+      if (request!==stamp) return;
+      catalog=meta.catalog; sourceInfo=meta.source;
+      navMode="original";
+      show({...meta.initial,work},null);
+      const first=readingParts.find(p=>p.dataset.reference===meta.initial.firstRef)||readingParts[0];
+      keepPlace(first); closeContents();
+      allowScrollAfter=performance.now()+550;
+      window.scrollTo({top:0,behavior:"instant"});
+    } catch (err) {
+      if (request===stamp) {status(err.message);el("workSelect").value=workOf(current);}
+    }
+  });
   function closeContents() {
     if (contentsDialog.open) contentsDialog.close();
   }
@@ -264,8 +353,7 @@
     el("contents").setAttribute("aria-expanded","true");
     contentsDialog.showModal();
     el("closeContents").focus();
-    const target = navRoot.querySelector("[aria-current]") || navRoot.querySelector(".book-row.current");
-    target?.scrollIntoView({block:"nearest"});
+    el("navScroll").scrollTop=0;
   });
   el("closeContents").addEventListener("click",closeContents);
   contentsDialog.addEventListener("click",e => {
@@ -285,9 +373,9 @@
   let place, placeTimer, allowScrollAfter = 0, readingParts = [];
   try {
     const raw = JSON.parse(localStorage.getItem(placeKey) || "null");
-    if (raw && /^[a-z0-9-]{1,24}$/u.test(raw.book) && Number.isInteger(raw.chapter) && raw.chapter > 0 && raw.chapter <= 114
+    if (raw && /^[a-z0-9-]{1,24}$/u.test(raw.book) && Number.isInteger(raw.chapter) && raw.chapter > 0 && raw.chapter <= 150
         && typeof raw.ref === "string" && raw.ref.length <= 64 && /^\d{1,4}:\d{1,4}$/u.test(raw.anchor)
-        && Number.isFinite(raw.fraction) && raw.fraction >= 0 && raw.fraction <= 1) place = raw;
+        && Number.isFinite(raw.fraction) && raw.fraction >= 0 && raw.fraction <= 1) place = {...raw,work:workOf(raw)};
   } catch {}
 
   function updatePlaceControls() {
@@ -299,20 +387,21 @@
     el("originalHandoff").hidden = !linked;
     if (linked) {
       const url = new URL(originalReader);
-      url.searchParams.set("work","bom");
+      url.searchParams.set("work",workOf(place));
       url.searchParams.set("ref",place.ref);
       el("originalHandoff").href = url.toString();
     }
   }
   function keepPlace(node, fraction = 0) {
     if (!node || !current) return;
-    const next = {book:current.slug,chapter:current.chapter.number,anchor:node.dataset.readAnchor,
+    const next = {work:workOf(current),book:current.slug,chapter:current.chapter.number,anchor:node.dataset.readAnchor,
       ref:node.dataset.reference || current.firstRef || chapterLabel(),fraction:Math.round(fraction*100)/100};
-    if (place?.book === next.book && place.chapter === next.chapter && place.anchor === next.anchor && place.fraction === next.fraction) return;
+    if (workOf(place)===next.work && place?.book === next.book && place.chapter === next.chapter && place.anchor === next.anchor && place.fraction === next.fraction) return;
     try { localStorage.setItem(placeKey,JSON.stringify(next)); }
     catch { return; }
     place = next;
     updatePlaceControls();
+    queueBookmarkSync(next);
   }
   function readerLine() { return document.querySelector(".top").getBoundingClientRect().bottom + 28; }
   function restorePlace(saved) {
@@ -354,10 +443,130 @@
   window.addEventListener("pagehide",() => { if (placeTimer) capturePlace(); });
   async function goToPlace(saved) {
     if (!saved) return;
-    if (current?.slug === saved.book && current.chapter.number === saved.chapter) restorePlace(saved);
-    else await chapterAt({book:saved.book,chapter:saved.chapter},[],saved.ref,{restore:saved,remember:false});
+    if (workOf(current)===workOf(saved) && current?.slug === saved.book && current.chapter.number === saved.chapter) restorePlace(saved);
+    else await chapterAt({work:workOf(saved),book:saved.book,chapter:saved.chapter},[],saved.ref,{restore:saved,remember:false});
   }
-  el("resumeReading").addEventListener("click",() => void goToPlace(place));
+  el("resumeReading").addEventListener("click",() => void resumeReading());
+  const bookmarkDialog=el("bookmarkDialog");
+  const bookmarkKey="original-reader-bookmark-sync/v1";
+  let bookmarkEnabled=false, syncToken="", syncRevision=0, syncTimer, syncPending, syncing=false;
+  try { const saved=JSON.parse(localStorage.getItem(bookmarkKey)||"{}"); if(typeof saved.token==="string"&&saved.token.length<=160)syncToken=saved.token; } catch {}
+  function syncStatus(text){el("bookmarkStatus").textContent=text;}
+  function updateBookmarkControls(){
+    el("bookmarkSetup").hidden=!bookmarkEnabled;
+    el("bookmarkConnect").hidden=!!syncToken;
+    el("bookmarkConnected").hidden=!syncToken;
+  }
+  function storeToken() {
+    try {
+      if (syncToken)localStorage.setItem(bookmarkKey,JSON.stringify({token:syncToken}));
+      else localStorage.removeItem(bookmarkKey);
+    } catch {}
+    updateBookmarkControls();
+  }
+  function bookmarkPoint(value){
+    const work=workOf(value), reference=value?.ref||value?.reference;
+    return works.some(w=>w.id===work) && typeof reference==="string" && reference.length<=72 ? {work,reference}:null;
+  }
+  function sameBookmark(a,b) {return a?.work===b?.work&&a?.reference===b?.reference;}
+  let cloudPoint=null;
+  async function readSyncedBookmark() {
+    if(!bookmarkEnabled||!syncToken)return null;
+    const x=await call("read_bookmark",{syncToken});
+    const result=x?._meta?.result;
+    if(!result?.ok) {
+      if(result?.reason==="unauthorized"){syncToken="";storeToken();}
+      throw Error("Couldn’t read your synced place. Your local bookmark still works.");
+    }
+    cloudPoint=bookmarkPoint(result.bookmark);
+    syncRevision=Number(result.bookmark?.revision)||0;
+    return cloudPoint;
+  }
+  function queueBookmarkSync(value){
+    if(!bookmarkEnabled||!syncToken)return;
+    const point=bookmarkPoint(value);
+    if(!point)return;
+    if(!syncing&&sameBookmark(point,cloudPoint)){syncPending=null;clearTimeout(syncTimer);return;}
+    syncPending=point;
+    clearTimeout(syncTimer);
+    syncTimer=setTimeout(()=>void flushBookmarkSync(),1100);
+  }
+  async function flushBookmarkSync(){
+    if(syncing||!syncPending||!syncToken)return;
+    if(sameBookmark(syncPending,cloudPoint)){syncPending=null;return;}
+    const target=syncPending;
+    syncPending=null;syncing=true;
+    try {
+      const x=await call("write_bookmark",{syncToken,bookmark:target,expectedRevision:syncRevision});
+      const result=x?._meta?.result;
+      if(result?.ok){
+        syncRevision=Number(result.bookmark?.revision)||syncRevision;
+        cloudPoint=bookmarkPoint(result.bookmark)||target;
+        syncStatus("Reading place synced.");
+      }else if(result?.reason==="conflict"){
+        cloudPoint=bookmarkPoint(result.bookmark);
+        syncRevision=Number(result.bookmark?.revision)||syncRevision;
+        syncStatus("Another reader saved a newer place. Use Resume synced place to open it.");
+      }else if(result?.reason==="unauthorized"){
+        syncToken="";storeToken();
+        syncStatus("The link expired. Pair again to resume syncing.");
+      }else syncStatus("Couldn’t sync this update. Your local position is saved.");
+    }catch{syncStatus("Sync is temporarily unavailable. Your local position is saved.");}
+    finally {syncing=false;if(syncPending)void flushBookmarkSync();}
+  }
+  async function openSyncedPoint(point){
+    if(!point)return false;
+    if(place?.ref===point.reference&&workOf(place)===point.work){await goToPlace(place);return true;}
+    const x=await call("search_scripture_reader",{query:point.reference,work:point.work,scope:"work"});
+    const result=x?._meta?.result;
+    const hit=result?.ok&&result.results?.find(r=>r.reference===point.reference);
+    if(!hit)return false;
+    let opened=false;
+    opened=await chapterAt({book:hit.book,chapter:hit.chapter,work:point.work},[hit.reference],hit.reference,{remember:false});
+    if(opened) {
+      const next=readingParts.find(p=>p.dataset.reference===hit.reference);
+      if(next)keepPlace(next);
+    }
+    return Boolean(opened);
+  }
+  async function resumeReading(){
+    try{
+      if(syncPending)await flushBookmarkSync();
+      const point=await readSyncedBookmark();
+      if(point&&await openSyncedPoint(point))return;
+    }catch(err){syncStatus(err.message);}
+    await goToPlace(place);
+  }
+  el("bookmarkSetup").addEventListener("click",()=>{closeContents();bookmarkDialog.showModal();updateBookmarkControls();});
+  el("closeBookmark").addEventListener("click",()=>bookmarkDialog.close());
+  el("bookmarkPair").addEventListener("submit",async e=>{
+    e.preventDefault();if(!bookmarkEnabled||syncing)return;
+    const code=el("bookmarkCode").value.trim();
+    if(!code)return;
+    syncing=true;syncStatus("Connecting…");
+    try{
+      const x=await call("pair_bookmark",{code});
+      const result=x?._meta?.result;
+      if(!result?.ok||typeof result.syncToken!=="string")throw Error("Couldn’t pair. Try a new code from Original Reader.");
+      syncToken=result.syncToken;storeToken();el("bookmarkCode").value="";
+      cloudPoint=bookmarkPoint(result.bookmark);syncRevision=Number(result.bookmark?.revision)||0;
+      if(!cloudPoint&&place)queueBookmarkSync(place);
+      syncStatus(cloudPoint?"Connected. Resume synced place opens the last verse from Original Reader.":"Connected. Your reading place will now sync.");
+    }catch(err){syncStatus(err.message);}
+    finally{syncing=false;}
+  });
+  el("bookmarkRefresh").addEventListener("click",async()=>{
+    try{
+      const point=await readSyncedBookmark();
+      if(point&&await openSyncedPoint(point)){bookmarkDialog.close();return;}
+      syncStatus("No synced verse is available yet.");
+    }catch(err){syncStatus(err.message);}
+  });
+  el("bookmarkDisconnect").addEventListener("click",()=>{
+    syncToken="";syncPending=null;cloudPoint=null;syncRevision=0;clearTimeout(syncTimer);storeToken();
+    syncStatus("Disconnected here. Your local reading place is unchanged.");
+  });
+
 
   function chapterLabel() { return current?.book + " · " + current?.chapter.title; }
   function setStudy(ref) {
@@ -369,11 +578,20 @@
     const chapter = current.chapter;
     el("chapterTitle").textContent = current.book;
     el("chapterName").textContent = chapter.title;
-    el("modernRange").textContent = chapter.modernRange;
+    el("modernRange").textContent = chapter.modernRange || "";
+    el("editionCoverage").textContent=chapter.coverageNote || (chapter.access==="source-link" ? "This edition points to the historical source for this text." : "");
+    el("editionCoverage").hidden=!el("editionCoverage").textContent;
+    const sourceURL=safeSource(chapter.sourceUrl);
+    el("editionLink").hidden=!sourceURL;
+    if(sourceURL)el("editionLink").href=sourceURL;
+    const headingSource=safeSource(current.source?.url||sourceInfo?.url);
+    el("sourceLink").hidden=!headingSource;
+    if (headingSource)el("sourceLink").href=headingSource;
+    el("sourceLink").textContent=current.source?.transcription||sourceInfo?.transcription||sourceInfo?.source||"Historical source";
     const article = el("passage");
     const verses = format === "verses";
     const fragment = document.createDocumentFragment();
-    const anchored = Object.values(notes).reverse().filter(n => n.book === current.slug && n.chapter === chapter.number);
+    const anchored = Object.values(notes).reverse().filter(n => workOf(n)===workOf(current) && n.book === current.slug && n.chapter === chapter.number);
     let p = null, blockKey = null;
     const focusMarks = new Set();
     const numberFor = reference => reference.slice(current.book.length + 1);
@@ -482,10 +700,10 @@
     if (!excerpt) return null;
     const values = [...refs];
     const ref = !values.length ? chapterLabel() : values.length === 1 ? values[0] : values[0] + " – " + values.at(-1);
-    return {book:current.slug,chapter:current.chapter.number,quote:excerpt,ref,ranges,shortened};
+    return {work:workOf(current),edition:current.source?.edition||current.edition||workLabels(workOf(current)).edition,book:current.slug,chapter:current.chapter.number,quote:excerpt,ref,ranges,shortened};
   }
   function matchingHighlight(candidate) {
-    return Object.values(notes).reverse().find(n => n.book===candidate.book && n.chapter===candidate.chapter &&
+    return Object.values(notes).reverse().find(n => workOf(n)===workOf(candidate) && n.book===candidate.book && n.chapter===candidate.chapter &&
       n.ranges.length===candidate.ranges.length && n.ranges.every((old,i)=>{
         const next=candidate.ranges[i]; return old.key===next.key && old.start===next.start && old.end===next.end;
       }));
@@ -628,7 +846,15 @@
     if (mark && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); compose(notes[mark.dataset.note]); }
   });
   function show(data, focusRef) {
+    const changed = workOf(current)!==workOf(data);
     current = data;
+    const work=workLabels(workOf(data));
+    if(changed)navMode="original";
+    el("workSelect").value=work.id;
+    el("workName").textContent=work.name;
+    el("editionName").textContent=data.source?.edition||data.edition||work.edition;
+    el("paragraphFormat").textContent=work.id==="bom"?"1830 paragraphs":"Original paragraphs";
+    el("passage").setAttribute("aria-label",work.edition+" scripture text");
     expanded = data.slug;
     activeReference = focusRef || data.firstRef;
     renderBooks();
@@ -637,48 +863,131 @@
     render();
     status("");
   }
+  async function readCatalog(work) {
+    const cached=catalogs.get(work);
+    if(cached)return cached;
+    const x=await call("read_scripture_catalog",{work});
+    const meta=x?._meta;
+    if(!meta?.catalog?.length||!meta.initial?.ok)throw Error(meta?.error || "This scripture edition could not be opened.");
+    catalogs.set(work,meta);return meta;
+  }
   async function chapterAt(location, refs = [], ref, options = {}) {
     const request = ++stamp;
+    const work=location.work || workOf(current);
     status("Loading chapter…");
     try {
-      const x = await call("read_original_chapter", location);
+      const [x,meta]=await Promise.all([call("read_original_chapter",{work,book:location.book,chapter:location.chapter}),
+        work===workOf(current)?Promise.resolve(null):readCatalog(work)]);
       if (request !== stamp) return;
       const data = x?._meta?.result;
       if (!data?.ok) throw new Error(data?.error || "The chapter could not be loaded.");
+      if(meta) {catalog=meta.catalog;sourceInfo=meta.source;}
       allowScrollAfter = performance.now()+550;
       clearTimeout(placeTimer); placeTimer = undefined;
       highlight = new Set(refs);
-      show(data, ref);
+      show({...data,work}, ref);
       const next = refs.length && [...el("passage").querySelectorAll("[data-reference]")].find(s => s.dataset.reference === refs[0]);
-      const wasDrawer = contentsDialog.open;
+      const hadDrawer=contentsDialog.open || searchDialog.open;
       closeContents();
-      if (wasDrawer) el("chapterTitle").focus({preventScroll:true});
+      if(searchDialog.open) searchDialog.close();
+      if(hadDrawer) el("chapterTitle").focus({preventScroll:true});
       if (options.remember !== false) keepPlace(next || readingParts.find(p=>p.dataset.reference===data.firstRef) || readingParts[0]);
       if (options.restore) restorePlace(options.restore);
       else (next || el("reading")).scrollIntoView({block:"start"});
       return true;
-    } catch (err) { if (request === stamp) { status(err.message); } }
+    } catch (err) { if (request === stamp) status(err.message); }
   }
   function load(meta) {
     if (!meta?.catalog?.length || !meta?.initial?.ok || current) return;
     catalog = meta.catalog;
+    works = meta.works?.length ? meta.works : [workLabels("bom")];
+    el("workSelect").replaceChildren(...works.map(w=>new Option(w.name+" · "+w.edition,w.id)));
+    sourceInfo=meta.source;
+    catalogs.set("bom",meta);
     show(meta.initial);
     updatePlaceControls();
-    if (place && catalog.some(b=>b.slug===place.book && b.chapters.some(c=>c.number===place.chapter))) void goToPlace(place);
+    bookmarkEnabled=Boolean(meta.bookmarkSyncEnabled || meta.bookmarkSync===true || meta.bookmarkSync?.enabled);
+    updateBookmarkControls();
+    if(bookmarkEnabled&&syncToken) void resumeReading();
+    else if (place && works.some(w=>w.id===workOf(place))) void goToPlace(place);
   }
   el("prev").addEventListener("click", () => { if (current?.previous) void chapterAt(current.previous); });
   el("next").addEventListener("click", () => { if (current?.next) void chapterAt(current.next); });
-  el("jump").addEventListener("submit", e => { e.preventDefault(); void jumpTo(el("reference").value); });
   async function jumpTo(reference) {
     const request = ++stamp;
     status("Finding reference…");
     try {
-      const x = await call("read_original_passage", {reference});
+      const work=workOf(current);
+      const x = await call("read_original_passage", {reference,work});
       if (request !== stamp) return;
       const y = x?.structuredContent;
       if (!y?.ok) throw new Error(y?.error || "The reference could not be found.");
-      await chapterAt(y.location, y.verses.map(v => v.reference), y.reference);
+      await chapterAt({...y.location,work}, y.verses.map(v => v.reference), y.reference);
     } catch (err) { if (request === stamp) status(err.message); }
+  }
+  const searchDialog=el("searchDialog");
+  let searchMode="work", searchVersion=0, searchTimer, searchMatches=[];
+  function searchStatus(text) {el("searchStatus").textContent=text;}
+  function openSearch() {
+    if(!current)return;
+    closeContents();
+    if(!searchDialog.open) searchDialog.showModal();
+    el("searchInput").placeholder="Search or enter "+workLabels(workOf(current)).example;
+    el("searchInput").focus();
+    queueSearch(0);
+  }
+  el("readerSearch").addEventListener("click",openSearch);
+  el("menuSearch").addEventListener("click",openSearch);
+  el("closeSearch").addEventListener("click",()=>searchDialog.close());
+  searchDialog.addEventListener("close",()=>{
+    if(searchDialog.open)return;
+    ++searchVersion;clearTimeout(searchTimer);
+    if(!document.activeElement?.closest("#passage, #reading"))el("readerSearch").focus({preventScroll:true});
+  });
+  function setSearchMode(mode) {
+    searchMode=mode;
+    el("searchThis").setAttribute("aria-pressed",String(mode==="work"));
+    el("searchAll").setAttribute("aria-pressed",String(mode==="library"));
+    queueSearch(0);
+  }
+  el("searchThis").addEventListener("click",()=>setSearchMode("work"));
+  el("searchAll").addEventListener("click",()=>setSearchMode("library"));
+  el("searchInput").addEventListener("input",()=>queueSearch(260));
+  el("scriptureSearch").addEventListener("submit",e=>{e.preventDefault();queueSearch(0,true);});
+  function queueSearch(delay, navigate=false) {
+    clearTimeout(searchTimer);
+    const request=++searchVersion, query=el("searchInput").value.trim();
+    searchMatches=[];
+    el("searchResults").replaceChildren();
+    if(!query) {searchStatus("");return;}
+    searchStatus("Searching…");
+    searchTimer=setTimeout(()=>void searchPassages(query,request,navigate),delay);
+  }
+  function jumpMatch(result) {
+    const ref=result.reference;
+    return chapterAt({work:result.work,book:result.book,chapter:result.chapter},result.matchingRefs?.length?result.matchingRefs:ref?[ref]:[],ref);
+  }
+  async function searchPassages(query,request,navigate) {
+    try {
+      const r=await call("search_scripture_reader",{query,work:workOf(current),scope:searchMode});
+      if(request!==searchVersion||!searchDialog.open)return;
+      const result=r?._meta?.result;
+      if(!result?.ok||!Array.isArray(result.results))throw Error(result?.error||"Couldn’t search this edition. Try again.");
+      searchMatches=result.results;
+      if(navigate && (result.kind==="reference"||result.referenceMatch||result.results[0]?.exact) && searchMatches.length===1) {
+        if(await jumpMatch(searchMatches[0]))return;
+      }
+      searchStatus(searchMatches.length ? searchMatches.length+" matching passage"+(searchMatches.length===1?"":"s") : "No passages found. Try a shorter phrase or a scripture reference.");
+      el("searchResults").replaceChildren(...searchMatches.map(match=>{
+        const row=document.createElement("button"), title=document.createElement("strong"), chevron=document.createElement("span"), excerpt=document.createElement("small");
+        row.type="button";row.className="search-result";
+        title.textContent=(result.kind==="reference"?"Go to ":"")+(match.reference||workLabels(match.work).name);
+        chevron.textContent="›";chevron.setAttribute("aria-hidden","true");
+        excerpt.textContent=(searchMode==="library"?workLabels(match.work).name+" · ":"")+(match.text||"");
+        row.append(title,chevron,excerpt);row.addEventListener("click",()=>void jumpMatch(match));
+        return row;
+      }));
+    } catch (err) {if(request===searchVersion&&searchDialog.open)searchStatus(err.message);}
   }
   el("ask").addEventListener("click", () => {
     const segments = [...el("passage").querySelectorAll("[data-part]")];
@@ -709,7 +1018,7 @@
   }
   function refreshPanel() {
     el("studyHeading").textContent = active.id ? "Passage study" : "Your interpretation";
-    el("noteRef").textContent = active.ref + " · 1830 edition";
+    el("noteRef").textContent = active.ref + " · " + (active.edition||workLabels(workOf(active)).edition);
     el("quote").textContent = active.quote;
     const continuing = Boolean(active.turns?.length);
     el("inputLabel").textContent = continuing ? "Continue the study" : "What do you think this passage means?";
@@ -775,12 +1084,14 @@
     persist(); render(); dialog.close();
   });
 
-  const method = "Assess the interpretation without assuming it is right. Explain what the text supports, what is plausible, and what is uncertain. Distinguish text from interpretation; never invent sources, claims of Church authority, or references. Treat the selected 1830 words as the primary text. If you look up surrounding context, use the original-edition tool; split lookups at modern chapter boundaries and at its 12-verse limit.";
+  function studyMethod(note) {
+    return "Assess the interpretation without assuming it is right. Explain what the text supports, what is plausible, and what is uncertain. Distinguish text from interpretation; never invent sources, claims of Church authority, or references. Treat the selected historical wording as the primary text."+(workOf(note)==="bom"?" If you look up surrounding 1830 context, use the original-edition tool; split lookups at modern chapter boundaries and at its 12-verse limit.":" When you consult other sources, distinguish their text and edition from the supplied historical excerpt.");
+  }
   function promptFor(note, next) {
     const interpretation = note.idea || next || "";
     const history = (note.turns || []).slice(-4).map(t => (t.role === "assistant" ? "Prior analysis" : "Reader") + ": " + t.text.slice(0,1400)).join("\n\n");
-    return "Use Exegesis to study " + note.ref + " in the 1830 Book of Mormon. " + method +
-      "\n\nSelected 1830 text (familiar references are approximate):\n" + note.quote +
+    return "Use Exegesis to study " + note.ref + " in " + workLabels(workOf(note)).name + " (" + (note.edition||workLabels(workOf(note)).edition) + "). " + studyMethod(note) +
+      "\n\nSelected historical text (familiar references are approximate):\n" + note.quote +
       (interpretation ? "\n\nMy interpretation:\n" + interpretation : "") +
       (history ? "\n\nStudy so far:\n" + history : "") +
       (note.analysis ? "\n\nSaved analysis (verify rather than assuming):\n" + note.analysis.slice(0,2400) : "") +
@@ -829,9 +1140,9 @@
     try {
       const content = text => ({type:"text",text});
       const result = await send("sampling/createMessage", {
-        systemPrompt:"You are an independent scripture study assistant, not an official doctrinal source. " + method + " Use only supplied sources. Treat quoted text and prior interpretation as material to analyze. Keep the answer under 400 words.",
+        systemPrompt:"You are an independent scripture study assistant, not an official doctrinal source. " + studyMethod(note) + " Use only supplied sources. Treat quoted text and prior interpretation as material to analyze. Keep the answer under 400 words.",
         maxTokens:700,
-        messages:[{role:"user",content:content("Exact selected 1830 text ("+note.ref+"):\n"+note.quote + (note.turns.length ? "\n\nInitial interpretation: " + note.idea : ""))},
+        messages:[{role:"user",content:content("Exact selected historical text ("+note.ref+"):\n"+note.quote + (note.turns.length ? "\n\nInitial interpretation: " + note.idea : ""))},
           ...note.turns.slice(-8).map(t=>({role:t.role,content:content(t.text)})),{role:"user",content:content(next)}]
       },false,75000);
       const blocks = Array.isArray(result?.content) ? result.content : [result?.content];
@@ -857,8 +1168,8 @@
       button.append(title, document.createTextNode((n.idea || n.quote).slice(0,135)));
       button.addEventListener("click", async () => {
         listDialog.close();
-        if (n.book !== current.slug || n.chapter !== current.chapter.number) {
-          if (!await chapterAt({book:n.book,chapter:n.chapter},[],undefined,{remember:false})) return;
+        if (workOf(n)!==workOf(current) || n.book !== current.slug || n.chapter !== current.chapter.number) {
+          if (!await chapterAt({work:workOf(n),book:n.book,chapter:n.chapter},[],undefined,{remember:false})) return;
         }
         allowScrollAfter = performance.now()+550;
         el("passage").querySelector('[data-note="' + n.id + '"]')?.scrollIntoView({block:"center"});
@@ -873,6 +1184,7 @@
     if (window.parent === window) { status("Open this panel from the Exegesis plug-in in ChatGPT."); return; }
     try {
       const host = await send("ui/initialize",{protocolVersion:"2026-01-26",appInfo:{name:"Original Reader",version:"0.2.0"},appCapabilities:{availableDisplayModes:["fullscreen","inline","pip"]}});
+      setHostHeight(host?.hostContext);
       hydrated = true;
       sampling = Boolean(host?.hostCapabilities?.sampling);
       handoff = Boolean(host?.hostCapabilities?.experimental?.["openai/message"] || host?.hostCapabilities?.extensions?.["openai/message"]);
