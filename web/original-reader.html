@@ -13,27 +13,35 @@
 #selectionAction{position:fixed;z-index:3;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);box-shadow:0 6px 28px #0003;max-width:calc(100% - 25px);white-space:nowrap}dialog{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:0;width:min(calc(100vw - 26px),580px);max-height:calc(100dvh - 22px);box-shadow:0 14px 80px #0003}dialog::backdrop{background:#17211866}.panel{padding:18px clamp(16px,4vw,27px);overflow-wrap:anywhere}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.panel-head h2{font:500 28px/1.1 var(--serif);margin:4px 0}.panel-head p{margin:0}.close{font-size:20px;padding:0;width:44px;flex:none}.quote{margin:13px 0;border-left:3px solid var(--accent);padding:4px 11px;font:17px/1.5 var(--serif);white-space:pre-wrap;max-height:28dvh;overflow:auto}.panel textarea,.panel input{width:100%;background:var(--paper)}.panel textarea{min-height:97px;resize:vertical}.study-actions{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.study-actions button,.study-actions a{font-size:13px}.panel section+section{margin-top:13px;border-top:1px solid var(--line);padding-top:12px}.entry{white-space:pre-wrap;margin:4px 0 12px}.entry-label{display:block;color:var(--accent);font-size:12px;font-weight:650}.saved-list{display:grid;gap:6px;margin-top:13px}.saved-list button{text-align:left;overflow-wrap:anywhere}.saved-list strong{display:block}.panel input,.panel label{display:block}
 @media(max-width:720px){.layout{display:block}.reader-main{padding-top:17px}.mobile-only{display:inline-flex}.layout aside{display:none}.layout aside.visible{display:block;border-right:0;border-bottom:1px solid var(--line);padding:16px 18px}.controls{grid-template-columns:1fr 1fr}.controls form,.controls .view-mode{grid-column:1/-1}.chapter-head{margin:24px 0}.top{padding-inline:13px}.top button{padding-inline:8px}.branding svg{width:19px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Original Reader contents: the same book disclosure and chapter-picker pattern. */
+.nav-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.nav-title h2{margin:0}.nav-work{font:17px/1.3 var(--serif);margin:7px 0 13px}.nav-switch{display:flex;gap:3px;padding:3px;border-radius:8px;background:var(--tint);margin-bottom:10px}.nav-switch button{font-size:12px;line-height:1.25;background:transparent;border-color:transparent;padding:5px 4px;flex:1}.nav-switch button[aria-pressed="true"]{border-color:var(--line);background:var(--surface);color:var(--accent);font-weight:690}.book-list{border-bottom:1px solid var(--line)}.book-section{border-top:1px solid var(--line)}.book-row{display:flex;text-align:left;justify-content:space-between;align-items:center;gap:5px;width:100%;border:0;background:none;padding:7px 6px;font:16px/1.3 var(--serif)}.book-row:hover,.book-row.current{color:var(--accent)}.book-row.current{font-weight:700}.book-row svg{flex:none;color:var(--accent)}.book-row[aria-expanded="true"] svg{transform:rotate(180deg)}.chapter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:3px 1px 9px}.chapter-grid button{min-width:0;padding:4px 1px;min-height:38px;border-color:transparent;background:none;color:var(--muted);font:12px/1.2 var(--serif)}.chapter-grid button:hover{background:var(--paper)}.chapter-grid button[aria-current]{border-color:var(--line);background:var(--tint);color:var(--accent);font-weight:700}.nav-tools{display:grid;gap:9px;margin:10px 0 15px}.nav-inset{position:sticky;top:65px;align-self:start;max-height:calc(100dvh - 65px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#contentsDialog{margin:0;width:min(328px,calc(100vw - 34px));height:100dvh;max-height:100dvh;border:none;border-radius:0;border-right:1px solid var(--line);background:var(--aside);overscroll-behavior:contain}#contentsDialog aside{display:block;max-height:none;height:auto;position:static;border:0;padding:17px 17px 25px}#closeContents{padding:0;width:44px;font-size:20px}#contentsDialog .chapter-grid button{min-height:44px}#chapterTitle:focus:not(:focus-visible){outline:none}
+@media(max-width:720px){.layout aside{display:none}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="branding"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg><span><strong>Book of Mormon</strong><small>Original Reader</small></span></div>
-  <button id="contents" class="mobile-only" aria-expanded="false" aria-controls="navigation">Contents</button>
+  <button id="contents" class="mobile-only" aria-expanded="false" aria-controls="contentsDialog">Contents</button>
 </header>
 <div class="layout" id="reader" hidden>
-  <aside id="navigation" aria-label="Reader navigation">
-    <h2 class="eyebrow">Contents · 1830 edition</h2>
-    <div class="controls">
-      <label class="select"><span class="field-label">Book</span><select id="book"></select></label>
-      <label class="select"><span class="field-label">Original chapter</span><select id="chapter"></select></label>
+  <aside id="navigation" class="nav-inset" aria-label="Reader navigation">
+    <div class="nav-title"><h2 id="contentsTitle" class="eyebrow">Contents</h2><button id="closeContents" type="button" class="mobile-only" aria-label="Close contents">×</button></div>
+    <p class="nav-work">Book of Mormon</p>
+    <div class="nav-switch" role="group" aria-label="Chapter numbering">
+      <button id="originalNav" type="button" aria-pressed="true">Original chapters</button><button id="modernNav" type="button" aria-pressed="false">Modern</button>
+    </div>
+    <div class="nav-tools">
       <label class="select view-mode"><span class="field-label">Reading view</span><select id="mode"><option value="original">Original paragraphs</option><option value="markers">Show familiar verse markers</option></select></label>
       <form id="jump"><label class="field-label" for="reference">Jump to a reference</label><div class="jump"><input placeholder="Mosiah 2:17" id="reference" maxlength="64" required><button type="submit">Go</button></div></form>
     </div>
+    <p class="status" id="navStatus" role="status"></p>
+    <nav id="bookList" class="book-list" aria-label="Scripture books"></nav>
   </aside>
   <main class="reader-main" id="reading">
     <div class="help-line"><span class="eyebrow">Palmyra · First edition</span><button id="showNotes" type="button">Highlights</button></div>
     <p id="selectionHelp" class="muted">Select words, then choose Study selection. You can also study by reference.</p>
-    <section class="chapter"><header class="chapter-head"><h1 id="chapterTitle"></h1><p id="chapterName" class="chapter-name"></p><p class="muted" id="modernRange"></p></header>
+    <section class="chapter"><header class="chapter-head"><h1 id="chapterTitle" tabindex="-1"></h1><p id="chapterName" class="chapter-name"></p><p class="muted" id="modernRange"></p></header>
       <article id="passage" aria-label="1830 chapter text" aria-describedby="selectionHelp"></article>
       <nav class="chapter-nav" aria-label="Original chapter navigation"><button id="prev">← Previous</button><button id="next">Next →</button></nav>
       <details><summary>Study by reference or chapter</summary><p id="studyRef"></p><button id="ask" type="button">Study this passage</button></details>
@@ -41,6 +49,7 @@
     <details><summary>Sources and edition notes</summary><p>Text and paragraph boundaries follow the first printed edition as transcribed by the Joseph Smith Papers. Verse markers are approximate modern-reference alignments from BYU OpenScripture. Switching views never switches the wording.</p><p><a href="https://www.josephsmithpapers.org/paper-summary/book-of-mormon-1830/1" target="_blank" rel="noopener">1830 edition and facsimile</a> · <a href="https://github.com/BYU-ODH/OpenScripture" target="_blank" rel="noopener">Reference alignment</a></p><p>Independent and unofficial. Highlights are stored in this reader on this browser, not synced with the standalone Original Reader.</p></details>
   </main>
 </div>
+<dialog id="contentsDialog" aria-labelledby="contentsTitle"></dialog>
 <p class="status" id="status" role="status" style="padding-inline:16px">Opening the reader…</p>
 <button id="selectionAction" class="primary" type="button" hidden>Study selection</button>
 <dialog id="studyDialog" aria-labelledby="studyHeading"><div class="panel">
@@ -93,7 +102,11 @@
     return null;
   }
   const calls = new Map();
-  const status = value => { el("status").textContent = value; };
+  const status = value => {
+    const inDrawer = el("contentsDialog").open;
+    el("status").textContent = inDrawer ? "" : value;
+    el("navStatus").textContent = inDrawer ? value : "";
+  };
   function send(method, params, notification = false, replyTimeout = 9000) {
     const id = notification ? undefined : ++index;
     const payload = {jsonrpc:"2.0", method, params, ...(notification ? {} : {id})};
@@ -117,11 +130,95 @@
       if (hydrated && !current) load(initialData);
     }
   });
-  const opt = (label, value) => new Option(label, value);
-  function chapterChoices(book, value) {
-    el("chapter").replaceChildren(...book.chapters.map(c => opt(String(c.number), String(c.number))));
-    if (value) el("chapter").value = String(value);
+  let expanded = null, navMode = "original", navRoot;
+  const contentsDialog = el("contentsDialog");
+  function roman(number) {
+    let result = "";
+    for (const [value,glyph] of [[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]]) {
+      while (number >= value) { result += glyph; number -= value; }
+    }
+    return result;
   }
+  // Catalog ranges describe which modern chapter numbers occur in each historical chapter.
+  function modernChapters(book) {
+    const numbers = new Set();
+    for (const chapter of book.chapters) {
+      const range = chapter.modernRange.slice(book.name.length).trim();
+      const match = /^(\d+)(?::\d+)?(?:\s*[–—-]\s*(\d+)(?::\d+)?)?$/u.exec(range);
+      if (!match) continue;
+      for (let n=Number(match[1]), end=Number(match[2] || match[1]); n<=end; n++) numbers.add(n);
+    }
+    return [...numbers].sort((a,b)=>a-b);
+  }
+  let activeReference;
+  function renderBooks(focusSlug) {
+    el("originalNav").setAttribute("aria-pressed",String(navMode==="original"));
+    el("modernNav").setAttribute("aria-pressed",String(navMode==="modern"));
+    navRoot = el("bookList");
+    const fragment = document.createDocumentFragment();
+    const currentModern = Number(activeReference?.match(/ (\d+):/u)?.[1]);
+    let focusTarget;
+    for (const book of catalog) {
+      const section = document.createElement("div");
+      section.className = "book-section";
+      const label = document.createElement("button");
+      label.type = "button"; label.className = "book-row" + (book.slug === current?.slug ? " current" : "");
+      label.dataset.book = book.slug;
+      const grid = document.createElement("div");
+      grid.className = "chapter-grid"; grid.id = "chapters-" + book.slug;
+      grid.hidden = expanded !== book.slug;
+      label.setAttribute("aria-expanded",String(!grid.hidden)); label.setAttribute("aria-controls",grid.id);
+      const title = document.createElement("span"); title.textContent = book.name;
+      const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("width","15");svg.setAttribute("height","15");svg.setAttribute("viewBox","0 0 16 16");svg.setAttribute("aria-hidden","true");
+      const path = document.createElementNS(svg.namespaceURI,"path");
+      path.setAttribute("d","m4 6 4 4 4-4");path.setAttribute("stroke","currentColor");path.setAttribute("stroke-width","1.5");path.setAttribute("fill","none");svg.append(path);
+      label.append(title,svg);
+      label.addEventListener("click",() => { expanded = expanded === book.slug ? null : book.slug; renderBooks(book.slug); });
+      if (focusSlug === book.slug) focusTarget = label;
+      if (!grid.hidden) for (const n of navMode === "original" ? book.chapters.map(c=>c.number) : modernChapters(book)) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = navMode === "original" ? roman(n) : String(n);
+        button.setAttribute("aria-label",book.name + ", " + navMode + " chapter " + n);
+        button.title = button.getAttribute("aria-label");
+        if (book.slug===current?.slug && n===(navMode==="original" ? current.chapter.number : currentModern)) button.setAttribute("aria-current","location");
+        button.addEventListener("click",() => {
+          if (navMode === "original") void chapterAt({book:book.slug,chapter:n});
+          else void jumpTo(book.name + " " + n + ":1");
+        });
+        grid.append(button);
+      }
+      section.append(label,grid);fragment.append(section);
+    }
+    navRoot.replaceChildren(fragment);
+    focusTarget?.focus({preventScroll:true});
+  }
+  el("originalNav").addEventListener("click",() => {navMode="original";renderBooks();});
+  el("modernNav").addEventListener("click",() => {navMode="modern";renderBooks();});
+  function closeContents() {
+    if (contentsDialog.open) contentsDialog.close();
+  }
+  el("contents").addEventListener("click",() => {
+    contentsDialog.append(el("navigation"));
+    el("contents").setAttribute("aria-expanded","true");
+    contentsDialog.showModal();
+    el("closeContents").focus();
+    const target = navRoot.querySelector("[aria-current]") || navRoot.querySelector(".book-row.current");
+    target?.scrollIntoView({block:"nearest"});
+  });
+  el("closeContents").addEventListener("click",closeContents);
+  contentsDialog.addEventListener("click",e => {
+    if (e.target !== contentsDialog) return;
+    const box = contentsDialog.getBoundingClientRect();
+    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) closeContents();
+  });
+  contentsDialog.addEventListener("close",() => {
+    if (contentsDialog.open) return;
+    el("reader").prepend(el("navigation"));
+    el("contents").setAttribute("aria-expanded","false");
+  });
+  matchMedia("(max-width:720px)").addEventListener("change",e=>{ if (!e.matches) closeContents(); });
   function chapterLabel() { return current?.book + " · " + current?.chapter.title; }
   function setStudy(ref) {
     el("studyRef").textContent = ref || chapterLabel();
@@ -255,9 +352,9 @@
   });
   function show(data, focusRef) {
     current = data;
-    const book = catalog.find(b => b.slug === data.slug);
-    el("book").value = data.slug;
-    chapterChoices(book, data.chapter.number);
+    expanded = data.slug;
+    activeReference = focusRef || data.firstRef;
+    renderBooks();
     el("reader").hidden = false;
     setStudy(focusRef || data.firstRef);
     render();
@@ -274,42 +371,33 @@
       highlight = new Set(refs);
       show(data, ref);
       const next = refs.length && [...el("passage").querySelectorAll("[data-reference]")].find(s => s.dataset.reference === refs[0]);
-      el("navigation").classList.remove("visible");
-      el("contents").setAttribute("aria-expanded","false");
+      const wasDrawer = contentsDialog.open;
+      closeContents();
+      if (wasDrawer) el("chapterTitle").focus({preventScroll:true});
       (next || el("reading")).scrollIntoView({block:"start"});
       return true;
-    } catch (err) { if (request === stamp) { status(err.message); if (current) { el("book").value=current.slug; chapterChoices(catalog.find(x=>x.slug===current.slug), current.chapter.number); } } }
+    } catch (err) { if (request === stamp) { status(err.message); } }
   }
   function load(meta) {
     if (!meta?.catalog?.length || !meta?.initial?.ok || current) return;
     catalog = meta.catalog;
-    el("book").replaceChildren(...catalog.map(b => opt(b.name,b.slug)));
     show(meta.initial);
   }
-  el("book").addEventListener("change", () => {
-    const b = catalog.find(item => item.slug === el("book").value);
-    if (b) void chapterAt({book:b.slug,chapter:b.chapters[0].number});
-  });
-  el("chapter").addEventListener("change", () => void chapterAt({book:el("book").value,chapter:Number(el("chapter").value)}));
   el("mode").addEventListener("change", render);
   el("prev").addEventListener("click", () => { if (current?.previous) void chapterAt(current.previous); });
   el("next").addEventListener("click", () => { if (current?.next) void chapterAt(current.next); });
-  el("jump").addEventListener("submit", async e => {
-    e.preventDefault();
+  el("jump").addEventListener("submit", e => { e.preventDefault(); void jumpTo(el("reference").value); });
+  async function jumpTo(reference) {
     const request = ++stamp;
     status("Finding reference…");
     try {
-      const x = await call("read_original_passage", {reference:el("reference").value});
+      const x = await call("read_original_passage", {reference});
       if (request !== stamp) return;
       const y = x?.structuredContent;
       if (!y?.ok) throw new Error(y?.error || "The reference could not be found.");
       await chapterAt(y.location, y.verses.map(v => v.reference), y.reference);
     } catch (err) { if (request === stamp) status(err.message); }
-  });
-  el("contents").addEventListener("click", () => {
-    const open = el("navigation").classList.toggle("visible");
-    el("contents").setAttribute("aria-expanded",String(open));
-  });
+  }
   el("ask").addEventListener("click", () => {
     const segments = [...el("passage").querySelectorAll("[data-part]")];
     const focused = segments.filter(n => highlight.has(n.closest("[data-reference]")?.dataset.reference));
