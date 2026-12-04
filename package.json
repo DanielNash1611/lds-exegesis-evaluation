@@ -12,13 +12,14 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "mcp:http": "tsx src/mcp/http-server.ts",
-    "mcp:stdio": "tsx src/mcp/server.ts",
+    "mcp:stdio": "node --import tsx src/mcp/server.ts",
     "start": "tsx src/mcp/http-server.ts",
     "test:built-mcp": "node scripts/smoke-mcp.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "^1.7.4",
     "@modelcontextprotocol/sdk": "~1.32.1",
+    "@neondatabase/serverless": "1.0.2",
     "express": "^5.2.1",
     "zod": "^4.4.3"
   },

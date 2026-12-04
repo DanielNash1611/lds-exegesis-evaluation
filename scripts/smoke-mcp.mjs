@@ -25,7 +25,8 @@ async function checkProtocol(transport, label) {
     const { tools } = await client.listTools();
     assert.deepEqual(tools.map(tool => tool.name).sort(), [
       "evaluate_exegesis_contract", "fetch_scripture_reference",
-      "find_exegesis_sources", "render_exegesis_result"
+      "find_exegesis_sources", "open_scripture_reader", "read_original_chapter",
+      "read_original_passage", "read_scripture_catalog", "render_exegesis_result", "search_scripture_reader"
     ]);
     assert.ok(tools.every(tool => tool.annotations?.readOnlyHint === true));
     const call = async (name, args) => {
@@ -61,6 +62,20 @@ async function checkProtocol(transport, label) {
     const widget = await client.readResource({ uri });
     assert.equal(widget.contents[0].mimeType, "text/html;profile=mcp-app");
     assert.match(widget.contents[0].text, /Textual Grounding/);
+    const readerUri = "ui://exegesis/original-reader-v4.html";
+    const reader = await client.readResource({ uri: readerUri });
+    assert.match(reader.contents[0].text, /Scripture Study/);
+    const openReader = await client.callTool({ name: "open_scripture_reader", arguments: {} });
+    assert.equal(openReader._meta.catalog.length, 15);
+    assert.equal(openReader._meta.initial.firstRef, "1 Nephi 1:1");
+    const original = await call("read_original_passage", { reference: "Mosiah 2:17" });
+    assert.equal(original.source.edition, "1830 Palmyra first edition");
+    assert.match(original.verses[0].text, /service of your fellow beings/);
+    const bible = await client.callTool({name:"read_scripture_catalog",arguments:{work:"bible"}});
+    assert.equal(bible._meta.catalog.length,66);
+    assert.equal(bible._meta.initial.firstRef,"Genesis 1:1");
+    const search = await client.callTool({name:"search_scripture_reader",arguments:{query:"Jn 3:16",work:"bible",scope:"work"}});
+    assert.equal(search._meta.result.results[0].reference,"John 3:16");
     console.log(`PASS built ${label} MCP fixtures, contract, render and widget resource`);
   } finally {
     await client.close();

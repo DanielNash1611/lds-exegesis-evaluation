@@ -1,0 +1,1239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scripture Study</title>
+<style>
+:root{color-scheme:light;--paper:#faf8f2;--aside:#f3f1e9;--ink:#2e332b;--muted:#62685d;--line:#dedfd3;--accent:#485b36;--tint:#e9ecdf;--surface:#fffcf6;--highlight:#f3e4ac;--focus:#dfe9cf;--serif:Georgia,"Times New Roman",serif}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#1d211e;--aside:#191d1a;--ink:#e1e3d5;--muted:#b2baaa;--line:#3b4438;--accent:#b8c9a5;--tint:#303c2b;--surface:#252b25;--highlight:#5a4d27;--focus:#354333}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:7px;background:var(--surface);padding:8px 12px;min-height:44px}button:not(:disabled){cursor:pointer}button:disabled{opacity:.55}a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px clamp(14px,4vw,48px)}.branding{display:flex;gap:10px;align-items:center}.branding svg{color:var(--accent);flex:none}.branding strong{display:block;font:500 clamp(17px,3vw,23px)/1.15 var(--serif)}.branding small,.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:660}.top button{background:var(--aside);font-size:13px}.layout{display:grid;grid-template-columns:minmax(190px,235px) minmax(0,1fr);min-height:calc(100dvh - 65px)}aside{background:var(--aside);border-right:1px solid var(--line);padding:24px clamp(12px,2vw,25px)}aside h2{margin:0 0 16px}.controls{display:grid;gap:12px}.select{display:grid;min-width:0;gap:3px}.select select{width:100%}.field-label{font-weight:650;font-size:13px}.jump{display:flex;gap:4px}.jump input{min-width:0;flex:1;width:100%;padding-inline:7px}.jump button{padding-inline:8px}
+.reader-main{padding:25px clamp(17px,6vw,82px) 55px;min-width:0}.reader-main>*{max-width:650px;margin-inline:auto}.chapter{text-align:left}.chapter-head{text-align:center;margin:clamp(18px,5vh,56px) 0 28px}.chapter h1{font:500 clamp(34px,6vw,53px)/1.05 var(--serif);letter-spacing:-.03em;margin:15px 0 9px}.chapter-name{font:italic 19px/1.35 var(--serif);margin:0 0 14px}.chapter article{font:clamp(19px,4.8vw,23px)/1.82 var(--serif)}.chapter article p{margin:0 0 1.25em}.chapter article p.preface{font-size:.85em;font-style:italic;color:var(--muted)}.chapter article p:first-child:not(.preface)::first-letter{color:var(--accent)}.marker{vertical-align:super;line-height:1;font:650 .62em system-ui;color:var(--accent);margin-inline:3px;user-select:none}.highlight{background:var(--focus);border-radius:3px}mark{background:var(--highlight);color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent);border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.chapter-nav{display:flex;justify-content:space-between;gap:8px;padding:14px 0;border-block:1px solid var(--line);margin-top:28px}.status,.muted,.study-help{color:var(--muted);font-size:13px}.status:empty{display:none}.help-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:13px;border-bottom:1px solid var(--line)}.help-line button{font-size:13px}details{margin-top:20px;color:var(--muted);font-size:14px}summary{cursor:pointer;color:var(--accent);padding:11px 0}article span{scroll-margin-top:92px}.primary{background:var(--accent);color:var(--paper);border-color:transparent;font-weight:650}.mobile-only{display:none}
+#selectionAction{position:fixed;z-index:3;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);box-shadow:0 6px 28px #0003;max-width:calc(100% - 25px);white-space:nowrap}dialog{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:0;width:min(calc(100vw - 26px),580px);max-height:calc(100dvh - 22px);box-shadow:0 14px 80px #0003}dialog::backdrop{background:#17211866}.panel{padding:18px clamp(16px,4vw,27px);overflow-wrap:anywhere}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.panel-head h2{font:500 28px/1.1 var(--serif);margin:4px 0}.panel-head p{margin:0}.close{font-size:20px;padding:0;width:44px;flex:none}.quote{margin:13px 0;border-left:3px solid var(--accent);padding:4px 11px;font:17px/1.5 var(--serif);white-space:pre-wrap;max-height:28dvh;overflow:auto}.panel textarea,.panel input{width:100%;background:var(--paper)}.panel textarea{min-height:97px;resize:vertical}.study-actions{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.study-actions button,.study-actions a{font-size:13px}.panel section+section{margin-top:13px;border-top:1px solid var(--line);padding-top:12px}.entry{white-space:pre-wrap;margin:4px 0 12px}.entry-label{display:block;color:var(--accent);font-size:12px;font-weight:650}.saved-list{display:grid;gap:6px;margin-top:13px}.saved-list button{text-align:left;overflow-wrap:anywhere}.saved-list strong{display:block}.panel input,.panel label{display:block}
+@media(max-width:720px){.layout{display:block}.reader-main{padding-top:17px}.mobile-only{display:inline-flex}.layout aside{display:none}.layout aside.visible{display:block;border-right:0;border-bottom:1px solid var(--line);padding:16px 18px}.controls{grid-template-columns:1fr 1fr}.controls form,.controls .view-mode{grid-column:1/-1}.chapter-head{margin:24px 0}.top{padding-inline:13px}.top button{padding-inline:8px}.branding svg{width:19px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Original Reader contents: the same book disclosure and chapter-picker pattern. */
+.nav-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.nav-title h2{margin:0}.nav-work{font:17px/1.3 var(--serif);margin:7px 0 13px}.nav-switch{display:flex;gap:3px;padding:3px;border-radius:8px;background:var(--tint);margin-bottom:10px}.nav-switch button{font-size:12px;line-height:1.25;background:transparent;border-color:transparent;padding:5px 4px;flex:1}.nav-switch button[aria-pressed="true"]{border-color:var(--line);background:var(--surface);color:var(--accent);font-weight:690}.book-list{border-bottom:1px solid var(--line)}.book-section{border-top:1px solid var(--line)}.book-row{display:flex;text-align:left;justify-content:space-between;align-items:center;gap:5px;width:100%;border:0;background:none;padding:7px 6px;font:16px/1.3 var(--serif)}.book-row:hover,.book-row.current{color:var(--accent)}.book-row.current{font-weight:700}.book-row svg{flex:none;color:var(--accent)}.book-row[aria-expanded="true"] svg{transform:rotate(180deg)}.chapter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:3px 1px 9px}.chapter-grid button{min-width:0;padding:4px 1px;min-height:38px;border-color:transparent;background:none;color:var(--muted);font:12px/1.2 var(--serif)}.chapter-grid button:hover{background:var(--paper)}.chapter-grid button[aria-current]{border-color:var(--line);background:var(--tint);color:var(--accent);font-weight:700}.nav-tools{display:grid;gap:9px;margin:10px 0 15px}.nav-inset{position:sticky;top:65px;align-self:start;max-height:calc(100dvh - 65px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#contentsDialog{margin:0;width:min(328px,calc(100vw - 34px));height:100dvh;max-height:100dvh;border:none;border-radius:0;border-right:1px solid var(--line);background:var(--aside);overscroll-behavior:contain}#contentsDialog aside{display:block;max-height:none;height:auto;position:static;border:0;padding:17px 17px 25px}#closeContents{padding:0;width:44px;font-size:20px}#contentsDialog .chapter-grid button{min-height:44px}#chapterTitle:focus:not(:focus-visible){outline:none}
+@media(max-width:720px){.layout aside{display:none}}
+.reading-place{font-size:13px;margin:13px 0 8px;display:flex;align-items:center;gap:6px 13px;flex-wrap:wrap}.reading-place button{background:var(--tint);text-align:left;font-size:13px}.reading-place a{padding:9px 0;font-size:13px;text-underline-offset:3px}
+.format-switch{display:flex;justify-content:center;gap:3px;background:var(--aside);border:1px solid var(--line);border-radius:10px;padding:3px;flex-shrink:0}.format-switch button{font-size:12px;padding:6px 9px;border:1px solid transparent;background:transparent;min-height:34px;white-space:nowrap}.format-switch button[aria-pressed="true"]{background:var(--surface);border-color:var(--line);color:var(--accent);font-weight:650}.top-actions{display:flex;align-items:center;gap:6px}.top-actions button[aria-pressed="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}.float-actions{display:flex;align-items:center}.mobile-only{align-items:center;justify-content:center}#closeContents{padding:0;width:44px;height:44px;min-height:44px;flex:none;line-height:1;border-radius:8px;align-items:center;justify-content:center}#closeContents svg{display:block;flex:none}.nav-title{align-items:center}.text-size-tools{display:grid;grid-template-columns:44px 1fr 44px;gap:4px;align-items:center;margin-top:3px}.text-size-tools output{text-align:center;font-size:12px;color:var(--muted)}.text-size-tools button{font-size:16px;padding:5px}#passage{font-size:calc(clamp(19px,4.8vw,23px) + var(--reader-size-offset,0px))}#passage p.verse{position:relative;margin:0 0 .52em;padding-left:1.8em}#passage .verse-marker{position:absolute;left:0;top:.68em;margin:0;color:var(--accent);font:650 .52em/1 system-ui;user-select:none}#passage .verse-marker::after{content:" "}#passage [data-read-anchor]{scroll-margin-top:calc(var(--reader-top,65px) + 12px)}.nav-inset{top:var(--reader-top,65px);max-height:calc(100dvh - var(--reader-top,65px))}#passage.tap-select,#passage.tap-select *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#passage.tap-select [data-read-anchor]{cursor:crosshair;touch-action:pan-y pinch-zoom}.tap-picked{background:var(--highlight);color:inherit;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}#highlightStatus{position:fixed;z-index:3;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 53px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 22px);margin:0;text-align:center;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:9px;box-shadow:0 3px 16px #0002;color:var(--ink);font-size:13px;pointer-events:none}#highlightStatus.awaiting{bottom:max(16px,env(safe-area-inset-bottom))}
+@media(max-width:720px){.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:7px 11px}.top-actions{grid-column:2;grid-row:1;justify-self:end;gap:4px}.top-actions button{font-size:12px;padding:4px 7px;min-height:44px}.format-switch{grid-column:1/-1;grid-row:2;justify-self:center}.format-switch button{min-height:41px;padding:4px 12px}.branding{min-width:0;gap:4px}.branding strong{font-size:clamp(14px,4vw,19px)}.branding small{font-size:9px}.branding svg{width:17px}#contentsDialog .nav-title{position:sticky;top:-17px;background:var(--aside);z-index:2;padding:3px 0}}
+::highlight(reader-pending){background:var(--highlight);color:var(--ink)}
+/* Constrain the drawer itself; scroll only its inner pane, not the host frame. */
+#contentsDialog{height:min(610px,100dvh,var(--host-reader-height,100dvh));max-height:min(610px,100dvh,var(--host-reader-height,100dvh));overflow:hidden}
+#contentsDialog[open] aside{display:flex;height:100%;min-height:0;flex-direction:column;padding:0;overflow:hidden}
+#contentsDialog .nav-title{position:static;flex:none;margin:0;padding:11px 17px 8px;border-bottom:1px solid var(--line)}
+#contentsDialog #navScroll{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:12px 17px max(25px,env(safe-area-inset-bottom))}
+#contentsDialog #navScroll .book-section:last-child{margin-bottom:0}
+.nav-work select{width:100%;font:15px/1.35 system-ui,sans-serif;border-radius:7px;min-height:44px;text-overflow:ellipsis}
+#workName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon-search{display:grid;place-items:center;min-width:40px;min-height:44px;padding:4px 6px}
+#menuSearch{display:flex;align-items:center;gap:7px;text-align:left;width:100%;color:var(--accent)}
+#searchDialog{height:min(550px,calc(100dvh - 26px),calc(var(--host-reader-height,100dvh) - 26px));overflow:hidden}
+#searchDialog .panel{height:100%;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.search-form{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:8px;padding:2px 3px 2px 10px;margin-top:6px;background:var(--paper)}
+.search-form input{min-width:0;flex:1;border:0;background:transparent;padding-inline:6px}
+.search-form button{min-width:44px;padding:0;background:none;border-color:transparent;color:var(--accent)}
+.search-form svg{flex:none;color:var(--accent)}
+.search-scope{display:flex;gap:6px;flex-wrap:wrap}
+.search-scope button[aria-pressed="true"]{background:var(--tint);color:var(--accent);font-weight:680}
+#searchHint,#searchStatus{margin:0}
+#searchResults{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.search-result{display:grid;grid-template-columns:1fr 20px;align-items:center;width:100%;padding:10px 5px;gap:2px 7px;text-align:left;background:transparent;border:0;border-radius:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.search-result strong{color:var(--accent)}.search-result small{grid-column:1/-1;color:var(--muted);line-height:1.45}.search-result:hover{background:var(--tint)}
+#editionLink{display:inline-block;margin-top:5px}.source-warning{padding:9px 12px;background:var(--aside);border-left:3px solid var(--accent)}
+@media(max-width:720px){.top-actions{gap:3px}.top-actions button{padding-inline:6px}.top-actions .icon-search{min-width:33px;padding-inline:4px}}
+
+/* Native ChatGPT can draw its title bar and composer over the WebView. Keep interactive UI inside that visible area. */
+:root{--reader-safe-top:max(env(safe-area-inset-top,0px),var(--host-safe-top,0px),var(--native-reader-top,0px));--reader-safe-bottom:max(env(safe-area-inset-bottom,0px),var(--host-safe-bottom,0px),var(--native-reader-bottom,0px));--reader-safe-left:max(env(safe-area-inset-left,0px),var(--host-safe-left,0px));--reader-safe-right:max(env(safe-area-inset-right,0px),var(--host-safe-right,0px));--reader-visible-height:calc(min(100dvh,var(--host-reader-height,100dvh)) - var(--reader-safe-top) - var(--reader-safe-bottom))}
+:root[data-native-reader]{--native-reader-top:96px;--native-reader-bottom:88px}
+.top{padding-top:calc(var(--reader-safe-top) + 10px)}
+.reader-main{padding-bottom:calc(55px + var(--reader-safe-bottom))}
+#selectionAction,#highlightStatus.awaiting{bottom:calc(var(--reader-safe-bottom) + 16px)}
+#highlightStatus{bottom:calc(var(--reader-safe-bottom) + 69px)}
+dialog{position:fixed;inset:var(--reader-safe-top) var(--reader-safe-right) var(--reader-safe-bottom) var(--reader-safe-left);max-height:calc(var(--reader-visible-height) - 22px);max-width:calc(100vw - var(--reader-safe-left) - var(--reader-safe-right) - 26px)}
+#contentsDialog{bottom:auto;right:auto;height:min(610px,var(--reader-visible-height));max-height:min(610px,var(--reader-visible-height))}
+#searchDialog{height:min(550px,calc(var(--reader-visible-height) - 26px))}
+@media(max-width:720px){.top{padding:calc(var(--reader-safe-top) + 7px) calc(var(--reader-safe-right) + 11px) 7px calc(var(--reader-safe-left) + 11px)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="branding"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg><span><strong id="workName">Book of Mormon</strong><small>Original Reader</small></span></div>
+  <div class="format-switch" role="group" aria-label="Reading layout">
+    <button id="paragraphFormat" type="button" aria-pressed="true">1830 paragraphs</button>
+    <button id="verseFormat" type="button" aria-pressed="false">Modern verse layout</button>
+  </div>
+  <div class="top-actions">
+    <button id="readerSearch" class="icon-search" type="button" aria-label="Search scriptures"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button>
+    <button id="tapHighlight" type="button" aria-pressed="false" aria-controls="passage">Highlight</button>
+    <button id="contents" type="button" class="mobile-only" aria-expanded="false" aria-controls="contentsDialog">Contents</button>
+  </div>
+</header>
+<div class="layout" id="reader" hidden>
+  <aside id="navigation" class="nav-inset" aria-label="Reader navigation">
+    <div class="nav-title"><h2 id="contentsTitle" class="eyebrow">Contents</h2><button id="closeContents" type="button" class="mobile-only" aria-label="Close contents"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <div id="navScroll">
+    <div class="nav-work"><label class="field-label" for="workSelect">Standard works</label><select id="workSelect" aria-label="Standard works"></select></div>
+    <div class="nav-switch" role="group" aria-label="Chapter numbering">
+      <button id="originalNav" type="button" aria-pressed="true">Original chapters</button><button id="modernNav" type="button" aria-pressed="false">Modern</button>
+    </div>
+    <div class="nav-tools">
+      <div role="group" aria-labelledby="sizeLabel">
+        <span id="sizeLabel" class="field-label">Text size</span>
+        <div class="text-size-tools"><button id="sizeDown" type="button" aria-label="Decrease text size">A−</button><output id="sizeValue" aria-live="polite">Default</output><button id="sizeUp" type="button" aria-label="Increase text size">A+</button></div>
+      </div>
+      <button id="bookmarkSetup" type="button" hidden>Bookmark sync</button>
+      <button id="menuSearch" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>Search scriptures</button>
+    </div>
+    <p class="status" id="navStatus" role="status"></p>
+    <nav id="bookList" class="book-list" aria-label="Scripture books"></nav>
+    </div>
+  </aside>
+  <main class="reader-main" id="reading">
+    <div class="help-line"><span id="editionName" class="eyebrow">Palmyra · First edition</span><button id="showNotes" type="button">Highlights</button></div>
+    <div class="reading-place" id="readingPlace" hidden>
+      <button id="resumeReading" type="button">Resume reading</button>
+      <a id="originalHandoff" target="_blank" rel="noopener noreferrer" hidden>Continue in Original Reader ↗</a>
+    </div>
+    <p id="selectionHelp" class="muted">Tap Highlight, then tap the first and last words you want. You can also select text normally.</p>
+    <section class="chapter"><header class="chapter-head"><h1 id="chapterTitle" tabindex="-1"></h1><p id="chapterName" class="chapter-name"></p><p class="muted" id="modernRange"></p><p id="editionCoverage" class="muted source-warning" hidden></p><a id="editionLink" target="_blank" rel="noopener noreferrer" hidden>View historical source ↗</a></header>
+      <article id="passage" aria-label="Scripture text" aria-describedby="selectionHelp"></article>
+      <nav class="chapter-nav" aria-label="Original chapter navigation"><button id="prev">← Previous</button><button id="next">Next →</button></nav>
+      <details><summary>Study by reference or chapter</summary><p id="studyRef"></p><button id="ask" type="button">Study this passage</button></details>
+    </section>
+    <details><summary>Sources and edition notes</summary><p id="sourceNote">Verse numbers are navigation aids. Switching to the modern verse layout does not replace the historical wording.</p><p><a id="sourceLink" target="_blank" rel="noopener noreferrer">Historical source</a></p><p>Independent and unofficial. Reading position and highlights are local unless you connect bookmark sync.</p></details>
+  </main>
+</div>
+<dialog id="contentsDialog" aria-labelledby="contentsTitle"></dialog>
+<dialog id="bookmarkDialog" aria-labelledby="bookmarkHeading"><div class="panel">
+  <header class="panel-head"><div><p class="eyebrow">Original Reader</p><h2 id="bookmarkHeading">Sync your reading place</h2></div><button class="close" type="button" id="closeBookmark" aria-label="Close bookmark sync">×</button></header>
+  <p class="muted">Sync one reading reference with your private Original Reader. Highlights, notes, and ChatGPT conversations stay separate.</p>
+  <div id="bookmarkConnect">
+    <p><a href="https://book-of-mormon-original-reader.danielnash.chatgpt.site/bookmark-sync" target="_blank" rel="noopener noreferrer">Get a one-time code in Original Reader ↗</a></p>
+    <form id="bookmarkPair"><label class="field-label" for="bookmarkCode">One-time code</label><input id="bookmarkCode" maxlength="80" type="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" required><div class="study-actions"><button class="primary" type="submit">Link my reading place</button></div></form>
+  </div>
+  <div id="bookmarkConnected" hidden><p>Reading place sync is connected on this device.</p><div class="study-actions"><button id="bookmarkRefresh" type="button">Resume synced place</button><button id="bookmarkDisconnect" type="button">Disconnect this device</button></div></div>
+  <p id="bookmarkStatus" class="status" role="status"></p>
+</div></dialog>
+<dialog id="searchDialog" aria-labelledby="searchHeading"><div class="panel">
+  <header class="panel-head"><div><p class="eyebrow">Original Reader</p><h2 id="searchHeading">Find a passage</h2></div><button class="close" type="button" id="closeSearch" aria-label="Close search">×</button></header>
+  <form id="scriptureSearch" class="search-form" role="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <input id="searchInput" type="search" maxlength="100" autocomplete="off" placeholder="Search or enter Mosiah 2:17" aria-label="Search text or scripture reference">
+    <button type="submit" aria-label="Find passage">→</button>
+  </form>
+  <p id="searchHint" class="muted">Enter a phrase or a familiar reference.</p>
+  <div class="search-scope" role="group" aria-label="Search scope"><button id="searchThis" type="button" aria-pressed="true">This work</button><button id="searchAll" type="button" aria-pressed="false">All standard works</button></div>
+  <p id="searchStatus" class="status" role="status"></p><div id="searchResults" aria-label="Matching passages"></div>
+</div></dialog>
+<p class="status" id="status" role="status" style="padding-inline:16px">Opening the reader…</p>
+<p id="highlightStatus" role="status" hidden></p>
+<button id="selectionAction" class="primary" type="button" hidden>Study selection</button>
+<dialog id="studyDialog" aria-labelledby="studyHeading"><div class="panel">
+  <header class="panel-head"><div><p class="eyebrow">Study with Exegesis</p><h2 id="studyHeading">Your interpretation</h2></div><button id="closeStudy" class="close" type="button" aria-label="Close study">×</button></header>
+  <p class="muted" id="noteRef"></p><blockquote class="quote" id="quote"></blockquote>
+  <section id="conversation" hidden aria-label="Study conversation"><div id="turns" aria-live="polite"></div></section>
+  <section aria-label="Interpretation and analysis">
+    <label class="field-label" id="inputLabel" for="idea">What do you think this passage means?</label>
+    <textarea id="idea" maxlength="3000" placeholder="I read this as…"></textarea>
+    <p class="study-help" id="studyHelp"></p>
+    <div class="study-actions"><button id="save" type="button">Save highlight</button><button id="analyze" class="primary" type="button" hidden>Analyze here</button><button id="toCurrentChat" class="primary" type="button">Draft in this chat</button><button id="toChat" type="button">New ChatGPT chat</button><button id="copy" type="button">Copy study prompt</button></div>
+  </section>
+  <section id="keep" hidden aria-label="Saved analysis and chat link">
+    <details><summary>Attach analysis or link a ChatGPT chat</summary><p class="muted">Paste the reply and/or a private conversation URL from your own ChatGPT history. The reader cannot fetch the chat for you.</p>
+    <label class="field-label" for="analysis">Saved analysis</label><textarea id="analysis" rows="3" maxlength="10000"></textarea>
+    <label class="field-label" for="chatLink">Private ChatGPT conversation link</label><input type="url" id="chatLink" placeholder="https://chatgpt.com/c/…" maxlength="180">
+    <div class="study-actions"><button id="saveLink" type="button">Save to highlight</button></div></details>
+    <div id="attached" hidden><span class="entry-label">Saved analysis</span><p id="savedAnalysis" class="entry"></p></div>
+    <div class="study-actions"><a id="resumeChat" target="_blank" rel="noopener noreferrer" hidden>Reopen linked conversation</a><button id="remove" type="button">Remove highlight</button></div>
+  </section>
+  <p class="status" role="status" id="studyStatus"></p>
+</div></dialog>
+<dialog id="notesDialog" aria-labelledby="notesHeading"><div class="panel"><header class="panel-head"><div><p class="eyebrow">Original Reader</p><h2 id="notesHeading">Highlights</h2></div><button id="closeNotes" class="close" type="button" aria-label="Close highlights">×</button></header><p class="muted" id="notesStatus"></p><div id="notesList" class="saved-list"></div></div></dialog>
+<script>
+(() => {
+  "use strict";
+  const el = id => document.getElementById(id);
+  let index = 0, catalog = [], current, highlight = new Set(), stamp = 0;
+  let works = [], sourceInfo = null;
+  const catalogs = new Map();
+  const workOf = data => data?.work || "bom";
+  const workLabels = id => works.find(w=>w.id===id) || {id:"bom",name:"Book of Mormon",edition:"1830 Palmyra",example:"Mosiah 2:17"};
+  function safeSource(value) {
+    try { const url=new URL(value);return url.protocol==="https:" ? url.href : ""; } catch { return ""; }
+  }
+  let hostContext = {};
+  function updateHostLayout(ctx) {
+    hostContext = {...hostContext,...ctx};
+    const root = document.documentElement;
+    const size=hostContext.containerDimensions?.height ?? hostContext.containerDimensions?.maxHeight;
+    if (Number.isFinite(size) && size>=235) root.style.setProperty("--host-reader-height",Math.round(size)+"px");
+    const legacy = window.openai;
+    const fallbackInsets = legacy?.safeArea?.insets ?? legacy?.safeArea;
+    const insets = hostContext.safeAreaInsets ?? fallbackInsets;
+    for (const side of ["top","right","bottom","left"]) {
+      const value = insets?.[side];
+      if (Number.isFinite(value) && value>=0 && value<=250) root.style.setProperty("--host-safe-"+side,Math.round(value)+"px");
+      else root.style.removeProperty("--host-safe-"+side);
+    }
+    const mode = hostContext.displayMode ?? legacy?.displayMode;
+    const nativeAndroid = /Android/i.test(navigator.userAgent) &&
+      (hostContext.platform!=="web" || /; wv\b/i.test(navigator.userAgent));
+    const native = window.parent!==window &&
+      (hostContext.platform==="mobile" || nativeAndroid) && mode!=="inline" && mode!=="pip";
+    root.toggleAttribute("data-native-reader",native);
+  }
+  updateHostLayout();
+  window.addEventListener("openai:set_globals",()=>updateHostLayout());
+  let handoff = false, sampling = false, hydrated = false, initialData;
+  const readingPrefKey = "original-reader-view/1830-v1";
+  let format = "paragraphs", sizeStep = 0, tapMode = false, startTap = null, dragWords = null, ignoreSelectionClickUntil = 0;
+  try {
+    const pref = JSON.parse(localStorage.getItem(readingPrefKey) || "{}");
+    if (pref.format === "verses") format = "verses";
+    if (Number.isInteger(pref.sizeStep)) sizeStep = Math.max(-2,Math.min(5,pref.sizeStep));
+  } catch {}
+  function savePreferences() {
+    try { localStorage.setItem(readingPrefKey,JSON.stringify({format,sizeStep})); } catch {}
+  }
+  function setReadingControls() {
+    el("paragraphFormat").setAttribute("aria-pressed",String(format==="paragraphs"));
+    el("verseFormat").setAttribute("aria-pressed",String(format==="verses"));
+    el("passage").style.setProperty("--reader-size-offset",String(sizeStep*2)+"px");
+    el("sizeDown").disabled = sizeStep<=-2;
+    el("sizeUp").disabled = sizeStep>=5;
+    el("sizeValue").value = sizeStep ? (sizeStep > 0 ? "+" : "") + (sizeStep*2) + " px" : "Default";
+  }
+  setReadingControls();
+  const top = document.querySelector(".top");
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--reader-top", top.offsetHeight+"px");
+  }).observe(top);
+  function switchFormat(next) {
+    if (next === format) return;
+    const anchor = visibleAnchor();
+    format=next; setReadingControls(); savePreferences(); render();
+    if (anchor) restorePlace(anchor);
+    if (tapMode) stopTap();
+  }
+  el("paragraphFormat").addEventListener("click",()=>switchFormat("paragraphs"));
+  el("verseFormat").addEventListener("click",()=>switchFormat("verses"));
+  function resizeText(increment) {
+    const anchor = visibleAnchor();
+    sizeStep=Math.max(-2,Math.min(5,sizeStep+increment));
+    setReadingControls(); savePreferences();
+    if (anchor) restorePlace(anchor);
+  }
+  el("sizeDown").addEventListener("click",()=>resizeText(-1));
+  el("sizeUp").addEventListener("click",()=>resizeText(1));
+
+  const storeKey = "original-reader-study/1830-v1";
+  let notes = {}, selectedRange, active, storageOK = true, analyzing = new Set();
+  try {
+    const raw = JSON.parse(localStorage.getItem(storeKey) || "[]");
+    if (Array.isArray(raw)) for (const n of raw.slice(0,100)) {
+      if (typeof n?.id === "string" && /^[a-f0-9-]{36}$/u.test(n.id) && typeof n.quote === "string" && typeof n.ref === "string" && typeof n.idea === "string" && typeof n.book === "string" && Array.isArray(n.ranges) && Array.isArray(n.turns)) notes[n.id] = n;
+    }
+  } catch { storageOK = false; }
+  function persist() {
+    try { localStorage.setItem(storeKey, JSON.stringify(Object.values(notes))); storageOK = true; }
+    catch { storageOK = false; }
+  }
+  const studyStatus = text => { el("studyStatus").textContent = text; };
+  function saveStatus(text) { studyStatus(storageOK ? text : "Saved for this session only. This browser did not allow persistent storage."); }
+  function chatURL(input) {
+    if (!input.trim()) return "";
+    try {
+      const u = new URL(input.trim());
+      if (u.origin === "https://chatgpt.com" && !u.username && !u.password && /^\/c\/[a-z0-9-]{16,80}\/?$/iu.test(u.pathname)) return u.origin + u.pathname.replace(/\/$/u,"");
+    } catch {}
+    return null;
+  }
+  const calls = new Map();
+  const status = value => {
+    if(el("searchDialog").open) { el("searchStatus").textContent=value; return; }
+    const inDrawer = el("contentsDialog").open;
+    el("status").textContent = inDrawer ? "" : value;
+    el("navStatus").textContent = inDrawer ? value : "";
+  };
+  function send(method, params, notification = false, replyTimeout = 9000) {
+    const id = notification ? undefined : ++index;
+    const payload = {jsonrpc:"2.0", method, params, ...(notification ? {} : {id})};
+    if (notification) { window.parent.postMessage(payload, "*"); return; }
+    return new Promise((resolve,reject) => {
+      const timeout = setTimeout(() => {calls.delete(id);reject(new Error("ChatGPT did not respond."));}, replyTimeout);
+      calls.set(id,{resolve,reject,timeout});
+      window.parent.postMessage(payload, "*");
+    });
+  }
+  function call(name, args) { return send("tools/call",{name,arguments:args}); }
+  window.addEventListener("message", event => {
+    if (event.source !== window.parent || !event.data || event.data.jsonrpc !== "2.0") return;
+    const m = event.data;
+    if(m.method==="ui/notifications/host-context-changed")updateHostLayout(m.params);
+    if (m.id !== undefined && calls.has(m.id)) {
+      const c = calls.get(m.id); calls.delete(m.id); clearTimeout(c.timeout);
+      if(m.error) c.reject(new Error("The host could not complete this request.")); else c.resolve(m.result);
+    }
+    if (m.method === "ui/notifications/tool-result" && m.params?._meta?.catalog) {
+      initialData = m.params._meta;
+      if (hydrated && !current) load(initialData);
+    }
+  });
+  let expanded = null, navMode = "original", navRoot;
+  const contentsDialog = el("contentsDialog");
+  function roman(number) {
+    let result = "";
+    for (const [value,glyph] of [[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]]) {
+      while (number >= value) { result += glyph; number -= value; }
+    }
+    return result;
+  }
+  // Catalog ranges describe which modern chapter numbers occur in each historical chapter.
+  function modernChapters(book) {
+    if (Array.isArray(book.modernChapters)) return book.modernChapters.map(c=>typeof c==="number"?c:c.number);
+    const numbers = new Set();
+    for (const chapter of book.chapters) {
+      if (typeof chapter.modernRange!=="string") { numbers.add(chapter.number);continue; }
+      const range = chapter.modernRange.slice(book.name.length).trim();
+      const match = /^(\d+)(?::\d+)?(?:\s*[–—-]\s*(\d+)(?::\d+)?)?$/u.exec(range);
+      if (!match) continue;
+      for (let n=Number(match[1]), end=Number(match[2] || match[1]); n<=end; n++) numbers.add(n);
+    }
+    return [...numbers].sort((a,b)=>a-b);
+  }
+  let activeReference;
+  function renderBooks(focusSlug) {
+    el("originalNav").setAttribute("aria-pressed",String(navMode==="original"));
+    el("modernNav").hidden=!catalog.some(book=>modernChapters(book).length>0);
+    el("modernNav").setAttribute("aria-pressed",String(navMode==="modern"));
+    navRoot = el("bookList");
+    const fragment = document.createDocumentFragment();
+    const currentModern = Number(activeReference?.match(/ (\d+):/u)?.[1]);
+    let focusTarget;
+    for (const book of catalog) {
+      const section = document.createElement("div");
+      section.className = "book-section";
+      const label = document.createElement("button");
+      label.type = "button"; label.className = "book-row" + (book.slug === current?.slug ? " current" : "");
+      label.dataset.book = book.slug;
+      const grid = document.createElement("div");
+      grid.className = "chapter-grid"; grid.id = "chapters-" + book.slug;
+      grid.hidden = expanded !== book.slug;
+      label.setAttribute("aria-expanded",String(!grid.hidden)); label.setAttribute("aria-controls",grid.id);
+      const title = document.createElement("span"); title.textContent = book.name;
+      const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("width","15");svg.setAttribute("height","15");svg.setAttribute("viewBox","0 0 16 16");svg.setAttribute("aria-hidden","true");
+      const path = document.createElementNS(svg.namespaceURI,"path");
+      path.setAttribute("d","m4 6 4 4 4-4");path.setAttribute("stroke","currentColor");path.setAttribute("stroke-width","1.5");path.setAttribute("fill","none");svg.append(path);
+      label.append(title,svg);
+      label.addEventListener("click",() => { expanded = expanded === book.slug ? null : book.slug; renderBooks(book.slug); });
+      if (focusSlug === book.slug) focusTarget = label;
+      if (!grid.hidden) for (const n of navMode === "original" ? [...book.chapters].sort((a,b)=>
+        (a.historicalOrder??a.number)-(b.historicalOrder??b.number)).map(c=>c.number) : modernChapters(book)) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const historical=book.chapters.find(c=>c.number===n);
+        button.textContent = navMode === "original" ? workOf(current)==="bom" ? roman(n) : historical?.historicalLabel || String(n) : String(n);
+        button.setAttribute("aria-label",book.name + ", " + navMode + " chapter " + n);
+        button.title = button.getAttribute("aria-label");
+        if (book.slug===current?.slug && n===(navMode==="original" ? current.chapter.number : currentModern)) button.setAttribute("aria-current","location");
+        button.addEventListener("click",() => {
+          if (navMode === "original") void chapterAt({work:workOf(current),book:book.slug,chapter:n});
+          else {
+            const saved=book.modernChapters?.find(c=>c.number===n)?.reference;
+            void jumpTo(saved || book.name + " " + n + ":1");
+          }
+        });
+        grid.append(button);
+      }
+      section.append(label,grid);fragment.append(section);
+    }
+    navRoot.replaceChildren(fragment);
+    focusTarget?.focus({preventScroll:true});
+  }
+  el("originalNav").addEventListener("click",() => {navMode="original";renderBooks();});
+  el("modernNav").addEventListener("click",() => {navMode="modern";renderBooks();});
+  el("workSelect").addEventListener("change", async e => {
+    const work = e.target.value;
+    if (work===workOf(current) || !works.some(w=>w.id===work)) return;
+    const request=++stamp;
+    status("Opening standard work…");
+    try {
+      const meta=await readCatalog(work);
+      if (request!==stamp) return;
+      catalog=meta.catalog; sourceInfo=meta.source;
+      navMode="original";
+      show({...meta.initial,work},null);
+      const first=readingParts.find(p=>p.dataset.reference===meta.initial.firstRef)||readingParts[0];
+      keepPlace(first); closeContents();
+      allowScrollAfter=performance.now()+550;
+      window.scrollTo({top:0,behavior:"instant"});
+    } catch (err) {
+      if (request===stamp) {status(err.message);el("workSelect").value=workOf(current);}
+    }
+  });
+  function closeContents() {
+    if (contentsDialog.open) contentsDialog.close();
+  }
+  el("contents").addEventListener("click",() => {
+    contentsDialog.append(el("navigation"));
+    el("contents").setAttribute("aria-expanded","true");
+    contentsDialog.showModal();
+    el("closeContents").focus();
+    el("navScroll").scrollTop=0;
+  });
+  el("closeContents").addEventListener("click",closeContents);
+  contentsDialog.addEventListener("click",e => {
+    if (e.target !== contentsDialog) return;
+    const box = contentsDialog.getBoundingClientRect();
+    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) closeContents();
+  });
+  contentsDialog.addEventListener("close",() => {
+    if (contentsDialog.open) return;
+    el("reader").prepend(el("navigation"));
+    el("contents").setAttribute("aria-expanded","false");
+  });
+  matchMedia("(max-width:720px)").addEventListener("change",e=>{ if (!e.matches) closeContents(); });
+  // The extension keeps one automatic place, independent from study highlights.
+  const placeKey = "original-reader-place/1830-v1";
+  const originalReader = "https://book-of-mormon-original-reader.danielnash.chatgpt.site/";
+  let place, placeTimer, allowScrollAfter = 0, readingParts = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem(placeKey) || "null");
+    if (raw && /^[a-z0-9-]{1,24}$/u.test(raw.book) && Number.isInteger(raw.chapter) && raw.chapter > 0 && raw.chapter <= 150
+        && typeof raw.ref === "string" && raw.ref.length <= 64 && /^\d{1,4}:\d{1,4}$/u.test(raw.anchor)
+        && Number.isFinite(raw.fraction) && raw.fraction >= 0 && raw.fraction <= 1) place = {...raw,work:workOf(raw)};
+  } catch {}
+
+  function updatePlaceControls() {
+    el("readingPlace").hidden = !place;
+    if (!place) return;
+    el("resumeReading").textContent = "Resume · " + place.ref;
+    // Use the exact reference only. No notes or private state are put in the link.
+    const linked = / \d{1,3}:\d{1,3}$/u.test(place.ref);
+    el("originalHandoff").hidden = !linked;
+    if (linked) {
+      const url = new URL(originalReader);
+      url.searchParams.set("work",workOf(place));
+      url.searchParams.set("ref",place.ref);
+      el("originalHandoff").href = url.toString();
+    }
+  }
+  function keepPlace(node, fraction = 0) {
+    if (!node || !current) return;
+    const next = {work:workOf(current),book:current.slug,chapter:current.chapter.number,anchor:node.dataset.readAnchor,
+      ref:node.dataset.reference || current.firstRef || chapterLabel(),fraction:Math.round(fraction*100)/100};
+    if (workOf(place)===next.work && place?.book === next.book && place.chapter === next.chapter && place.anchor === next.anchor && place.fraction === next.fraction) return;
+    try { localStorage.setItem(placeKey,JSON.stringify(next)); }
+    catch { return; }
+    place = next;
+    updatePlaceControls();
+    queueBookmarkSync(next);
+  }
+  function readerLine() { return document.querySelector(".top").getBoundingClientRect().bottom + 28; }
+  function restorePlace(saved) {
+    const node = readingParts.find(p => p.dataset.readAnchor === saved.anchor)
+      || readingParts.find(p => p.dataset.reference === saved.ref);
+    if (!node) return;
+    allowScrollAfter = performance.now()+550;
+    const box = node.getBoundingClientRect();
+    window.scrollBy({top:box.top+box.height*saved.fraction-readerLine(),behavior:"instant"});
+  }
+  function visibleAnchor() {
+    if (!readingParts.length) return null;
+    const line = readerLine();
+    const copy = el("passage").getBoundingClientRect();
+    if (copy.top >= line || copy.bottom < line) return null;
+    let anchor = readingParts[0];
+    // Parts are in reading order, so binary-search the last one at the reading line.
+    let l=0,r=readingParts.length-1;
+    while (l<=r) {
+      const m=(l+r)>>1;
+      if (readingParts[m].getBoundingClientRect().top<=line) { anchor=readingParts[m]; l=m+1; }
+      else r=m-1;
+    }
+    const box=anchor.getBoundingClientRect();
+    return {node:anchor,anchor:anchor.dataset.readAnchor,ref:anchor.dataset.reference,
+      fraction:Math.max(0,Math.min(1,(line-box.top)/Math.max(1,box.height)))};
+  }
+  function capturePlace() {
+    if (performance.now() < allowScrollAfter || document.querySelector("dialog[open]")) return;
+    const at = visibleAnchor();
+    if (at) keepPlace(at.node,at.fraction);
+  }
+  window.addEventListener("scroll",() => {
+    if (performance.now() < allowScrollAfter) return;
+    clearTimeout(placeTimer);
+    // One write when scrolling settles, not one write per touch event.
+    placeTimer=setTimeout(() => {placeTimer=undefined;capturePlace();},220);
+  },{passive:true});
+  window.addEventListener("pagehide",() => { if (placeTimer) capturePlace(); });
+  async function goToPlace(saved) {
+    if (!saved) return;
+    if (workOf(current)===workOf(saved) && current?.slug === saved.book && current.chapter.number === saved.chapter) restorePlace(saved);
+    else await chapterAt({work:workOf(saved),book:saved.book,chapter:saved.chapter},[],saved.ref,{restore:saved,remember:false});
+  }
+  el("resumeReading").addEventListener("click",() => void resumeReading());
+  const bookmarkDialog=el("bookmarkDialog");
+  const bookmarkKey="original-reader-bookmark-sync/v1";
+  let bookmarkEnabled=false, syncToken="", syncRevision=0, syncTimer, syncPending, syncing=false;
+  try { const saved=JSON.parse(localStorage.getItem(bookmarkKey)||"{}"); if(typeof saved.token==="string"&&saved.token.length<=160)syncToken=saved.token; } catch {}
+  function syncStatus(text){el("bookmarkStatus").textContent=text;}
+  function updateBookmarkControls(){
+    el("bookmarkSetup").hidden=!bookmarkEnabled;
+    el("bookmarkConnect").hidden=!!syncToken;
+    el("bookmarkConnected").hidden=!syncToken;
+  }
+  function storeToken() {
+    try {
+      if (syncToken)localStorage.setItem(bookmarkKey,JSON.stringify({token:syncToken}));
+      else localStorage.removeItem(bookmarkKey);
+    } catch {}
+    updateBookmarkControls();
+  }
+  function bookmarkPoint(value){
+    const work=workOf(value), reference=value?.ref||value?.reference;
+    return works.some(w=>w.id===work) && typeof reference==="string" && reference.length<=72 ? {work,reference}:null;
+  }
+  function sameBookmark(a,b) {return a?.work===b?.work&&a?.reference===b?.reference;}
+  let cloudPoint=null;
+  async function readSyncedBookmark() {
+    if(!bookmarkEnabled||!syncToken)return null;
+    const x=await call("read_bookmark",{syncToken});
+    const result=x?._meta?.result;
+    if(!result?.ok) {
+      if(result?.reason==="unauthorized"){syncToken="";storeToken();}
+      throw Error("Couldn’t read your synced place. Your local bookmark still works.");
+    }
+    cloudPoint=bookmarkPoint(result.bookmark);
+    syncRevision=Number(result.bookmark?.revision)||0;
+    return cloudPoint;
+  }
+  function queueBookmarkSync(value){
+    if(!bookmarkEnabled||!syncToken)return;
+    const point=bookmarkPoint(value);
+    if(!point)return;
+    if(!syncing&&sameBookmark(point,cloudPoint)){syncPending=null;clearTimeout(syncTimer);return;}
+    syncPending=point;
+    clearTimeout(syncTimer);
+    syncTimer=setTimeout(()=>void flushBookmarkSync(),1100);
+  }
+  async function flushBookmarkSync(){
+    if(syncing||!syncPending||!syncToken)return;
+    if(sameBookmark(syncPending,cloudPoint)){syncPending=null;return;}
+    const target=syncPending;
+    syncPending=null;syncing=true;
+    try {
+      const x=await call("write_bookmark",{syncToken,bookmark:target,expectedRevision:syncRevision});
+      const result=x?._meta?.result;
+      if(result?.ok){
+        syncRevision=Number(result.bookmark?.revision)||syncRevision;
+        cloudPoint=bookmarkPoint(result.bookmark)||target;
+        syncStatus("Reading place synced.");
+      }else if(result?.reason==="conflict"){
+        cloudPoint=bookmarkPoint(result.bookmark);
+        syncRevision=Number(result.bookmark?.revision)||syncRevision;
+        syncStatus("Another reader saved a newer place. Use Resume synced place to open it.");
+      }else if(result?.reason==="unauthorized"){
+        syncToken="";storeToken();
+        syncStatus("The link expired. Pair again to resume syncing.");
+      }else syncStatus("Couldn’t sync this update. Your local position is saved.");
+    }catch{syncStatus("Sync is temporarily unavailable. Your local position is saved.");}
+    finally {syncing=false;if(syncPending)void flushBookmarkSync();}
+  }
+  async function openSyncedPoint(point){
+    if(!point)return false;
+    if(place?.ref===point.reference&&workOf(place)===point.work){await goToPlace(place);return true;}
+    const x=await call("search_scripture_reader",{query:point.reference,work:point.work,scope:"work"});
+    const result=x?._meta?.result;
+    const hit=result?.ok&&result.results?.find(r=>r.reference===point.reference);
+    if(!hit)return false;
+    let opened=false;
+    opened=await chapterAt({book:hit.book,chapter:hit.chapter,work:point.work},[hit.reference],hit.reference,{remember:false});
+    if(opened) {
+      const next=readingParts.find(p=>p.dataset.reference===hit.reference);
+      if(next)keepPlace(next);
+    }
+    return Boolean(opened);
+  }
+  async function resumeReading(){
+    try{
+      if(syncPending)await flushBookmarkSync();
+      const point=await readSyncedBookmark();
+      if(point&&await openSyncedPoint(point))return;
+    }catch(err){syncStatus(err.message);}
+    await goToPlace(place);
+  }
+  el("bookmarkSetup").addEventListener("click",()=>{closeContents();bookmarkDialog.showModal();updateBookmarkControls();});
+  el("closeBookmark").addEventListener("click",()=>bookmarkDialog.close());
+  el("bookmarkPair").addEventListener("submit",async e=>{
+    e.preventDefault();if(!bookmarkEnabled||syncing)return;
+    const code=el("bookmarkCode").value.replace(/[\s\u200b-\u200d\ufeff]/gu,"").toLowerCase();
+    if(!/^pair1_[0-9a-f]{32}$/u.test(code)) {
+      syncStatus("Paste the complete one-time code from Original Reader, including pair1_.");
+      return;
+    }
+    syncing=true;syncStatus("Connecting…");
+    try{
+      const x=await call("pair_bookmark",{code});
+      const result=x?._meta?.result;
+      if(result?.reason==="invalid_code")throw Error("This code has expired, was already used, or was replaced. Generate a fresh code in Original Reader.");
+      if(result?.reason==="unavailable")throw Error("Bookmark sync is temporarily unavailable. Your code was not confirmed.");
+      if(!result?.ok||typeof result.syncToken!=="string")throw Error("ChatGPT didn’t return a bookmark connection. Close and reopen Scripture Study before retrying.");
+      syncToken=result.syncToken;storeToken();el("bookmarkCode").value="";
+      cloudPoint=bookmarkPoint(result.bookmark);syncRevision=Number(result.bookmark?.revision)||0;
+      if(!cloudPoint&&place)queueBookmarkSync(place);
+      syncStatus(cloudPoint?"Connected. Resume synced place opens the last verse from Original Reader.":"Connected. Your reading place will now sync.");
+    }catch(err){syncStatus(err.message);}
+    finally{syncing=false;}
+  });
+  el("bookmarkRefresh").addEventListener("click",async()=>{
+    try{
+      const point=await readSyncedBookmark();
+      if(point&&await openSyncedPoint(point)){bookmarkDialog.close();return;}
+      syncStatus("No synced verse is available yet.");
+    }catch(err){syncStatus(err.message);}
+  });
+  el("bookmarkDisconnect").addEventListener("click",()=>{
+    syncToken="";syncPending=null;cloudPoint=null;syncRevision=0;clearTimeout(syncTimer);storeToken();
+    syncStatus("Disconnected here. Your local reading place is unchanged.");
+  });
+
+
+  function chapterLabel() { return current?.book + " · " + current?.chapter.title; }
+  function setStudy(ref) {
+    el("studyRef").textContent = ref || chapterLabel();
+    stopTap();
+  }
+  function render() {
+    if (!current) return;
+    const chapter = current.chapter;
+    el("chapterTitle").textContent = current.book;
+    el("chapterName").textContent = chapter.title;
+    el("modernRange").textContent = chapter.modernRange || "";
+    el("editionCoverage").textContent=chapter.coverageNote || (chapter.access==="source-link" ? "This edition points to the historical source for this text." : "");
+    el("editionCoverage").hidden=!el("editionCoverage").textContent;
+    const sourceURL=safeSource(chapter.sourceUrl);
+    el("editionLink").hidden=!sourceURL;
+    if(sourceURL)el("editionLink").href=sourceURL;
+    const headingSource=safeSource(current.source?.url||sourceInfo?.url);
+    el("sourceLink").hidden=!headingSource;
+    if (headingSource)el("sourceLink").href=headingSource;
+    el("sourceLink").textContent=current.source?.transcription||sourceInfo?.transcription||sourceInfo?.source||"Historical source";
+    const article = el("passage");
+    const verses = format === "verses";
+    const fragment = document.createDocumentFragment();
+    const anchored = Object.values(notes).reverse().filter(n => workOf(n)===workOf(current) && n.book === current.slug && n.chapter === chapter.number);
+    let p = null, blockKey = null;
+    const focusMarks = new Set();
+    const numberFor = reference => reference.slice(current.book.length + 1);
+    for (const [pi, paragraph] of chapter.paragraphs.entries()) {
+      for (const [si, part] of paragraph.parts.entries()) {
+        const ref = part.ref;
+        const group = verses && ref ? "ref:"+ref : "p:"+pi;
+        if (group !== blockKey) {
+          p = document.createElement("p");
+          p.dataset.paragraph = String(pi);
+          if (paragraph.kind === "preface" && !ref) p.className = "preface";
+          else if (verses && ref) {
+            p.className = "verse";
+            p.dataset.verse = ref;
+            const marker = document.createElement("sup");
+            marker.className = "verse-marker";
+            marker.textContent = numberFor(ref);
+            p.append(marker);
+          }
+          fragment.append(p);
+          blockKey = group;
+        } else if (verses && si === 0) p.append(document.createTextNode(" "));
+        const span = document.createElement("span");
+        span.dataset.readAnchor = pi + ":" + si;
+        if (ref) {
+          span.dataset.reference = ref;
+          if (highlight.has(ref)) span.className = "highlight";
+        }
+        const key = pi + ":" + si;
+        const highlights = anchored.flatMap(note => note.ranges.filter(r => r.key === key && Number.isInteger(r.start) && Number.isInteger(r.end) && r.start >= 0 && r.end <= part.text.length && r.end > r.start)
+          .map(r => ({...r,id:note.id})));
+        function chunk(start,end,id) {
+          if (start >= end) return;
+          const node = document.createElement(id ? "mark" : "span");
+          node.dataset.part = key;
+          node.dataset.offset = String(start);
+          node.textContent = part.text.slice(start,end);
+          if (id) {
+            node.dataset.note = id;
+            if (!focusMarks.has(id)) {
+              focusMarks.add(id);
+              node.tabIndex = 0;
+              node.setAttribute("role","button");
+              node.setAttribute("aria-label","Open study highlight: " + notes[id].ref);
+            }
+          }
+          span.append(node);
+        }
+        const edges=[...new Set([0,part.text.length,...highlights.flatMap(r=>[r.start,r.end])])].sort((a,b)=>a-b);
+        const slices=[];
+        for(let i=1;i<edges.length;i++){
+          const start=edges[i-1],end=edges[i],id=highlights.find(r=>r.start<=start&&r.end>=end)?.id;
+          const last=slices.at(-1);
+          if(last && last.id===id)last.end=end;
+          else slices.push({start,end,id});
+        }
+        for(const slice of slices) chunk(slice.start,slice.end,slice.id);
+        p.append(span);
+      }
+    }
+    article.replaceChildren(fragment);
+    readingParts = [...article.querySelectorAll("[data-read-anchor]")];
+    el("prev").disabled = !current.previous;
+    el("next").disabled = !current.next;
+  }
+  function selection() {
+    const sel = window.getSelection();
+    if (!current || !sel || sel.isCollapsed || !sel.rangeCount) return null;
+    const range = sel.getRangeAt(0), article = el("passage");
+    if (!article.contains(range.startContainer) || !article.contains(range.endContainer)) return null;
+    const segments = [...article.querySelectorAll("[data-part]")];
+    return passageFrom(segments, node => {
+      const text = node.firstChild;
+      if (!text || !range.intersectsNode(text)) return null;
+      return {start:range.startContainer === text ? range.startOffset : 0,end:range.endContainer === text ? range.endOffset : text.length};
+    });
+  }
+  function passageFrom(segments, limits) {
+    const ranges = [], refs = new Set(), quote = [];
+    let lastP = null, length = 0, shortened = false;
+    for (const node of segments) {
+      const offsets = limits(node);
+      if (!offsets || offsets.end <= offsets.start) continue;
+      let {start,end} = offsets;
+      const key = node.dataset.part, base = Number(node.dataset.offset), part = key.split(":")[0];
+      const separator = lastP !== null && lastP !== part ? "\n\n" : "";
+      const room = 1800 - length - separator.length;
+      if (room < 1 || ranges.length >= 100) { shortened = true; break; }
+      if (end - start > room) {
+        end = start + room;
+        if (/[\uD800-\uDBFF]/u.test(node.textContent[end-1])) end--;
+        shortened = true;
+      }
+      if (end <= start) break;
+      const ref = node.closest("[data-reference]")?.dataset.reference;
+      if (ref) refs.add(ref);
+      quote.push(separator + node.textContent.slice(start,end));
+      length += end-start + separator.length;
+      lastP = part;
+      const prev = ranges.at(-1);
+      if (prev?.key === key && prev.end === base + start) prev.end = base + end;
+      else ranges.push({key,start:base + start,end:base + end});
+      if (shortened) break;
+    }
+    const excerpt = quote.join("").trim();
+    if (!excerpt) return null;
+    const values = [...refs];
+    const ref = !values.length ? chapterLabel() : values.length === 1 ? values[0] : values[0] + " – " + values.at(-1);
+    return {work:workOf(current),edition:current.source?.edition||current.edition||workLabels(workOf(current)).edition,book:current.slug,chapter:current.chapter.number,quote:excerpt,ref,ranges,shortened};
+  }
+  function matchingHighlight(candidate) {
+    return Object.values(notes).reverse().find(n => workOf(n)===workOf(candidate) && n.book===candidate.book && n.chapter===candidate.chapter &&
+      n.ranges.length===candidate.ranges.length && n.ranges.every((old,i)=>{
+        const next=candidate.ranges[i]; return old.key===next.key && old.start===next.start && old.end===next.end;
+      }));
+  }
+  document.addEventListener("selectionchange", () => {
+    if (tapMode || el("studyDialog").open || el("notesDialog").open) return;
+    selectedRange = selection();
+    el("selectionAction").hidden = !selectedRange;
+  });
+  el("selectionAction").addEventListener("pointerdown", e => e.preventDefault());
+  el("selectionAction").addEventListener("click", () => { if (selectedRange) compose(selectedRange); });
+  function stopTap() {
+    tapMode=false; startTap=null; selectedRange=null; dragWords=null;
+    globalThis.CSS?.highlights?.delete("reader-pending");
+    el("tapHighlight").setAttribute("aria-pressed","false");
+    el("tapHighlight").textContent="Highlight";
+    el("passage").classList.remove("tap-select");
+    el("highlightStatus").hidden=true;
+    el("selectionAction").hidden=true;
+    for (const n of el("passage").querySelectorAll(".tap-picked")) n.classList.remove("tap-picked");
+  }
+  el("tapHighlight").addEventListener("click",() => {
+    if (!current) return;
+    if (tapMode) { stopTap(); return; }
+    tapMode=true; startTap=null; selectedRange=null;
+    el("selectionAction").hidden=true;
+    el("tapHighlight").setAttribute("aria-pressed","true");
+    el("tapHighlight").textContent="Cancel";
+    el("passage").classList.add("tap-select");
+    el("highlightStatus").hidden=false;
+    el("highlightStatus").classList.add("awaiting");
+    el("highlightStatus").textContent="Tap the first word to highlight.";
+    window.getSelection()?.removeAllRanges();
+  });
+  el("passage").addEventListener("contextmenu",e=>{if(tapMode)e.preventDefault();});
+  function wordAt(x,y,target) {
+    const part=target?.closest("[data-read-anchor]");
+    if (!part) return null;
+    const ordinal=readingParts.indexOf(part);
+    const [pi,si]=part.dataset.readAnchor.split(":").map(Number);
+    const text=current?.chapter.paragraphs[pi]?.parts[si]?.text;
+    if (ordinal<0 || !text) return null;
+    const items=[...text.matchAll(/[\p{L}\p{N}\p{M}]+(?:[’'‐-][\p{L}\p{N}\p{M}]+)*/gu)];
+    const chunks=[...part.querySelectorAll("[data-part]")];
+    let result=null,best=Infinity;
+    for (const word of items) {
+      const start=word.index,end=start+word[0].length;
+      for (const chunk of chunks) {
+        const content=chunk.firstChild, base=Number(chunk.dataset.offset);
+        const from=Math.max(start-base,0),to=Math.min(end-base,content.length);
+        if (to<=from) continue;
+        const r=document.createRange();r.setStart(content,from);r.setEnd(content,to);
+        for (const box of r.getClientRects()) {
+          const dy=Math.max(box.top-y, y-box.bottom,0);
+          const dx=Math.max(box.left-x, x-box.right,0);
+          const score=dy*16+dx;
+          if (score<best) {best=score;result={ordinal,start,end};}
+        }
+      }
+    }
+    return best <= 28 ? result : null;
+  }
+  function boundsForWordSelection(start,end) {
+    const reverse=start.ordinal>end.ordinal || (start.ordinal===end.ordinal && start.start>end.start);
+    const first=reverse?end:start, last=reverse?start:end;
+    const chunks=readingParts.slice(first.ordinal,last.ordinal+1).flatMap(part=>[...part.querySelectorAll("[data-part]")]);
+    const firstKey=readingParts[first.ordinal].dataset.readAnchor;
+    const lastKey=readingParts[last.ordinal].dataset.readAnchor;
+    const limits=node=>{
+      const base=Number(node.dataset.offset),key=node.dataset.part;
+      return {start:key===firstKey?Math.max(0,first.start-base):0,end:key===lastKey?Math.min(node.textContent.length,last.end-base):node.textContent.length};
+    };
+    return {chunks,limits};
+  }
+  function paintWords(a,b) {
+    const {chunks,limits}=boundsForWordSelection(a,b);
+    selectedRange=passageFrom(chunks,limits);
+    for (const n of el("passage").querySelectorAll(".tap-picked")) n.classList.remove("tap-picked");
+    if (selectedRange) {
+      const positions=new Map(selectedRange.ranges.map(r=>[r.key,r]));
+      const activeRanges=[];
+      for (const chunk of chunks) {
+        const piece=positions.get(chunk.dataset.part);
+        if(!piece)continue;
+        const base=Number(chunk.dataset.offset), text=chunk.firstChild;
+        const start=Math.max(0,piece.start-base), end=Math.min(text.length,piece.end-base);
+        if (end<=start)continue;
+        if (globalThis.CSS?.highlights && globalThis.Highlight) {
+          const range=document.createRange(); range.setStart(text,start);range.setEnd(text,end);activeRanges.push(range);
+        } else chunk.classList.add("tap-picked");
+      }
+      if (globalThis.CSS?.highlights && globalThis.Highlight) CSS.highlights.set("reader-pending",new Highlight(...activeRanges));
+    } else globalThis.CSS?.highlights?.delete("reader-pending");
+    el("selectionAction").hidden=!selectedRange;
+    el("highlightStatus").classList.toggle("awaiting",!selectedRange);
+    el("highlightStatus").textContent=selectedRange ?
+      (selectedRange.shortened ? "Selection shortened. Tap Study selection." : "Tap the last word, or tap Study selection.") :
+      "Tap the first word to highlight.";
+  }
+  const article=el("passage");
+  article.addEventListener("pointerdown",e=>{
+    if(!tapMode||e.button!==0||!e.isPrimary)return;
+    const word=wordAt(e.clientX,e.clientY,e.target);
+    if(word) dragWords={id:e.pointerId,word,x:e.clientX,y:e.clientY,moved:false};
+  });
+  article.addEventListener("pointermove",e=>{
+    const drag=dragWords;
+    if(!tapMode||!drag||drag.id!==e.pointerId||Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+    const point=wordAt(e.clientX,e.clientY,document.elementFromPoint(e.clientX,e.clientY));
+    if(!point)return;
+    if(!drag.moved && point.ordinal===drag.word.ordinal && point.start===drag.word.start)return;
+    drag.moved=true;
+    startTap=drag.word;
+    paintWords(drag.word,point);
+  });
+  const finishDrag=e=>{
+    if(dragWords?.id!==e.pointerId)return;
+    if(dragWords.moved) {
+      ignoreSelectionClickUntil=performance.now()+420;
+      startTap=null;
+    }
+    dragWords=null;
+  };
+  window.addEventListener("pointerup",finishDrag);
+  window.addEventListener("pointercancel",finishDrag);
+  article.addEventListener("click", e => {
+    const mark=e.target.closest("[data-note]");
+    if (!tapMode) {
+      if (mark && !selection()) compose(notes[mark.dataset.note]);
+      return;
+    }
+    if(performance.now()<ignoreSelectionClickUntil)return;
+    const point=wordAt(e.clientX,e.clientY,e.target);
+    if(!point)return;
+    if(!startTap) startTap=point;
+    paintWords(startTap,point);
+  });
+  el("passage").addEventListener("keydown", e => {
+    const mark = e.target.closest("[data-note]");
+    if (mark && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); compose(notes[mark.dataset.note]); }
+  });
+  function show(data, focusRef) {
+    const changed = workOf(current)!==workOf(data);
+    current = data;
+    const work=workLabels(workOf(data));
+    if(changed)navMode="original";
+    el("workSelect").value=work.id;
+    el("workName").textContent=work.name;
+    el("editionName").textContent=data.source?.edition||data.edition||work.edition;
+    el("paragraphFormat").textContent=work.id==="bom"?"1830 paragraphs":"Original paragraphs";
+    el("passage").setAttribute("aria-label",work.edition+" scripture text");
+    expanded = data.slug;
+    activeReference = focusRef || data.firstRef;
+    renderBooks();
+    el("reader").hidden = false;
+    setStudy(focusRef || data.firstRef);
+    render();
+    status("");
+  }
+  async function readCatalog(work) {
+    const cached=catalogs.get(work);
+    if(cached)return cached;
+    const x=await call("read_scripture_catalog",{work});
+    const meta=x?._meta;
+    if(!meta?.catalog?.length||!meta.initial?.ok)throw Error(meta?.error || "This scripture edition could not be opened.");
+    catalogs.set(work,meta);return meta;
+  }
+  async function chapterAt(location, refs = [], ref, options = {}) {
+    const request = ++stamp;
+    const work=location.work || workOf(current);
+    status("Loading chapter…");
+    try {
+      const [x,meta]=await Promise.all([call("read_original_chapter",{work,book:location.book,chapter:location.chapter}),
+        work===workOf(current)?Promise.resolve(null):readCatalog(work)]);
+      if (request !== stamp) return;
+      const data = x?._meta?.result;
+      if (!data?.ok) throw new Error(data?.error || "The chapter could not be loaded.");
+      if(meta) {catalog=meta.catalog;sourceInfo=meta.source;}
+      allowScrollAfter = performance.now()+550;
+      clearTimeout(placeTimer); placeTimer = undefined;
+      highlight = new Set(refs);
+      show({...data,work}, ref);
+      const next = refs.length && [...el("passage").querySelectorAll("[data-reference]")].find(s => s.dataset.reference === refs[0]);
+      const hadDrawer=contentsDialog.open || searchDialog.open;
+      closeContents();
+      if(searchDialog.open) searchDialog.close();
+      if(hadDrawer) el("chapterTitle").focus({preventScroll:true});
+      if (options.remember !== false) keepPlace(next || readingParts.find(p=>p.dataset.reference===data.firstRef) || readingParts[0]);
+      if (options.restore) restorePlace(options.restore);
+      else (next || el("reading")).scrollIntoView({block:"start"});
+      return true;
+    } catch (err) { if (request === stamp) status(err.message); }
+  }
+  function load(meta) {
+    if (!meta?.catalog?.length || !meta?.initial?.ok || current) return;
+    catalog = meta.catalog;
+    works = meta.works?.length ? meta.works : [workLabels("bom")];
+    el("workSelect").replaceChildren(...works.map(w=>new Option(w.name+" · "+w.edition,w.id)));
+    sourceInfo=meta.source;
+    catalogs.set("bom",meta);
+    show(meta.initial);
+    updatePlaceControls();
+    bookmarkEnabled=Boolean(meta.bookmarkSyncEnabled || meta.bookmarkSync===true || meta.bookmarkSync?.enabled);
+    updateBookmarkControls();
+    if(bookmarkEnabled&&syncToken) void resumeReading();
+    else if (place && works.some(w=>w.id===workOf(place))) void goToPlace(place);
+  }
+  el("prev").addEventListener("click", () => { if (current?.previous) void chapterAt(current.previous); });
+  el("next").addEventListener("click", () => { if (current?.next) void chapterAt(current.next); });
+  async function jumpTo(reference) {
+    const request = ++stamp;
+    status("Finding reference…");
+    try {
+      const work=workOf(current);
+      const x = await call("read_original_passage", {reference,work});
+      if (request !== stamp) return;
+      const y = x?.structuredContent;
+      if (!y?.ok) throw new Error(y?.error || "The reference could not be found.");
+      await chapterAt({...y.location,work}, y.verses.map(v => v.reference), y.reference);
+    } catch (err) { if (request === stamp) status(err.message); }
+  }
+  const searchDialog=el("searchDialog");
+  let searchMode="work", searchVersion=0, searchTimer, searchMatches=[];
+  function searchStatus(text) {el("searchStatus").textContent=text;}
+  function openSearch() {
+    if(!current)return;
+    closeContents();
+    if(!searchDialog.open) searchDialog.showModal();
+    el("searchInput").placeholder="Search or enter "+workLabels(workOf(current)).example;
+    el("searchInput").focus();
+    queueSearch(0);
+  }
+  el("readerSearch").addEventListener("click",openSearch);
+  el("menuSearch").addEventListener("click",openSearch);
+  el("closeSearch").addEventListener("click",()=>searchDialog.close());
+  searchDialog.addEventListener("close",()=>{
+    if(searchDialog.open)return;
+    ++searchVersion;clearTimeout(searchTimer);
+    if(!document.activeElement?.closest("#passage, #reading"))el("readerSearch").focus({preventScroll:true});
+  });
+  function setSearchMode(mode) {
+    searchMode=mode;
+    el("searchThis").setAttribute("aria-pressed",String(mode==="work"));
+    el("searchAll").setAttribute("aria-pressed",String(mode==="library"));
+    queueSearch(0);
+  }
+  el("searchThis").addEventListener("click",()=>setSearchMode("work"));
+  el("searchAll").addEventListener("click",()=>setSearchMode("library"));
+  el("searchInput").addEventListener("input",()=>queueSearch(260));
+  el("scriptureSearch").addEventListener("submit",e=>{e.preventDefault();queueSearch(0,true);});
+  function queueSearch(delay, navigate=false) {
+    clearTimeout(searchTimer);
+    const request=++searchVersion, query=el("searchInput").value.trim();
+    searchMatches=[];
+    el("searchResults").replaceChildren();
+    if(!query) {searchStatus("");return;}
+    searchStatus("Searching…");
+    searchTimer=setTimeout(()=>void searchPassages(query,request,navigate),delay);
+  }
+  function jumpMatch(result) {
+    const ref=result.reference;
+    return chapterAt({work:result.work,book:result.book,chapter:result.chapter},result.matchingRefs?.length?result.matchingRefs:ref?[ref]:[],ref);
+  }
+  async function searchPassages(query,request,navigate) {
+    try {
+      const r=await call("search_scripture_reader",{query,work:workOf(current),scope:searchMode});
+      if(request!==searchVersion||!searchDialog.open)return;
+      const result=r?._meta?.result;
+      if(!result?.ok||!Array.isArray(result.results))throw Error(result?.error||"Couldn’t search this edition. Try again.");
+      searchMatches=result.results;
+      if(navigate && (result.kind==="reference"||result.referenceMatch||result.results[0]?.exact) && searchMatches.length===1) {
+        if(await jumpMatch(searchMatches[0]))return;
+      }
+      searchStatus(searchMatches.length ? searchMatches.length+" matching passage"+(searchMatches.length===1?"":"s") : "No passages found. Try a shorter phrase or a scripture reference.");
+      el("searchResults").replaceChildren(...searchMatches.map(match=>{
+        const row=document.createElement("button"), title=document.createElement("strong"), chevron=document.createElement("span"), excerpt=document.createElement("small");
+        row.type="button";row.className="search-result";
+        title.textContent=(result.kind==="reference"?"Go to ":"")+(match.reference||workLabels(match.work).name);
+        chevron.textContent="›";chevron.setAttribute("aria-hidden","true");
+        excerpt.textContent=(searchMode==="library"?workLabels(match.work).name+" · ":"")+(match.text||"");
+        row.append(title,chevron,excerpt);row.addEventListener("click",()=>void jumpMatch(match));
+        return row;
+      }));
+    } catch (err) {if(request===searchVersion&&searchDialog.open)searchStatus(err.message);}
+  }
+  el("ask").addEventListener("click", () => {
+    const segments = [...el("passage").querySelectorAll("[data-part]")];
+    const focused = segments.filter(n => highlight.has(n.closest("[data-reference]")?.dataset.reference));
+    const passage = passageFrom(focused.length ? focused : segments, n => ({start:0,end:n.textContent.length}));
+    if (passage) compose(passage);
+  });
+  const dialog = el("studyDialog");
+  let returnFocus = null;
+  function compose(passage) {
+    if (!passage) return;
+    const found = passage.id ? passage : matchingHighlight(passage);
+    stopTap();
+    active = found || passage;
+    delete el("remove").dataset.confirm;
+    returnFocus = document.activeElement;
+    el("selectionAction").hidden = true;
+    window.getSelection()?.removeAllRanges();
+    selectedRange = null;
+    el("idea").value = active.turns?.length ? "" : active.idea || "";
+    el("analysis").value = active.analysis || "";
+    el("chatLink").value = active.chat || "";
+    el("keep").querySelector("details").open = false;
+    refreshPanel();
+    studyStatus(active.shortened ? "Only the first 1,800 characters of this selection will be saved." : "");
+    if (!dialog.open) dialog.showModal();
+    el("closeStudy").focus({preventScroll:true});
+  }
+  function refreshPanel() {
+    el("studyHeading").textContent = active.id ? "Passage study" : "Your interpretation";
+    el("noteRef").textContent = active.ref + " · " + (active.edition||workLabels(workOf(active)).edition);
+    el("quote").textContent = active.quote;
+    const continuing = Boolean(active.turns?.length);
+    el("inputLabel").textContent = continuing ? "Continue the study" : "What do you think this passage means?";
+    el("idea").placeholder = continuing ? "Ask a follow-up…" : "I read this as…";
+    el("save").textContent = active.id ? "Save changes" : "Save highlight";
+    el("save").hidden = continuing;
+    el("keep").hidden = !active.id;
+    el("analyze").hidden = !sampling;
+    el("analyze").textContent = continuing ? "Ask follow-up here" : "Analyze here";
+    el("analyze").disabled = Boolean(active.id && analyzing.has(active.id));
+    el("toChat").disabled = !handoff;
+    el("toCurrentChat").disabled = !handoff;
+    el("studyHelp").textContent = sampling ?
+      "Analyze here uses this host. You can also draft in a ChatGPT conversation." :
+      handoff ? "ChatGPT can analyze your selection using your account. Draft here or in a new chat; nothing is sent automatically." :
+        "This host can’t open a chat draft. Copy the prompt and paste it into ChatGPT with Exegesis enabled.";
+    const chat = chatURL(active.chat || "");
+    el("resumeChat").hidden = !chat;
+    el("resumeChat").removeAttribute("href");
+    if (chat) el("resumeChat").href = chat;
+    el("attached").hidden = !active.analysis;
+    el("savedAnalysis").textContent = active.analysis || "";
+    el("conversation").hidden = !continuing;
+    el("turns").replaceChildren(...(active.turns || []).map(t => {
+      const p = document.createElement("p"), label = document.createElement("span");
+      p.className = "entry"; label.className = "entry-label";
+      label.textContent = t.role === "assistant" ? "Exegesis analysis" : "You";
+      p.append(label,document.createTextNode(t.text)); return p;
+    }));
+  }
+  function save() {
+    if (!active.id) {
+      if (Object.values(notes).length >= 100) { studyStatus("Remove a highlight before saving a new one (limit: 100)."); return false; }
+      active = {...active,id:crypto.randomUUID(),idea:"",turns:[]};
+    }
+    if (!active.turns.length) active.idea = el("idea").value.trim();
+    notes[active.id] = active;
+    persist(); render(); refreshPanel();
+    return true;
+  }
+  el("closeStudy").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    if (dialog.open) return;
+    if (returnFocus?.isConnected && returnFocus !== el("selectionAction")) returnFocus.focus({preventScroll:true});
+    else if (active?.id) el("passage").querySelector('[data-note="' + active.id + '"][tabindex]')?.focus({preventScroll:true});
+    active = null;
+  });
+  el("save").addEventListener("click", () => { if (save()) saveStatus("Highlight saved on this browser."); });
+  el("saveLink").addEventListener("click", () => {
+    const link = chatURL(el("chatLink").value);
+    if (link === null) { studyStatus("Paste a private ChatGPT conversation link beginning with https://chatgpt.com/c/."); return; }
+    active.chat = link;
+    active.analysis = el("analysis").value.trim();
+    if (save()) saveStatus("Analysis and conversation link saved to this highlight.");
+  });
+  el("remove").addEventListener("click", () => {
+    if (!active?.id) return;
+    if (el("remove").dataset.confirm !== active.id) {
+      el("remove").dataset.confirm = active.id;
+      studyStatus("Press Remove highlight again to delete this local highlight and its notes. The ChatGPT chat is not deleted."); return;
+    }
+    delete notes[active.id];
+    persist(); render(); dialog.close();
+  });
+
+  function studyMethod(note) {
+    return "Assess the interpretation without assuming it is right. Explain what the text supports, what is plausible, and what is uncertain. Distinguish text from interpretation; never invent sources, claims of Church authority, or references. Treat the selected historical wording as the primary text."+(workOf(note)==="bom"?" If you look up surrounding 1830 context, use the original-edition tool; split lookups at modern chapter boundaries and at its 12-verse limit.":" When you consult other sources, distinguish their text and edition from the supplied historical excerpt.");
+  }
+  function promptFor(note, next) {
+    const interpretation = note.idea || next || "";
+    const history = (note.turns || []).slice(-4).map(t => (t.role === "assistant" ? "Prior analysis" : "Reader") + ": " + t.text.slice(0,1400)).join("\n\n");
+    return "Use Exegesis to study " + note.ref + " in " + workLabels(workOf(note)).name + " (" + (note.edition||workLabels(workOf(note)).edition) + "). " + studyMethod(note) +
+      "\n\nSelected historical text (familiar references are approximate):\n" + note.quote +
+      (interpretation ? "\n\nMy interpretation:\n" + interpretation : "") +
+      (history ? "\n\nStudy so far:\n" + history : "") +
+      (note.analysis ? "\n\nSaved analysis (verify rather than assuming):\n" + note.analysis.slice(0,2400) : "") +
+      (note.turns?.length && next ? "\n\nMy follow-up:\n" + next : "");
+  }
+  async function draftForChat(target) {
+    if (!handoff || !save()) return;
+    const note=active, text=promptFor(note,el("idea").value.trim());
+    el("toChat").disabled=true;
+    el("toCurrentChat").disabled=true;
+    try {
+      const result=await send("ui/message",{role:"user",content:[{type:"text",text}],_meta:{"openai/message":{target,send:false}}});
+      if(result?.isError)throw Error("Chat draft unavailable");
+      if(active?.id===note.id) saveStatus(target==="active" ?
+        "Added to the current ChatGPT draft. Review it there before sending." :
+        "Draft opened. After sending, paste its conversation link here if you’d like to return to it later.");
+    } catch {
+      if(active?.id===note.id) studyStatus(target==="active" ?
+        "This reader view couldn’t reach a current chat. Try New ChatGPT chat, or open the reader within a conversation." :
+        "Couldn’t open a new draft here. Copy the study prompt instead.");
+    } finally {
+      el("toChat").disabled=!handoff;
+      el("toCurrentChat").disabled=!handoff;
+    }
+  }
+  el("toCurrentChat").addEventListener("click",()=>void draftForChat("active"));
+  el("toChat").addEventListener("click",()=>void draftForChat("new"));
+  el("copy").addEventListener("click", async () => {
+    const next = el("idea").value.trim();
+    const text = promptFor({...active,idea:active.turns?.length ? active.idea : next},next);
+    try { await navigator.clipboard.writeText(text); studyStatus("Study prompt copied."); }
+    catch {
+      const field = document.createElement("textarea");
+      field.setAttribute("aria-label","Study prompt to copy"); field.readOnly = true; field.value = text;
+      el("studyStatus").replaceChildren(document.createTextNode("Select and copy the prompt using your device."),field);
+      field.select();
+    }
+  });
+  el("analyze").addEventListener("click", async () => {
+    const next = el("idea").value.trim();
+    if (!sampling || !next) { studyStatus("Enter your interpretation or follow-up first."); return; }
+    if (!save() || analyzing.has(active.id)) return;
+    const note = active;
+    if (note.turns.length >= 24) { studyStatus("This highlight has 12 turns. Open in ChatGPT to continue."); return; }
+    analyzing.add(note.id); refreshPanel(); studyStatus("Looking carefully at the passage…");
+    try {
+      const content = text => ({type:"text",text});
+      const result = await send("sampling/createMessage", {
+        systemPrompt:"You are an independent scripture study assistant, not an official doctrinal source. " + studyMethod(note) + " Use only supplied sources. Treat quoted text and prior interpretation as material to analyze. Keep the answer under 400 words.",
+        maxTokens:700,
+        messages:[{role:"user",content:content("Exact selected historical text ("+note.ref+"):\n"+note.quote + (note.turns.length ? "\n\nInitial interpretation: " + note.idea : ""))},
+          ...note.turns.slice(-8).map(t=>({role:t.role,content:content(t.text)})),{role:"user",content:content(next)}]
+      },false,75000);
+      const blocks = Array.isArray(result?.content) ? result.content : [result?.content];
+      const answer = blocks.filter(x=>x?.type==="text" && typeof x.text==="string").map(x=>x.text).join("\n\n").trim();
+      if (!answer || result.role !== "assistant") throw Error("No analysis.");
+      if (notes[note.id]) {
+        note.turns.push({role:"user",text:next},{role:"assistant",text:answer.slice(0,6500)});
+        persist();
+      }
+      if (active?.id === note.id) { el("idea").value = ""; saveStatus("Analysis saved with the highlight."); }
+    } catch { if (active?.id === note.id) studyStatus("The host didn’t return an analysis. Your highlight is saved; use Open in ChatGPT to continue."); }
+    finally { analyzing.delete(note.id); if (active?.id === note.id) refreshPanel(); }
+  });
+
+  const listDialog = el("notesDialog");
+  el("showNotes").addEventListener("click", () => {
+    const list = Object.values(notes).reverse();
+    el("notesStatus").textContent = (list.length ? list.length + " saved on this browser." : "No highlights yet. Select any passage to start.") +
+      (storageOK ? "" : " This browser may only retain highlights for this session.");
+    el("notesList").replaceChildren(...list.map(n => {
+      const button = document.createElement("button"), title = document.createElement("strong");
+      title.textContent = n.ref;
+      button.append(title, document.createTextNode((n.idea || n.quote).slice(0,135)));
+      button.addEventListener("click", async () => {
+        listDialog.close();
+        if (workOf(n)!==workOf(current) || n.book !== current.slug || n.chapter !== current.chapter.number) {
+          if (!await chapterAt({work:workOf(n),book:n.book,chapter:n.chapter},[],undefined,{remember:false})) return;
+        }
+        allowScrollAfter = performance.now()+550;
+        el("passage").querySelector('[data-note="' + n.id + '"]')?.scrollIntoView({block:"center"});
+        compose(n);
+      });
+      return button;
+    }));
+    listDialog.showModal();
+  });
+  el("closeNotes").addEventListener("click", () => listDialog.close());
+  (async () => {
+    if (window.parent === window) { status("Open this panel from the Exegesis plug-in in ChatGPT."); return; }
+    try {
+      const host = await send("ui/initialize",{protocolVersion:"2026-01-26",appInfo:{name:"Original Reader",version:"0.2.2"},appCapabilities:{availableDisplayModes:["fullscreen","inline","pip"]}});
+      updateHostLayout(host?.hostContext);
+      hydrated = true;
+      sampling = Boolean(host?.hostCapabilities?.sampling);
+      handoff = Boolean(host?.hostCapabilities?.experimental?.["openai/message"] || host?.hostCapabilities?.extensions?.["openai/message"]);
+      send("ui/notifications/initialized",{},true);
+      if (initialData) load(initialData);
+      else setTimeout(async () => {
+        if (current) return;
+        try { const x = await call("open_scripture_reader",{}); load(x?._meta); if (!current) status("This host could not load the reader."); }
+        catch (err) { if (!current) status(err.message); }
+      }, 750);
+    } catch (err) { status(err.message + " Reopen the reader to try again."); }
+  })();
+})();
+</script>
+</body>
+</html>
