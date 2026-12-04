@@ -20,6 +20,7 @@
 .reading-place{font-size:13px;margin:13px 0 8px;display:flex;align-items:center;gap:6px 13px;flex-wrap:wrap}.reading-place button{background:var(--tint);text-align:left;font-size:13px}.reading-place a{padding:9px 0;font-size:13px;text-underline-offset:3px}
 .format-switch{display:flex;justify-content:center;gap:3px;background:var(--aside);border:1px solid var(--line);border-radius:10px;padding:3px;flex-shrink:0}.format-switch button{font-size:12px;padding:6px 9px;border:1px solid transparent;background:transparent;min-height:34px;white-space:nowrap}.format-switch button[aria-pressed="true"]{background:var(--surface);border-color:var(--line);color:var(--accent);font-weight:650}.top-actions{display:flex;align-items:center;gap:6px}.top-actions button[aria-pressed="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}.float-actions{display:flex;align-items:center}.mobile-only{align-items:center;justify-content:center}#closeContents{padding:0;width:44px;height:44px;min-height:44px;flex:none;line-height:1;border-radius:8px;align-items:center;justify-content:center}#closeContents svg{display:block;flex:none}.nav-title{align-items:center}.text-size-tools{display:grid;grid-template-columns:44px 1fr 44px;gap:4px;align-items:center;margin-top:3px}.text-size-tools output{text-align:center;font-size:12px;color:var(--muted)}.text-size-tools button{font-size:16px;padding:5px}#passage{font-size:calc(clamp(19px,4.8vw,23px) + var(--reader-size-offset,0px))}#passage p.verse{position:relative;margin:0 0 .52em;padding-left:1.8em}#passage .verse-marker{position:absolute;left:0;top:.68em;margin:0;color:var(--accent);font:650 .52em/1 system-ui;user-select:none}#passage .verse-marker::after{content:" "}#passage [data-read-anchor]{scroll-margin-top:calc(var(--reader-top,65px) + 12px)}.nav-inset{top:var(--reader-top,65px);max-height:calc(100dvh - var(--reader-top,65px))}#passage.tap-select,#passage.tap-select *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#passage.tap-select [data-read-anchor]{cursor:crosshair;touch-action:pan-y pinch-zoom}.tap-picked{background:var(--highlight);color:inherit;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}#highlightStatus{position:fixed;z-index:3;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 53px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 22px);margin:0;text-align:center;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:9px;box-shadow:0 3px 16px #0002;color:var(--ink);font-size:13px;pointer-events:none}#highlightStatus.awaiting{bottom:max(16px,env(safe-area-inset-bottom))}
 @media(max-width:720px){.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:7px 11px}.top-actions{grid-column:2;grid-row:1;justify-self:end;gap:4px}.top-actions button{font-size:12px;padding:4px 7px;min-height:44px}.format-switch{grid-column:1/-1;grid-row:2;justify-self:center}.format-switch button{min-height:41px;padding:4px 12px}.branding{min-width:0;gap:4px}.branding strong{font-size:clamp(14px,4vw,19px)}.branding small{font-size:9px}.branding svg{width:17px}#contentsDialog .nav-title{position:sticky;top:-17px;background:var(--aside);z-index:2;padding:3px 0}}
+::highlight(reader-pending){background:var(--highlight);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -57,7 +58,7 @@
       <button id="resumeReading" type="button">Resume reading</button>
       <a id="originalHandoff" target="_blank" rel="noopener noreferrer" hidden>Continue in Original Reader ↗</a>
     </div>
-    <p id="selectionHelp" class="muted">Tap Highlight, then choose a verse or a range. You can also select exact words with a mouse.</p>
+    <p id="selectionHelp" class="muted">Tap Highlight, then tap the first and last words you want. You can also select text normally.</p>
     <section class="chapter"><header class="chapter-head"><h1 id="chapterTitle" tabindex="-1"></h1><p id="chapterName" class="chapter-name"></p><p class="muted" id="modernRange"></p></header>
       <article id="passage" aria-label="1830 chapter text" aria-describedby="selectionHelp"></article>
       <nav class="chapter-nav" aria-label="Original chapter navigation"><button id="prev">← Previous</button><button id="next">Next →</button></nav>
@@ -78,7 +79,7 @@
     <label class="field-label" id="inputLabel" for="idea">What do you think this passage means?</label>
     <textarea id="idea" maxlength="3000" placeholder="I read this as…"></textarea>
     <p class="study-help" id="studyHelp"></p>
-    <div class="study-actions"><button id="save" type="button">Save highlight</button><button id="analyze" class="primary" type="button" hidden>Analyze here</button><button id="toChat" class="primary" type="button">Open in ChatGPT</button><button id="copy" type="button">Copy study prompt</button></div>
+    <div class="study-actions"><button id="save" type="button">Save highlight</button><button id="analyze" class="primary" type="button" hidden>Analyze here</button><button id="toCurrentChat" class="primary" type="button">Draft in this chat</button><button id="toChat" type="button">New ChatGPT chat</button><button id="copy" type="button">Copy study prompt</button></div>
   </section>
   <section id="keep" hidden aria-label="Saved analysis and chat link">
     <details><summary>Attach analysis or link a ChatGPT chat</summary><p class="muted">Paste the reply and/or a private conversation URL from your own ChatGPT history. The reader cannot fetch the chat for you.</p>
@@ -98,7 +99,7 @@
   let index = 0, catalog = [], current, highlight = new Set(), stamp = 0;
   let handoff = false, sampling = false, hydrated = false, initialData;
   const readingPrefKey = "original-reader-view/1830-v1";
-  let format = "paragraphs", sizeStep = 0, tapMode = false, startTap = null;
+  let format = "paragraphs", sizeStep = 0, tapMode = false, startTap = null, dragWords = null, ignoreSelectionClickUntil = 0;
   try {
     const pref = JSON.parse(localStorage.getItem(readingPrefKey) || "{}");
     if (pref.format === "verses") format = "verses";
@@ -372,7 +373,7 @@
     const article = el("passage");
     const verses = format === "verses";
     const fragment = document.createDocumentFragment();
-    const anchored = Object.values(notes).filter(n => n.book === current.slug && n.chapter === chapter.number);
+    const anchored = Object.values(notes).reverse().filter(n => n.book === current.slug && n.chapter === chapter.number);
     let p = null, blockKey = null;
     const focusMarks = new Set();
     const numberFor = reference => reference.slice(current.book.length + 1);
@@ -403,7 +404,7 @@
         }
         const key = pi + ":" + si;
         const highlights = anchored.flatMap(note => note.ranges.filter(r => r.key === key && Number.isInteger(r.start) && Number.isInteger(r.end) && r.start >= 0 && r.end <= part.text.length && r.end > r.start)
-          .map(r => ({...r,id:note.id}))).sort((a,b) => a.start - b.start);
+          .map(r => ({...r,id:note.id})));
         function chunk(start,end,id) {
           if (start >= end) return;
           const node = document.createElement(id ? "mark" : "span");
@@ -421,14 +422,15 @@
           }
           span.append(node);
         }
-        let at = 0;
-        for (const r of highlights) {
-          if (r.start < at) continue;
-          chunk(at,r.start);
-          chunk(r.start,r.end,r.id);
-          at = r.end;
+        const edges=[...new Set([0,part.text.length,...highlights.flatMap(r=>[r.start,r.end])])].sort((a,b)=>a-b);
+        const slices=[];
+        for(let i=1;i<edges.length;i++){
+          const start=edges[i-1],end=edges[i],id=highlights.find(r=>r.start<=start&&r.end>=end)?.id;
+          const last=slices.at(-1);
+          if(last && last.id===id)last.end=end;
+          else slices.push({start,end,id});
         }
-        chunk(at,part.text.length);
+        for(const slice of slices) chunk(slice.start,slice.end,slice.id);
         p.append(span);
       }
     }
@@ -482,8 +484,11 @@
     const ref = !values.length ? chapterLabel() : values.length === 1 ? values[0] : values[0] + " – " + values.at(-1);
     return {book:current.slug,chapter:current.chapter.number,quote:excerpt,ref,ranges,shortened};
   }
-  function overlapping(candidate) {
-    return Object.values(notes).find(n => n.book === candidate.book && n.chapter === candidate.chapter && n.ranges.some(old => candidate.ranges.some(next => old.key === next.key && old.start < next.end && next.start < old.end)));
+  function matchingHighlight(candidate) {
+    return Object.values(notes).reverse().find(n => n.book===candidate.book && n.chapter===candidate.chapter &&
+      n.ranges.length===candidate.ranges.length && n.ranges.every((old,i)=>{
+        const next=candidate.ranges[i]; return old.key===next.key && old.start===next.start && old.end===next.end;
+      }));
   }
   document.addEventListener("selectionchange", () => {
     if (tapMode || el("studyDialog").open || el("notesDialog").open) return;
@@ -493,7 +498,8 @@
   el("selectionAction").addEventListener("pointerdown", e => e.preventDefault());
   el("selectionAction").addEventListener("click", () => { if (selectedRange) compose(selectedRange); });
   function stopTap() {
-    tapMode=false; startTap=null; selectedRange=null;
+    tapMode=false; startTap=null; selectedRange=null; dragWords=null;
+    globalThis.CSS?.highlights?.delete("reader-pending");
     el("tapHighlight").setAttribute("aria-pressed","false");
     el("tapHighlight").textContent="Highlight";
     el("passage").classList.remove("tap-select");
@@ -511,45 +517,111 @@
     el("passage").classList.add("tap-select");
     el("highlightStatus").hidden=false;
     el("highlightStatus").classList.add("awaiting");
-    el("highlightStatus").textContent="Tap a verse to start a highlight.";
+    el("highlightStatus").textContent="Tap the first word to highlight.";
     window.getSelection()?.removeAllRanges();
   });
   el("passage").addEventListener("contextmenu",e=>{if(tapMode)e.preventDefault();});
-  function tapUnit(target) {
-    const verseGroup = target.closest("[data-verse]");
-    let part = target.closest("[data-read-anchor]") || verseGroup?.querySelector("[data-read-anchor]") || target.closest("[data-paragraph]")?.querySelector("[data-read-anchor]");
-    const n=readingParts.indexOf(part);
-    if (n<0) return null;
-    const key = item => item.dataset.reference ? "ref:" + item.dataset.reference : "para:" + item.dataset.readAnchor.split(":")[0];
-    const id=key(part);let first=n,last=n;
-    while(first>0 && key(readingParts[first-1])===id) first--;
-    while(last<readingParts.length-1 && key(readingParts[last+1])===id) last++;
-    return {first,last};
+  function wordAt(x,y,target) {
+    const part=target?.closest("[data-read-anchor]");
+    if (!part) return null;
+    const ordinal=readingParts.indexOf(part);
+    const [pi,si]=part.dataset.readAnchor.split(":").map(Number);
+    const text=current?.chapter.paragraphs[pi]?.parts[si]?.text;
+    if (ordinal<0 || !text) return null;
+    const items=[...text.matchAll(/[\p{L}\p{N}\p{M}]+(?:[’'‐-][\p{L}\p{N}\p{M}]+)*/gu)];
+    const chunks=[...part.querySelectorAll("[data-part]")];
+    let result=null,best=Infinity;
+    for (const word of items) {
+      const start=word.index,end=start+word[0].length;
+      for (const chunk of chunks) {
+        const content=chunk.firstChild, base=Number(chunk.dataset.offset);
+        const from=Math.max(start-base,0),to=Math.min(end-base,content.length);
+        if (to<=from) continue;
+        const r=document.createRange();r.setStart(content,from);r.setEnd(content,to);
+        for (const box of r.getClientRects()) {
+          const dy=Math.max(box.top-y, y-box.bottom,0);
+          const dx=Math.max(box.left-x, x-box.right,0);
+          const score=dy*16+dx;
+          if (score<best) {best=score;result={ordinal,start,end};}
+        }
+      }
+    }
+    return best <= 28 ? result : null;
   }
-  el("passage").addEventListener("click", e => {
+  function boundsForWordSelection(start,end) {
+    const reverse=start.ordinal>end.ordinal || (start.ordinal===end.ordinal && start.start>end.start);
+    const first=reverse?end:start, last=reverse?start:end;
+    const chunks=readingParts.slice(first.ordinal,last.ordinal+1).flatMap(part=>[...part.querySelectorAll("[data-part]")]);
+    const firstKey=readingParts[first.ordinal].dataset.readAnchor;
+    const lastKey=readingParts[last.ordinal].dataset.readAnchor;
+    const limits=node=>{
+      const base=Number(node.dataset.offset),key=node.dataset.part;
+      return {start:key===firstKey?Math.max(0,first.start-base):0,end:key===lastKey?Math.min(node.textContent.length,last.end-base):node.textContent.length};
+    };
+    return {chunks,limits};
+  }
+  function paintWords(a,b) {
+    const {chunks,limits}=boundsForWordSelection(a,b);
+    selectedRange=passageFrom(chunks,limits);
+    for (const n of el("passage").querySelectorAll(".tap-picked")) n.classList.remove("tap-picked");
+    if (selectedRange) {
+      const positions=new Map(selectedRange.ranges.map(r=>[r.key,r]));
+      const activeRanges=[];
+      for (const chunk of chunks) {
+        const piece=positions.get(chunk.dataset.part);
+        if(!piece)continue;
+        const base=Number(chunk.dataset.offset), text=chunk.firstChild;
+        const start=Math.max(0,piece.start-base), end=Math.min(text.length,piece.end-base);
+        if (end<=start)continue;
+        if (globalThis.CSS?.highlights && globalThis.Highlight) {
+          const range=document.createRange(); range.setStart(text,start);range.setEnd(text,end);activeRanges.push(range);
+        } else chunk.classList.add("tap-picked");
+      }
+      if (globalThis.CSS?.highlights && globalThis.Highlight) CSS.highlights.set("reader-pending",new Highlight(...activeRanges));
+    } else globalThis.CSS?.highlights?.delete("reader-pending");
+    el("selectionAction").hidden=!selectedRange;
+    el("highlightStatus").classList.toggle("awaiting",!selectedRange);
+    el("highlightStatus").textContent=selectedRange ?
+      (selectedRange.shortened ? "Selection shortened. Tap Study selection." : "Tap the last word, or tap Study selection.") :
+      "Tap the first word to highlight.";
+  }
+  const article=el("passage");
+  article.addEventListener("pointerdown",e=>{
+    if(!tapMode||e.button!==0||!e.isPrimary)return;
+    const word=wordAt(e.clientX,e.clientY,e.target);
+    if(word) dragWords={id:e.pointerId,word,x:e.clientX,y:e.clientY,moved:false};
+  });
+  article.addEventListener("pointermove",e=>{
+    const drag=dragWords;
+    if(!tapMode||!drag||drag.id!==e.pointerId||Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+    const point=wordAt(e.clientX,e.clientY,document.elementFromPoint(e.clientX,e.clientY));
+    if(!point)return;
+    if(!drag.moved && point.ordinal===drag.word.ordinal && point.start===drag.word.start)return;
+    drag.moved=true;
+    startTap=drag.word;
+    paintWords(drag.word,point);
+  });
+  const finishDrag=e=>{
+    if(dragWords?.id!==e.pointerId)return;
+    if(dragWords.moved) {
+      ignoreSelectionClickUntil=performance.now()+420;
+      startTap=null;
+    }
+    dragWords=null;
+  };
+  window.addEventListener("pointerup",finishDrag);
+  window.addEventListener("pointercancel",finishDrag);
+  article.addEventListener("click", e => {
     const mark=e.target.closest("[data-note]");
     if (!tapMode) {
       if (mark && !selection()) compose(notes[mark.dataset.note]);
       return;
     }
-    const point=tapUnit(e.target);
-    if (!point) return;
-    const first=Math.min(point.first,startTap?.first ?? point.first);
-    const last=Math.max(point.last,startTap?.last ?? point.last);
-    const parts=readingParts.slice(first,last+1);
-    const ranges=parts.flatMap(node=>[...node.querySelectorAll("[data-part]")]);
-    selectedRange=passageFrom(ranges,n=>({start:0,end:n.textContent.length}));
-    if (!startTap) startTap=point;
-    for (const n of el("passage").querySelectorAll(".tap-picked")) n.classList.remove("tap-picked");
-    if (selectedRange) {
-      const markedKeys=new Set(selectedRange.ranges.map(r=>r.key));
-      for (const node of parts) if (markedKeys.has(node.dataset.readAnchor)) node.classList.add("tap-picked");
-    }
-    el("selectionAction").hidden=!selectedRange;
-    el("highlightStatus").classList.toggle("awaiting",!selectedRange);
-    el("highlightStatus").textContent=selectedRange ?
-      selectedRange.ref + (selectedRange.shortened ? " · selection shortened" : " · Tap an end verse or Study selection.") :
-      "Tap a verse to start a highlight.";
+    if(performance.now()<ignoreSelectionClickUntil)return;
+    const point=wordAt(e.clientX,e.clientY,e.target);
+    if(!point)return;
+    if(!startTap) startTap=point;
+    paintWords(startTap,point);
   });
   el("passage").addEventListener("keydown", e => {
     const mark = e.target.closest("[data-note]");
@@ -618,7 +690,7 @@
   let returnFocus = null;
   function compose(passage) {
     if (!passage) return;
-    const found = passage.id ? passage : overlapping(passage);
+    const found = passage.id ? passage : matchingHighlight(passage);
     stopTap();
     active = found || passage;
     delete el("remove").dataset.confirm;
@@ -631,7 +703,7 @@
     el("chatLink").value = active.chat || "";
     el("keep").querySelector("details").open = false;
     refreshPanel();
-    studyStatus(!passage.id && found ? "This selection overlaps a saved highlight. Its study is open below." : active.shortened ? "Only the first 1,800 characters of this selection will be saved." : "");
+    studyStatus(active.shortened ? "Only the first 1,800 characters of this selection will be saved." : "");
     if (!dialog.open) dialog.showModal();
     el("closeStudy").focus({preventScroll:true});
   }
@@ -649,9 +721,10 @@
     el("analyze").textContent = continuing ? "Ask follow-up here" : "Analyze here";
     el("analyze").disabled = Boolean(active.id && analyzing.has(active.id));
     el("toChat").disabled = !handoff;
+    el("toCurrentChat").disabled = !handoff;
     el("studyHelp").textContent = sampling ?
-      "Analyze here uses this ChatGPT host. Open in ChatGPT starts a separate editable chat draft." :
-      handoff ? "Open an editable draft in ChatGPT to analyze and discuss. Nothing is sent until you send it." :
+      "Analyze here uses this host. You can also draft in a ChatGPT conversation." :
+      handoff ? "ChatGPT can analyze your selection using your account. Draft here or in a new chat; nothing is sent automatically." :
         "This host can’t open a chat draft. Copy the prompt and paste it into ChatGPT with Exegesis enabled.";
     const chat = chatURL(active.chat || "");
     el("resumeChat").hidden = !chat;
@@ -702,7 +775,7 @@
     persist(); render(); dialog.close();
   });
 
-  const method = "Assess the interpretation without assuming it is right. Explain what the text supports, what is plausible, and what is uncertain. Distinguish text from interpretation; never invent sources, claims of Church authority, or references. Use the Exegesis tools for checking context when available.";
+  const method = "Assess the interpretation without assuming it is right. Explain what the text supports, what is plausible, and what is uncertain. Distinguish text from interpretation; never invent sources, claims of Church authority, or references. Treat the selected 1830 words as the primary text. If you look up surrounding context, use the original-edition tool; split lookups at modern chapter boundaries and at its 12-verse limit.";
   function promptFor(note, next) {
     const interpretation = note.idea || next || "";
     const history = (note.turns || []).slice(-4).map(t => (t.role === "assistant" ? "Prior analysis" : "Reader") + ": " + t.text.slice(0,1400)).join("\n\n");
@@ -713,16 +786,28 @@
       (note.analysis ? "\n\nSaved analysis (verify rather than assuming):\n" + note.analysis.slice(0,2400) : "") +
       (note.turns?.length && next ? "\n\nMy follow-up:\n" + next : "");
   }
-  el("toChat").addEventListener("click", async () => {
+  async function draftForChat(target) {
     if (!handoff || !save()) return;
-    const note = active, text = promptFor(note,el("idea").value.trim());
-    el("toChat").disabled = true;
+    const note=active, text=promptFor(note,el("idea").value.trim());
+    el("toChat").disabled=true;
+    el("toCurrentChat").disabled=true;
     try {
-      await send("ui/message",{role:"user",content:[{type:"text",text}],_meta:{"openai/message":{target:"new",send:false}}});
-      if (active?.id === note.id) saveStatus("Draft opened. After sending, paste its conversation link here to return to it later.");
-    } catch { if (active?.id === note.id) studyStatus("Couldn’t open a draft here. Copy the study prompt instead."); }
-    finally { el("toChat").disabled = !handoff; }
-  });
+      const result=await send("ui/message",{role:"user",content:[{type:"text",text}],_meta:{"openai/message":{target,send:false}}});
+      if(result?.isError)throw Error("Chat draft unavailable");
+      if(active?.id===note.id) saveStatus(target==="active" ?
+        "Added to the current ChatGPT draft. Review it there before sending." :
+        "Draft opened. After sending, paste its conversation link here if you’d like to return to it later.");
+    } catch {
+      if(active?.id===note.id) studyStatus(target==="active" ?
+        "This reader view couldn’t reach a current chat. Try New ChatGPT chat, or open the reader within a conversation." :
+        "Couldn’t open a new draft here. Copy the study prompt instead.");
+    } finally {
+      el("toChat").disabled=!handoff;
+      el("toCurrentChat").disabled=!handoff;
+    }
+  }
+  el("toCurrentChat").addEventListener("click",()=>void draftForChat("active"));
+  el("toChat").addEventListener("click",()=>void draftForChat("new"));
   el("copy").addEventListener("click", async () => {
     const next = el("idea").value.trim();
     const text = promptFor({...active,idea:active.turns?.length ? active.idea : next},next);
