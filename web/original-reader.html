@@ -113,7 +113,7 @@ dialog{position:fixed;inset:var(--reader-safe-top) var(--reader-safe-right) var(
   <p class="muted">Sync one reading reference with your private Original Reader. Highlights, notes, and ChatGPT conversations stay separate.</p>
   <div id="bookmarkConnect">
     <p><a href="https://book-of-mormon-original-reader.danielnash.chatgpt.site/bookmark-sync" target="_blank" rel="noopener noreferrer">Get a one-time code in Original Reader ↗</a></p>
-    <form id="bookmarkPair"><label class="field-label" for="bookmarkCode">One-time code</label><input id="bookmarkCode" maxlength="50" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" required><div class="study-actions"><button class="primary" type="submit">Link my reading place</button></div></form>
+    <form id="bookmarkPair"><label class="field-label" for="bookmarkCode">One-time code</label><input id="bookmarkCode" maxlength="80" type="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" required><div class="study-actions"><button class="primary" type="submit">Link my reading place</button></div></form>
   </div>
   <div id="bookmarkConnected" hidden><p>Reading place sync is connected on this device.</p><div class="study-actions"><button id="bookmarkRefresh" type="button">Resume synced place</button><button id="bookmarkDisconnect" type="button">Disconnect this device</button></div></div>
   <p id="bookmarkStatus" class="status" role="status"></p>
@@ -572,13 +572,18 @@ dialog{position:fixed;inset:var(--reader-safe-top) var(--reader-safe-right) var(
   el("closeBookmark").addEventListener("click",()=>bookmarkDialog.close());
   el("bookmarkPair").addEventListener("submit",async e=>{
     e.preventDefault();if(!bookmarkEnabled||syncing)return;
-    const code=el("bookmarkCode").value.trim();
-    if(!code)return;
+    const code=el("bookmarkCode").value.replace(/[\s\u200b-\u200d\ufeff]/gu,"").toLowerCase();
+    if(!/^pair1_[0-9a-f]{32}$/u.test(code)) {
+      syncStatus("Paste the complete one-time code from Original Reader, including pair1_.");
+      return;
+    }
     syncing=true;syncStatus("Connecting…");
     try{
       const x=await call("pair_bookmark",{code});
       const result=x?._meta?.result;
-      if(!result?.ok||typeof result.syncToken!=="string")throw Error("Couldn’t pair. Try a new code from Original Reader.");
+      if(result?.reason==="invalid_code")throw Error("This code has expired, was already used, or was replaced. Generate a fresh code in Original Reader.");
+      if(result?.reason==="unavailable")throw Error("Bookmark sync is temporarily unavailable. Your code was not confirmed.");
+      if(!result?.ok||typeof result.syncToken!=="string")throw Error("ChatGPT didn’t return a bookmark connection. Close and reopen Scripture Study before retrying.");
       syncToken=result.syncToken;storeToken();el("bookmarkCode").value="";
       cloudPoint=bookmarkPoint(result.bookmark);syncRevision=Number(result.bookmark?.revision)||0;
       if(!cloudPoint&&place)queueBookmarkSync(place);
@@ -1214,7 +1219,7 @@ dialog{position:fixed;inset:var(--reader-safe-top) var(--reader-safe-right) var(
   (async () => {
     if (window.parent === window) { status("Open this panel from the Exegesis plug-in in ChatGPT."); return; }
     try {
-      const host = await send("ui/initialize",{protocolVersion:"2026-01-26",appInfo:{name:"Original Reader",version:"0.2.1"},appCapabilities:{availableDisplayModes:["fullscreen","inline","pip"]}});
+      const host = await send("ui/initialize",{protocolVersion:"2026-01-26",appInfo:{name:"Original Reader",version:"0.2.2"},appCapabilities:{availableDisplayModes:["fullscreen","inline","pip"]}});
       updateHostLayout(host?.hostContext);
       hydrated = true;
       sampling = Boolean(host?.hostCapabilities?.sampling);

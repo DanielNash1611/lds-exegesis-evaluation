@@ -62,7 +62,7 @@ async function checkProtocol(transport, label) {
     const widget = await client.readResource({ uri });
     assert.equal(widget.contents[0].mimeType, "text/html;profile=mcp-app");
     assert.match(widget.contents[0].text, /Textual Grounding/);
-    const readerUri = "ui://exegesis/original-reader-v3.html";
+    const readerUri = "ui://exegesis/original-reader-v4.html";
     const reader = await client.readResource({ uri: readerUri });
     assert.match(reader.contents[0].text, /Scripture Study/);
     const openReader = await client.callTool({ name: "open_scripture_reader", arguments: {} });

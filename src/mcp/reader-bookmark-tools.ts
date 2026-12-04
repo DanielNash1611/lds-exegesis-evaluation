@@ -16,7 +16,7 @@ export function registerBookmarkTools(server: McpServer, store?: BookmarkStore) 
   registerAppTool(server,"pair_bookmark",{
     title:"Link a private reading bookmark",
     description:"Pair this browser with the owner’s private reading position using a one-time code generated on the Original Reader site. Only the reader panel can use this action.",
-    inputSchema:{code:z.string().trim().regex(/^pair1_[0-9a-f]{32}$/u)},_meta:ownerVisibility,
+    inputSchema:{code:z.string().max(80).transform(value=>value.replace(/[\s\u200b-\u200d\ufeff]/gu,"").toLowerCase()).pipe(z.string().regex(/^pair1_[0-9a-f]{32}$/u))},_meta:ownerVisibility,
     annotations:{readOnlyHint:false,destructiveHint:false,openWorldHint:false,idempotentHint:false},
   },async ({code})=>hiddenResponse(store?()=>store.claimPairCode(code):undefined));
 

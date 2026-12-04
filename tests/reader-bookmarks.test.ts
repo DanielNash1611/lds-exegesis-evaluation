@@ -47,12 +47,13 @@ describe("private reading bookmarks",()=>{
         expect(t._meta?.ui).toEqual({visibility:["app"]});
       }
       const code="pair1_"+"e".repeat(32);
-      const response=await client.callTool({name:"pair_bookmark",arguments:{code}});
+      const response=await client.callTool({name:"pair_bookmark",arguments:{code:"  "+code.toUpperCase().replace("_","_\u200b ")+"  "}});
       const result=response._meta?.result as {ok:boolean;syncToken:string};
       expect(result.ok).toBe(true);
       expect(result.syncToken).toMatch(/^br1_[0-9a-f]{64}$/u);
       expect(JSON.stringify(response.content)).not.toContain(result.syncToken);
       expect(JSON.stringify(response.content)).not.toContain("Nephi");
+      expect(queries[0].values[0]).toBe(Buffer.from(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(code))).toString("hex"));
       expect(queries[0].values).not.toContain(code);
       expect(queries[0].values).not.toContain(result.syncToken);
       expect(queries[0].values).toHaveLength(2);

@@ -96,7 +96,7 @@ export function createExegesisMcpServer(recordUsage?: (name: "scripture_fetched"
   );
 
   for (const uri of [ORIGINAL_READER_URI, ...LEGACY_ORIGINAL_READER_URIS]) {
-    registerAppResource(server, uri === ORIGINAL_READER_URI ? "Scripture Reader" : `Scripture Reader (${uri.endsWith("v2.html") ? "v2" : "v1"} links)`, uri, {
+    registerAppResource(server, uri === ORIGINAL_READER_URI ? "Scripture Reader" : `Scripture Reader (${uri.split("-").at(-1)?.split(".")[0]} links)`, uri, {
       title: "Scripture Reader",
       description: "Browse and search historical scripture editions and carry an exact passage into Exegesis."
     }, async () => ({
