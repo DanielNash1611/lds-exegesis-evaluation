@@ -5,9 +5,16 @@
     "api/index.ts": {
       "includeFiles": "{fixtures/**,web/**}",
       "maxDuration": 30
+    },
+    "api/reader-sync.ts": {
+      "maxDuration": 10
     }
   },
   "rewrites": [
+    {
+      "source": "/reader-sync",
+      "destination": "/api/reader-sync"
+    },
     {
       "source": "/(.*)",
       "destination": "/api"

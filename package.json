@@ -19,6 +19,7 @@
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "^1.7.4",
     "@modelcontextprotocol/sdk": "~1.32.1",
+    "@neondatabase/serverless": "1.0.2",
     "express": "^5.2.1",
     "zod": "^4.4.3"
   },
